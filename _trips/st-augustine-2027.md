@@ -3,10 +3,11 @@ title: "Billy and Goose in St. Augustine"
 status: upcoming
 dates: "Apr 10–18, 2027"
 sort_date: 2027-04-10
-route: "Chicago → Jacksonville → St. Augustine Beach · St. Augustine Amphitheatre · Billy two nights, Goose three"
-blurb: "A week on the beach in Florida with two nights of Billy and three nights of Goose at the Amp."
+route: "Chicago → Jacksonville → St. Augustine Beach · Ponte Vedra Concert Hall · St. Augustine Amphitheatre · Donato, then Billy two nights, Goose three"
+blurb: "A week on the beach in Florida with Daniel Donato up in Ponte Vedra, two nights of Billy and three nights of Goose at the Amp."
 map:
   - { name: "Jacksonville (JAX)", lat: 30.4941, lng: -81.6879 }
+  - { name: "Ponte Vedra Concert Hall", lat: 30.2410, lng: -81.3852 }
   - { name: "St. Augustine Amphitheatre", lat: 29.8740, lng: -81.2810 }
   - { name: "St. Augustine Beach", lat: 29.8505, lng: -81.2659 }
 shows:
@@ -14,7 +15,7 @@ shows:
 ---
 
 <div class="day-nav">
-  <a href="#apr10">Apr 10</a><a href="#apr12">Apr 12</a><a href="#apr13">Apr 13</a><a href="#apr15">Apr 15</a><a href="#apr16">Apr 16</a><a href="#apr17">Apr 17</a><a href="#apr18">Apr 18</a><a href="#memories">Memories</a>
+  <a href="#apr10">Apr 10</a><a href="#apr11">Apr 11</a><a href="#apr12">Apr 12</a><a href="#apr13">Apr 13</a><a href="#apr15">Apr 15</a><a href="#apr16">Apr 16</a><a href="#apr17">Apr 17</a><a href="#apr18">Apr 18</a><a href="#memories">Memories</a>
 </div>
 
 <!-- DAYS_START -->
@@ -25,6 +26,16 @@ shows:
     <div><dt>Flight</dt><dd>UA 3657, ORD &rarr; JAX nonstop &middot; departs 7:15 AM CDT, arrives 11:04 AM EDT</dd></div>
     <div><dt>Car</dt><dd>Hertz at JAX &middot; Nissan Pathfinder or similar (7-passenger SUV) &middot; pickup 11:30 AM at the counter in baggage claim</dd></div>
     <div><dt>Stay</dt><dd>Airbnb condo at Seaside at Anastasia, St. Augustine Beach &middot; check-in after 3:00 PM</dd></div>
+  </dl>
+</div>
+
+<div class="day-block" id="apr11">
+  <h3>Sunday, Apr 11 · Daniel Donato in Ponte Vedra</h3>
+  <div class="day-sub">Cosmic Country up the coast, the night before Billy</div>
+  <dl class="facts">
+    <div><dt>Show</dt><dd>Daniel Donato's Cosmic Country &middot; Ponte Vedra Concert Hall, 1050 A1A North, Ponte Vedra Beach &middot; 7:00 PM EDT</dd></div>
+    <div><dt>Tickets</dt><dd>Got them &middot; 2 GA standing, in the AXS app</dd></div>
+    <div><dt>Getting there</dt><dd>About 45 minutes up A1A from the condo</dd></div>
   </dl>
 </div>
 

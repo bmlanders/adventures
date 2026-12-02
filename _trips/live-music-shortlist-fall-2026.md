@@ -18,11 +18,13 @@ blurb: "Every show worth the drive from now into next summer, sorted by date. Bo
   <div class="day-sub">These are locked, so everything below works around them</div>
 
   <dl class="facts">
+    <div><dt>Sat, Dec 5</dt><dd><em>Wilco</em> · Winterlude · The Chicago Theatre, Chicago · 8:00 PM · local</dd></div>
     <div><dt>Fri to Sat, Dec 11 to 12</dt><dd><b>Goose</b> · Goosemas, both nights · Jim Whelan Boardwalk Hall, Atlantic City, plus <em>Dogs In A Pile</em> late night Fri at the Hard Rock · <a href="{{ '/trips/goosemas-2026/' | relative_url }}">trip plan</a></dd></div>
     <div><dt>Wed to Thu, Dec 30 to 31</dt><dd><b>Greensky Bluegrass</b> · The Salt Shed, Chicago · 2-day GA floor passes, 7:00 PM Wed and 8:30 PM Thu</dd></div>
     <div><dt>Fri to Sat, Jan 1 to 2</dt><dd><b>Greensky Bluegrass</b> · Wings Event Center, Kalamazoo</dd></div>
     <div><dt>Fri to Sat, Feb 19 to 20</dt><dd><b>Billy Strings</b> · Bridgestone Arena, Nashville · <a href="{{ '/trips/nashville-2027/' | relative_url }}">trip plan</a></dd></div>
     <div><dt>Thu, Mar 11</dt><dd><em>Andy Falco &amp; Travis Book</em> · Jerry Garcia Duo · Ludlow Garage, Cincinnati · 7:30 PM ET · 4 seats, Sec 2 Row D</dd></div>
+    <div><dt>Sun, Apr 11</dt><dd><b>Daniel Donato's Cosmic Country</b> · Ponte Vedra Concert Hall, Ponte Vedra Beach FL · 7:00 PM ET · <a href="{{ '/trips/st-augustine-2027/' | relative_url }}">trip plan</a></dd></div>
     <div><dt>Mon to Tue, Apr 12 to 13</dt><dd><b>Billy Strings</b> · St. Augustine Amphitheatre, St. Augustine FL · Mon tickets still to buy · <a href="{{ '/trips/st-augustine-2027/' | relative_url }}">trip plan</a></dd></div>
     <div><dt>Thu to Sat, Apr 15 to 17</dt><dd><b>Goose</b> · St. Augustine Amphitheatre, all three nights · tickets still to buy · <a href="{{ '/trips/st-augustine-2027/' | relative_url }}">trip plan</a></dd></div>
     <div><dt>Sat to Fri, May 22 to 28</dt><dd>Rhythm &amp; Sails · sailing the Grenadines with musicians on the boats, lineup still to come · <a href="{{ '/trips/rhythm-sails-2027/' | relative_url }}">trip plan</a></dd></div>
@@ -31,7 +33,7 @@ blurb: "Every show worth the drive from now into next summer, sorted by date. Bo
 
   <div class="order"><b>Pairs well</b>
     Tue 12/29: <strong>Spafford</strong> at Vivarium in Milwaukee, then drive 1.5 hours to Chicago for Greensky on Wed 12/30.<br>
-    Fri 12/4 to Sat 12/5: <em>Wilco</em> at the Chicago Theatre and <b>Spafford</b> at Park West the weekend before Goosemas, both local.
+    Wilco is Sat 12/5, the same night as <b>Spafford</b> at Park West, so Spafford Fri 12/4 at Moontown in Whitestown IN is the one that fits that weekend.
   </div>
 </div>
 
