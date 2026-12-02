@@ -9,7 +9,7 @@ blurb: "Every show worth the drive from now into next summer, sorted by date. Bo
 ---
 
 <div class="day-nav">
-  <a href="#booked">Booked</a><a href="#new">New</a><a href="#nov-late">Nov 24 to 30</a><a href="#dec">Dec</a><a href="#winter">Jan to Apr</a><a href="#spring">May to Jun</a><a href="#summer">Jul to Aug</a>
+  <a href="#booked">Booked</a><a href="#new">New</a><a href="#dec">Dec</a><a href="#winter">Jan to Apr</a><a href="#spring">May to Jun</a><a href="#summer">Jul to Aug</a>
 </div>
 
 <!-- DAYS_START -->
@@ -39,26 +39,17 @@ blurb: "Every show worth the drive from now into next summer, sorted by date. Bo
 
 <div class="day-block" id="new">
   <h3>New since the last update</h3>
-  <div class="day-sub">Updated Nov 25, 2026</div>
+  <div class="day-sub">Updated Dec 2, 2026</div>
 
-  <div class="entry"><span class="t" style="min-width:92px;">Sat 2/27</span><div class="entry-body"><em>The High Kings</em>, The Vic, Chicago (Fri 2/26 at the Pabst, Milwaukee)</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Thu 3/4</span><div class="entry-body"><b>Pigeons Playing Ping Pong</b>, Turner Hall, Milwaukee (Wed 3/3 Minneapolis, Fri 3/5 St. Louis)</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Changed</span><div class="entry-body">Pigeons finally posted the exact dates for their early March Midwest run, so Milwaukee and St. Louis have their own entries now. Quiet couple of days otherwise.</div></div>
-</div>
-
-<div class="day-block" id="nov-late" data-until="2026-11-30">
-  <h3>November 24 to 30</h3>
-  <div class="day-sub">The Werks at Garcia's, then Allman Betts Family Revival over Thanksgiving weekend</div>
-
-  <div class="entry"><span class="t" style="min-width:92px;">Fri 11/27</span><div class="entry-body"><b>The Werks</b> · Garcia's, Chicago · local</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Sun 11/29</span><div class="entry-body"><b>Allman Betts Family Revival</b> · Brown County Music Center, Nashville IN · 4h (Sat 11/28 at Stifel Theatre, St. Louis · 4.5h, and Mon 11/30 at the Ryman, Nashville)</div></div>
+  <div class="entry"><span class="t" style="min-width:92px;">Sat 1/16</span><div class="entry-body"><em>Umphrey's McGee</em>, Aurora (Fri 1/15 Columbus, Thu 1/21 South Bend, Wed 2/3 Detroit)</div></div>
+  <div class="entry"><span class="t" style="min-width:92px;">Fri 5/14</span><div class="entry-body"><b>Daniel Donato's Cosmic Country</b>, Camp Cosmic, The Caverns, Pelham TN (two nights, May 14 to 15)</div></div>
+  <div class="entry"><span class="t" style="min-width:92px;">Changed</span><div class="entry-body">Cleared out the late November shows and Marcus King at Brooklyn Bowl now that they've come and gone. Otherwise a quiet week for the roster within driving range.</div></div>
 </div>
 
 <div class="day-block" id="dec" data-until="2026-12-31">
   <h3>December</h3>
   <div class="day-sub">Spafford runs the first weekend, moe. owns the third, then New Year's</div>
 
-  <div class="entry"><span class="t" style="min-width:92px;">Tue 12/1</span><div class="entry-body"><b>Marcus King</b> · Brooklyn Bowl, Nashville · 7h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Thu 12/3</span><div class="entry-body"><b>Spafford</b> · The Park Theatre, Holland MI · 1h from Hartford</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Thu 12/3</span><div class="entry-body"><em>Heartless Bastards</em> · SPACE, Evanston · 1h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Fri 12/4</span><div class="entry-body"><b>Spafford</b> · Moontown Brewing, Whitestown IN · 3h</div></div>
@@ -81,16 +72,19 @@ blurb: "Every show worth the drive from now into next summer, sorted by date. Bo
 
 <div class="day-block" id="winter" data-until="2027-04-30">
   <h3>January to April</h3>
-  <div class="day-sub">Yonder in Evanston, Spafford and Greensky in February, The High Kings at the Vic, Pigeons in Milwaukee, then Greensky's big March swing through the Midwest and Dan Tyminski at The Caverns</div>
+  <div class="day-sub">Umphrey's in Aurora and South Bend, Yonder in Evanston, Spafford and Greensky in February, The High Kings at the Vic, Pigeons in Milwaukee, then Greensky's big March swing through the Midwest and Dan Tyminski at The Caverns</div>
 
   <div class="entry"><span class="t" style="min-width:92px;">Thu 1/7</span><div class="entry-body"><em>G. Love &amp; Special Sauce</em> · Moontown Brewing, Whitestown IN · 3h (Wed 1/6 at Blueberry Hill, St. Louis)</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Fri to Sat</span><div class="entry-body"><em>Chicago Farmer</em> · Hey Nonny, Arlington Heights · Jan 15 to 16 · 1h</div></div>
+  <div class="entry"><span class="t" style="min-width:92px;">Sat 1/16</span><div class="entry-body"><em>Umphrey's McGee</em>, Fresh Cut tour · Hollywood Casino, Aurora · 1h (Fri 1/15 at KEMBA Live!, Columbus · 5.5h)</div></div>
+  <div class="entry"><span class="t" style="min-width:92px;">Thu 1/21</span><div class="entry-body"><em>Umphrey's McGee</em> · Morris Performing Arts Center, South Bend, back where they started · 1.5h, under an hour from Hartford</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Sat 1/23</span><div class="entry-body"><b>Sam Grisman Project</b> with Peter Rowan, a night of the Dead's bluegrass roots, with Margo Price and Tim O'Brien among the guests · Ryman, Nashville · 7h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Mon 1/25</span><div class="entry-body"><em>Tommy Emmanuel</em> · Skokie · 1h (Fri 1/29 at St. Cecilia, Grand Rapids)</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Wed to Thu</span><div class="entry-body"><b>Yonder Mountain String Band</b> · SPACE, Evanston · Jan 27 to 28 · 1h (also Tue 1/26 in Cleveland, Tue 2/2 at the Flagstar Strand in Pontiac MI and Wed 2/3 in Columbus)</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Thu 1/28</span><div class="entry-body"><em>Jason Carter</em> · St. Cecilia, Grand Rapids · about an hour from Hartford</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Thu to Sat</span><div class="entry-body"><em>Jam Inn Fest</em> with <b>Yonder Mountain String Band</b> and others · Appleton WI · Jan 28 to 30 · 3.5h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Mon 2/1</span><div class="entry-body"><em>Rayland Baxter</em> · Thalia Hall, Chicago · local</div></div>
+  <div class="entry"><span class="t" style="min-width:92px;">Wed 2/3</span><div class="entry-body"><em>Umphrey's McGee</em> · Detroit, venue still to be named · 4.5h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Fri 2/5</span><div class="entry-body"><em>The Marshall Tucker Band</em> · Hard Rock Casino, Gary IN · 45 min (Sat 2/27 at The Caverns, Pelham TN)</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Wed 2/10</span><div class="entry-body"><b>Greensky Bluegrass</b> with Clay Street Unit · Globe Iron, Cleveland · 5h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Wed to Fri</span><div class="entry-body"><b>Spafford</b> · Cla-Zel Theater, Bowling Green OH (Wed 2/10 · 4h), Ludlow Garage, Cincinnati (Thu 2/11 · 4.5h) and Eastside Bowl, Nashville (Fri 2/12 · 7h) · also Wed 2/17 at The Regency Live, Springfield MO</div></div>
@@ -120,13 +114,14 @@ blurb: "Every show worth the drive from now into next summer, sorted by date. Bo
 
 <div class="day-block" id="spring" data-until="2027-06-30">
   <h3>May to June</h3>
-  <div class="day-sub">Isbell and the Truckers kick off Summer of Joy, Little Feat's goodbye in Shipshewana and Milwaukee, Band of Horses close to both houses, Dark Star Jubilee, Billy in St. Louis</div>
+  <div class="day-sub">Isbell and the Truckers kick off Summer of Joy, Little Feat's goodbye in Shipshewana and Milwaukee, Camp Cosmic at The Caverns, Band of Horses close to both houses, Dark Star Jubilee, Billy in St. Louis</div>
 
   <div class="entry"><span class="t" style="min-width:92px;">Sun 5/2</span><div class="entry-body"><em>Trampled by Turtles</em> · The Caverns, Pelham TN · 8h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Thu to Fri</span><div class="entry-body"><b>Jason Isbell &amp; the 400 Unit</b> and <b>Drive-By Truckers</b>, Summer of Joy co-headline tour · The Pinnacle, Nashville · May 6 to 7 · 7h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Tue 5/11</span><div class="entry-body"><b>Jason Isbell &amp; the 400 Unit</b> and <b>Drive-By Truckers</b> · The Factory, St. Louis · 4.5h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Tue 5/11</span><div class="entry-body"><b>Little Feat</b>, The Last Farewell Tour · Blue Gate Performing Arts Center, Shipshewana IN · 2.5h, about 1.5h from Hartford (Mon 5/10 at Hoyt Sherman Place, Des Moines · 5.5h)</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Thu to Fri</span><div class="entry-body"><b>Little Feat</b>, The Last Farewell Tour · The Grand Theater, Wausau WI (Thu 5/13 · 4.5h) and Pabst Theater, Milwaukee (Fri 5/14 · 1.5h)</div></div>
+  <div class="entry"><span class="t" style="min-width:92px;">Fri to Sat</span><div class="entry-body"><b>Daniel Donato's Cosmic Country</b>, Camp Cosmic, two nights and four sets plus an acoustic set · The Caverns, Pelham TN · May 14 to 15 · 8h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Sat 5/15</span><div class="entry-body"><b>Band of Horses</b> opening for <em>Kings of Leon</em> · Ruoff Music Center, Noblesville IN · 3h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Sun 5/16</span><div class="entry-body"><b>Jason Isbell &amp; the 400 Unit</b> and <b>Drive-By Truckers</b> · The Midland Theatre, Kansas City · 7.5h, last show before the tour breaks until July</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Tue 5/18</span><div class="entry-body"><b>Band of Horses</b> opening for <em>Kings of Leon</em> · Acrisure Amphitheater, Grand Rapids · about an hour from Hartford (Sun 5/23 at Pine Knob, Clarkston MI)</div></div>
