@@ -31,6 +31,14 @@ broken right after a push is usually a stale stylesheet. Confirm with
 **No em dashes in copy, and keep the tone human.** A standing preference of
 the user's. Applies to site copy, not code comments.
 
+**One trip, one row in Booked.** On the live music shortlist, shows that belong
+to the same trip share a single "Already on the calendar" row linking to the
+trip page. St. Augustine in April 2027 (Donato, Billy and Goose) is one trip;
+don't split it by band.
+
+**New show city? Add its pin.** The map on `/shows/` only pins cities listed in
+`CITY_COORDS` in `shows/index.html`. Any other city is silently left off.
+
 ## Design direction
 
 The palette is **Boston Celtics green and gold, as an Irish theme**. This is

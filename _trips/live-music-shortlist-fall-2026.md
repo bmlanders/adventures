@@ -24,9 +24,7 @@ blurb: "Every show worth the drive from now into next summer, sorted by date. Bo
     <div><dt>Fri to Sat, Jan 1 to 2</dt><dd><b>Greensky Bluegrass</b> · Wings Event Center, Kalamazoo</dd></div>
     <div><dt>Fri to Sat, Feb 19 to 20</dt><dd><b>Billy Strings</b> · Bridgestone Arena, Nashville · <a href="{{ '/trips/nashville-2027/' | relative_url }}">trip plan</a></dd></div>
     <div><dt>Thu, Mar 11</dt><dd><em>Andy Falco &amp; Travis Book</em> · Jerry Garcia Duo · Ludlow Garage, Cincinnati · 7:30 PM ET · 4 seats, Sec 2 Row D</dd></div>
-    <div><dt>Sun, Apr 11</dt><dd><b>Daniel Donato's Cosmic Country</b> · Ponte Vedra Concert Hall, Ponte Vedra Beach FL · 7:00 PM ET · <a href="{{ '/trips/st-augustine-2027/' | relative_url }}">trip plan</a></dd></div>
-    <div><dt>Mon to Tue, Apr 12 to 13</dt><dd><b>Billy Strings</b> · St. Augustine Amphitheatre, St. Augustine FL · Mon tickets still to buy · <a href="{{ '/trips/st-augustine-2027/' | relative_url }}">trip plan</a></dd></div>
-    <div><dt>Thu to Sat, Apr 15 to 17</dt><dd><b>Goose</b> · St. Augustine Amphitheatre, all three nights · tickets still to buy · <a href="{{ '/trips/st-augustine-2027/' | relative_url }}">trip plan</a></dd></div>
+    <div><dt>Sat to Sun, Apr 10 to 18</dt><dd><b>St. Augustine trip</b> · <b>Daniel Donato's Cosmic Country</b> Sun 4/11 in Ponte Vedra Beach, then <b>Billy Strings</b> Mon to Tue 4/12 to 13 and <b>Goose</b> Thu to Sat 4/15 to 17 at the St. Augustine Amphitheatre · Mon Billy and all Goose tickets still to buy · <a href="{{ '/trips/st-augustine-2027/' | relative_url }}">trip plan</a></dd></div>
     <div><dt>Sat to Fri, May 22 to 28</dt><dd>Rhythm &amp; Sails · sailing the Grenadines with musicians on the boats, lineup still to come · <a href="{{ '/trips/rhythm-sails-2027/' | relative_url }}">trip plan</a></dd></div>
     <div><dt>Thu to Fri, Aug 5 to 6</dt><dd><b>Billy Strings</b> and <b>Dave Matthews</b> · Wildlands, Big Sky Events Arena, Big Sky MT · <a href="{{ '/trips/wildlands-2027/' | relative_url }}">trip plan</a></dd></div>
   </dl>
