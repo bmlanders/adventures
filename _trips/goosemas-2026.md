@@ -59,7 +59,7 @@ shows:
   <div class="day-sub">Boardwalk and seafood, Dock's at 5, Goose at 7:30, Dogs In A Pile at 1 AM</div>
   <dl class="facts">
     <div><dt>Morning</dt><dd>Coffee at Hayday, then walk the Boardwalk</dd></div>
-    <div><dt>Lunch</dt><dd>Barbera Seafood</dd></div>
+    <div><dt>Lunch</dt><dd>Angelo's Fairmount Tavern, 2300 Fairmount Ave <div><dt>Lunch</dt><dd>Barbera Seafood</dd></div>middot; old-school Italian, chicken parm, veal and pasta <div><dt>Lunch</dt><dd>Barbera Seafood</dd></div>middot; opens 11:30 AM</dd></div>
     <div><dt>Dinner</dt><dd>Dock's Oyster House &middot; 5:00 PM, the nicer dinner of the trip</dd></div>
     <div><dt>Show</dt><dd>Goosemas Night One &middot; Jim Whelan Boardwalk Hall &middot; 7:30 PM &middot; about 0.8 mi from the hotel</dd></div>
     <div><dt>Late night</dt><dd>Dogs In A Pile &middot; Sound Waves at Hard Rock Hotel &amp; Casino &middot; 1:00 AM (technically Sat) &middot; GA standing, tickets on Jen's Ticketmaster</dd></div>
