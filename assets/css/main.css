@@ -324,6 +324,43 @@ main { max-width: 960px; margin: 0 auto; padding: 0 24px 84px; position: relativ
 .leaflet-tooltip-top::before { display: none; }
 .leaflet-control-attribution { font-size: 0.62rem; }
 
+/* Multi-map blocks (front matter `maps:`): numbered pins, list with Street View */
+.trip-maps { margin-bottom: 30px; }
+.trip-map-block { margin-bottom: 26px; }
+.trip-map-title { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 4px; color: var(--ink); }
+.trip-map-note { font-size: 0.85rem; color: var(--stone); margin: 0 0 10px; }
+.trip-map.trip-map-multi { margin-bottom: 10px; }
+.trip-map.trip-map-multi.tall { height: 520px; }
+.tm-marker span, .tm-pin {
+  display: flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%;
+  font-family: var(--sans); font-size: 0.72rem; font-weight: 700; color: #fff;
+  border: 2px solid #fff; box-shadow: 0 1px 5px rgba(16,21,15,0.4);
+  background: var(--green); box-sizing: border-box;
+}
+.tm-pin { flex: none; padding: 0; cursor: pointer; }
+.kind-hotel span, .tm-pin.kind-hotel { background: var(--gold-deep); }
+.kind-show span, .tm-pin.kind-show { background: var(--live); }
+.kind-sight span, .tm-pin.kind-sight { background: #2F5D8A; }
+.kind-travel span, .tm-pin.kind-travel { background: var(--ink-soft); }
+.trip-map-all {
+  font-family: var(--sans); font-size: 0.78rem; font-weight: 600; color: var(--green);
+  background: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+  cursor: pointer; margin-bottom: 10px;
+}
+.trip-map-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 18px;
+}
+.trip-map-list li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 0.85rem;
+}
+.tm-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tm-name { font-weight: 600; color: var(--ink); }
+.tm-what { font-size: 0.76rem; color: var(--stone); }
+.tm-sv { flex: none; font-size: 0.76rem; font-weight: 600; color: var(--green); white-space: nowrap; }
+
 .day-nav {
   display: flex; gap: 8px; flex-wrap: wrap;
   position: sticky; top: 0; z-index: 3;
@@ -762,6 +799,7 @@ footer.site-footer a { color: var(--stone); }
   .trip-hero { padding: 36px 20px 28px; }
   .trip-hero h1 { font-size: 1.55rem; }
   .trip-map { height: 220px; }
+  .trip-map.trip-map-multi.tall { height: 420px; }
   main { padding: 0 16px 60px; }
   .day-nav { position: static; }
   .day-block { padding: 20px 18px; }

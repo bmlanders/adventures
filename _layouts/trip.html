@@ -51,6 +51,70 @@ layout: default
 </script>
 {% endif %}
 
+{% if page.maps %}
+<div class="trip-maps" id="maps">
+{% for m in page.maps %}
+<section class="trip-map-block">
+  <h3 class="trip-map-title">{{ m.title }}</h3>
+  {% if m.note %}<p class="trip-map-note">{{ m.note }}</p>{% endif %}
+  <div class="trip-map trip-map-multi{% if m.tall %} tall{% endif %}" data-min-zoom="{{ m.min_zoom | default: 0 }}"></div>
+  {% if m.focus_label %}<button type="button" class="trip-map-all">{{ m.focus_label }}</button>{% endif %}
+  <ol class="trip-map-list">
+    {% for p in m.points %}<li data-lat="{{ p.lat }}" data-lng="{{ p.lng }}" data-kind="{{ p.kind | default: 'food' }}" data-focus="{% if p.focus == false %}0{% else %}1{% endif %}">
+      <button type="button" class="tm-pin kind-{{ p.kind | default: 'food' }}" aria-label="Show {{ p.name | escape }} on the map">{{ forloop.index }}</button>
+      <span class="tm-text"><span class="tm-name">{{ p.name }}</span>{% if p.what %}<span class="tm-what">{{ p.what }}</span>{% endif %}</span>
+      {% if m.streetview %}<a class="tm-sv" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint={{ p.lat }},{{ p.lng }}" target="_blank" rel="noopener">Street View</a>{% endif %}
+    </li>{% endfor %}
+  </ol>
+</section>
+{% endfor %}
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+// Multi-map version of the route map: each block plots its own numbered
+// stops from the list items below it (exact, geocoded positions), with no
+// route line. Tap a number in the list to fly the map to that stop. Stops
+// marked focus: false (Uber-only stops) start out of frame; the
+// "show all" button brings them in.
+(function () {
+  if (!window.L) return;
+  document.querySelectorAll('.trip-map-block').forEach(function (block) {
+    var el = block.querySelector('.trip-map');
+    var items = Array.from(block.querySelectorAll('.trip-map-list li'));
+    if (!el || !items.length) return;
+    var map = L.map(el, { scrollWheelZoom: false });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19
+    }).addTo(map);
+    var all = [], focus = [], markers = [];
+    items.forEach(function (li, i) {
+      var ll = [parseFloat(li.dataset.lat), parseFloat(li.dataset.lng)];
+      var name = li.querySelector('.tm-name').textContent;
+      var icon = L.divIcon({ className: 'tm-marker kind-' + li.dataset.kind, html: '<span>' + (i + 1) + '</span>', iconSize: [24, 24], iconAnchor: [12, 12] });
+      var mk = L.marker(ll, { icon: icon, title: name }).addTo(map).bindTooltip(name, { direction: 'top', offset: [0, -12] });
+      markers.push(mk); all.push(ll);
+      if (li.dataset.focus !== '0') focus.push(ll);
+      li.querySelector('.tm-pin').addEventListener('click', function () {
+        map.setView(ll, Math.max(map.getZoom(), 17));
+        mk.openTooltip();
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+    var minZoom = parseInt(el.dataset.minZoom, 10) || 0;
+    function fit(pts) {
+      if (pts.length === 1) { map.setView(pts[0], 15); return; }
+      map.fitBounds(pts, { padding: [30, 30] });
+      if (minZoom && map.getZoom() < minZoom) map.setZoom(minZoom);
+    }
+    fit(focus.length ? focus : all);
+    var btn = block.querySelector('.trip-map-all');
+    if (btn) btn.addEventListener('click', function () { map.fitBounds(all, { padding: [30, 30] }); });
+  });
+})();
+</script>
+{% endif %}
+
 {{ content }}
 
 <p style="margin-top:28px;"><a href="{{ '/' | relative_url }}">&larr; All trips</a></p>

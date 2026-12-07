@@ -5,14 +5,39 @@ dates: "Dec 10–13, 2026"
 sort_date: 2026-12-10
 route: "PHL · Villanova · rental car · Atlantic City, NJ · Jim Whelan Boardwalk Hall · four days"
 blurb: "Down the shore for the 13th annual Goosemas, Goose's first-ever Atlantic City shows."
-map:
-  - { name: "Villanova University", lat: 40.0370, lng: -75.3436 }
-  - { name: "Atlantic City", lat: 39.3643, lng: -74.4229 }
-  - { name: "Jim Whelan Boardwalk Hall", lat: 39.3549, lng: -74.4372 }
-  - { name: "Courtyard Beach Block", lat: 39.3606, lng: -74.4268 }
-  - { name: "Hard Rock (Sound Waves)", lat: 39.3600, lng: -74.4186 }
-  - { name: "Absecon Lighthouse", lat: 39.3662, lng: -74.4142 }
-  - { name: "Dock's Oyster House", lat: 39.3557, lng: -74.4415 }
+maps:
+  - title: "Philly side, Thursday"
+    note: "Airport, Villanova, and Jackson's lunch options. You'll be driving here."
+    points:
+      - { name: "Philadelphia International Airport", what: "Land Thu 12:13 PM, fly home Sun 10:53 AM", kind: travel, lat: 39.8729797, lng: -75.2436987 }
+      - { name: "Villanova University", what: "With Jackson, Thu about 1:30 to 4:15 PM", kind: sight, lat: 40.0368926, lng: -75.3425785 }
+      - { name: "Gullifty's", what: "Lunch idea, about a mile from campus", lat: 40.0256033, lng: -75.3257279 }
+      - { name: "Pietro's Pizzeria", what: "Lunch idea, Radnor", lat: 40.0416323, lng: -75.3635805 }
+      - { name: "Christopher's", what: "Lunch idea, Wayne", lat: 40.0445091, lng: -75.388103 }
+      - { name: "Minella's Diner", what: "Lunch idea, Wayne", lat: 40.0439335, lng: -75.3952593 }
+  - title: "Atlantic City, on foot"
+    note: "Zoomed in to street level for walking. Tap a number to jump to that stop, or Street View to see what it looks like."
+    tall: true
+    min_zoom: 15
+    streetview: true
+    focus_label: "Show every stop, including Back Bay"
+    points:
+      - { name: "Courtyard Beach Block", what: "Hotel, Thu to Sun", kind: hotel, lat: 39.3607749, lng: -74.4252971 }
+      - { name: "The Seed", what: "Thu, a beer before dinner", lat: 39.3681814, lng: -74.4230217 }
+      - { name: "Back Bay Ale House", what: "Thu dinner, by Uber", focus: false, lat: 39.3757821, lng: -74.4205974 }
+      - { name: "King's Pub", what: "Thu nightcap, Sat wings", lat: 39.3581688, lng: -74.4252523 }
+      - { name: "Hayday Coffee", what: "Fri and Sat coffee", lat: 39.3590865, lng: -74.4274354 }
+      - { name: "Jim Whelan Boardwalk Hall", what: "Goosemas, Fri and Sat 7:30 PM", kind: show, lat: 39.354905, lng: -74.438391 }
+      - { name: "Angelo's Fairmount Tavern", what: "Fri lunch, Uber recommended", lat: 39.3602438, lng: -74.4413423 }
+      - { name: "The Biergarten", what: "Fri afternoon beer", lat: 39.3525475, lng: -74.4428569 }
+      - { name: "South Beach Beer Garden", what: "Fri, Biergarten alternate", lat: 39.3505414, lng: -74.4486471 }
+      - { name: "Hard Rock (Sound Waves)", what: "Dogs In A Pile, 1 AM Fri night", kind: show, lat: 39.3600959, lng: -74.4203123 }
+      - { name: "Dock's Oyster House", what: "Fri dinner, 5 PM", lat: 39.3571431, lng: -74.4410102 }
+      - { name: "Absecon Lighthouse", what: "Sat morning", kind: sight, lat: 39.3664171, lng: -74.4141478 }
+      - { name: "Center City Deli", what: "Sat lunch", lat: 39.36026, lng: -74.4322891 }
+      - { name: "Tony's Baltimore Grill", what: "Sat dinner", lat: 39.3546946, lng: -74.4458212 }
+      - { name: "Tennessee Avenue Beer Hall", what: "Backup bar near the hotel", lat: 39.3599144, lng: -74.4263941 }
+      - { name: "Perry's Cafe & Deli", what: "Backup bite near the hotel", lat: 39.3607671, lng: -74.4269571 }
 shows:
   - { id: "2026-12-11-goose", label: "Goose · December 11, 2026" }
   - { id: "2026-12-12-dogs-in-a-pile", label: "Dogs In A Pile · late night, December 11, 2026" }
@@ -20,12 +45,12 @@ shows:
 ---
 
 <div class="day-nav">
-  <a href="#dec10">Thu 12/10</a><a href="#dec11">Fri 12/11</a><a href="#dec12">Sat 12/12</a><a href="#dec13">Sun 12/13</a><a href="#todo">To do</a><a href="#memories">Memories</a>
+  <a href="#dec10">Thu 12/10</a><a href="#dec11">Fri 12/11</a><a href="#dec12">Sat 12/12</a><a href="#dec13">Sun 12/13</a><a href="#todo">To do</a><a href="#maps">Maps</a><a href="#memories">Memories</a>
 </div>
 
 <a class="photo-link" href="{{ '/assets/docs/goosemas-2026-itinerary.pdf' | relative_url }}" target="_blank" rel="noopener">
   <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg></span>
-  <span class="txt"><span class="h">Full itinerary (PDF)</span><span class="s">Six pages: every stop with times, map, hours and logistics</span></span>
+  <span class="txt"><span class="h">Full itinerary (PDF)</span><span class="s">Seven pages: every stop with times, Philly and Atlantic City maps, hours and logistics</span></span>
   <span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
 </a>
 

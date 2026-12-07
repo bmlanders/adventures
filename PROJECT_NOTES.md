@@ -193,6 +193,19 @@ and no backend to call it from. Good enough to show the shape of a route
 exact restaurant. Keep new trips' `map:` entries at that same precision
 rather than guessing a specific street address.
 
+### Multiple maps per trip (`maps:`)
+
+A trip can use `maps:` instead of `map:` to show several maps, each with a
+title, optional note, and a numbered stop list under it (no route line).
+Per map: `tall: true` for a 520px map, `min_zoom` to keep it zoomed in to
+street level, `streetview: true` to add a Google Street View link per stop,
+`focus_label` for a "show all" button when some stops have `focus: false`
+(left out of the first view, e.g. Uber-only stops). Per point: `name`,
+`what`, `kind` (food default, hotel, show, sight, travel), `lat`, `lng`.
+Goosemas 2026 uses this, and its points are **exact**, geocoded from each
+address on Google Maps (Dec 2026), because Brendan asked for a street-level
+walking map. That's a deliberate exception to the city-level rule above.
+
 ## Trips
 
 | Slug | Trip | Status |
