@@ -8,6 +8,7 @@ blurb: "Down the shore for the 13th annual Goosemas, Goose's first-ever Atlantic
 maps:
   - title: "Philly side, Thursday"
     note: "Airport, Villanova, and Jackson's lunch options. You'll be driving here."
+    tall: true
     points:
       - { name: "Philadelphia International Airport", what: "Land Thu 12:13 PM, fly home Sun 10:53 AM", kind: travel, lat: 39.8729797, lng: -75.2436987 }
       - { name: "Villanova University", what: "With Jackson, Thu about 1:30 to 4:15 PM", kind: sight, lat: 40.0368926, lng: -75.3425785 }
