@@ -56,7 +56,7 @@ shows:
 
 <div class="day-block" id="dec11">
   <h3>Friday, Dec 11 · Goosemas Night One</h3>
-  <div class="day-sub">Boardwalk and seafood, Dock's at 5, Goose at 7:30, Dogs In A Pile at 1 AM</div>
+  <div class="day-sub">Boardwalk, Angelo's for lunch, Dock's at 5, Goose at 7:30, Dogs In A Pile at 1 AM</div>
   <dl class="facts">
     <div><dt>Morning</dt><dd>Coffee at Hayday, then walk the Boardwalk</dd></div>
     <div><dt>Lunch</dt><dd>Angelo's Fairmount Tavern, 2300 Fairmount Ave &middot; old-school Italian, chicken parm, veal and pasta &middot; opens 11:30 AM</dd></div>
