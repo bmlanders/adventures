@@ -104,8 +104,9 @@ layout: default
     var minZoom = parseInt(el.dataset.minZoom, 10) || 0;
     function fit(pts) {
       if (pts.length === 1) { map.setView(pts[0], 15); return; }
-      map.fitBounds(pts, { padding: [30, 30] });
-      if (minZoom && map.getZoom() < minZoom) map.setZoom(minZoom);
+      var bounds = L.latLngBounds(pts);
+      var z = map.getBoundsZoom(bounds, false, L.point(60, 60));
+      map.setView(bounds.getCenter(), Math.max(z, minZoom), { animate: false });
     }
     fit(focus.length ? focus : all);
     var btn = block.querySelector('.trip-map-all');
