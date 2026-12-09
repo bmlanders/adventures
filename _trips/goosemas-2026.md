@@ -103,7 +103,7 @@ shows:
     <div><dt>Late night</dt><dd>Dogs In A Pile &middot; Sound Waves at Hard Rock Hotel &amp; Casino &middot; 1:00 AM (technically Sat) &middot; GA standing, tickets on Jen's Ticketmaster</dd></div>
   </dl>
   <div class="entry">Goose's first-ever shows in Atlantic City, and the 13th annual Goosemas run, always themed, always a batch of cover debuts nobody saw coming.</div>
-  <div class="tip"><div class="lbl">Happy hour option</div><p>Steakhouse bars open at 4. Dougherty's at Resorts is closest to the hotel, or Morton's at Caesars near Dock's. <a href="#happyhour">See the list</a>.</p></div>
+  <div class="tip"><div class="lbl">Happy hour option</div><p>Steakhouse bars open at 4. Morton's Power Hour at Caesars is the pick: petite filet sandwiches, smash burger sliders and short rib tacos, a short walk from Dock's for the 5:00 dinner. Park Place Prime at Bally's is the backup. <a href="#happyhour">See the list</a>.</p></div>
   <a class="trip-shows-link" href="{{ '/shows/' | relative_url }}#2026-12-11-goose">Setlist &amp; notes &rarr;</a>
   <a class="trip-shows-link" href="{{ '/shows/' | relative_url }}#2026-12-12-dogs-in-a-pile">Late-night setlist &amp; notes &rarr;</a>
 </div>
@@ -153,8 +153,8 @@ shows:
     <tbody>
       <tr class="hh-best"><td><a href="https://www.knifeandforkinn.com/location/knife-and-fork-inn" target="_blank" rel="noopener">Knife &amp; Fork Inn</a> <span class="hh-star">*</span><span class="hh-where">3600 Atlantic Ave</span></td><td>Fri and Sat, 4 to 6 PM</td><td>Half-price appetizers. Ribeye tips with frites $9, grilled tuna skewers $8.50, Kobe sliders, ribeye skewers, cheese plate, duck leg confit. The 1912 room, the classic pick.</td><td>Best Saturday swap for Tony's. About 1.3 mi from the Hall, Uber to the show.</td></tr>
       <tr class="hh-best"><td><a href="https://vicandanthonys.com/location/atlantic-city" target="_blank" rel="noopener">Vic &amp; Anthony's</a> <span class="hh-star">*</span><span class="hh-where">Golden Nugget, marina</span></td><td>Fri and Sat, 4 to 7 PM</td><td>Longest window in town. Menu not posted online.</td><td>Saturday, Uber both ways. Leave by 6:45 for the 7:30 show.</td></tr>
-      <tr><td><a href="https://resortsac.com/restaurants/fine-dining/doughertys-steakhouse-raw-bar" target="_blank" rel="noopener">Dougherty's Steakhouse &amp; Raw Bar</a><span class="hh-where">Resorts, 1133 Boardwalk</span></td><td>Fri and Sat, 4 to 6 PM &middot; late night 9 to 10 PM</td><td>Raw bar side. $1.50 select oysters, $1 clams, half-price select apps, drink specials. Late night: $6 drafts, $6 well cocktails.</td><td>Closest to the hotel. Easy Friday stop at 4 before Dock's.</td></tr>
-      <tr><td><a href="https://www.mortons.com/event/power-hour" target="_blank" rel="noopener">Morton's</a><span class="hh-where">Caesars, Bar 12-21</span></td><td>Fri only, 4 to 6 PM (Morton's site says 6:30, confirm) &middot; none Sat</td><td>Power Hour: petite filet sandwiches, smash burger sliders, mini crab cakes, wagyu smash burger, short rib tacos, truffle fries. Cocktails and wines by the glass.</td><td>Friday only. A short walk from Dock's and the Hall.</td></tr>
+      
+      <tr class="hh-best"><td><a href="https://www.mortons.com/event/power-hour" target="_blank" rel="noopener">Morton's</a> <span class="hh-star">*</span><span class="hh-where">Caesars, Bar 12-21</span></td><td>Fri only, 4 to 6 PM (Morton's site says 6:30, confirm) &middot; none Sat</td><td>Power Hour: petite filet sandwiches, smash burger sliders, mini crab cakes, wagyu smash burger, short rib tacos, truffle fries. Cocktails and wines by the glass.</td><td>Best Friday pick, 4 to 5 before Dock's. A short walk from Dock's and the Hall.</td></tr>
       <tr><td><a href="https://www.caesars.com/harrahs-ac/restaurants/gordon-ramsay-steak/social-hour-menu" target="_blank" rel="noopener">Gordon Ramsay Steak</a><span class="hh-where">Harrah's, marina</span></td><td>Not listed, call 609-441-5000</td><td>Social Hour: wings $9.99, Maine lobster roll $15.99, French dip $14.99, ahi tuna banh mi $15.99, onion dip $8.99, oysters $2.99 each, clams $1.99 each.</td><td>Uber. Confirm the days first.</td></tr>
       <tr><td><a href="https://www.visitatlanticcity.com/blog/post/atlantic-citys-top-cheers-worthy-happy-hours/" target="_blank" rel="noopener">Park Place Prime</a><span class="hh-where">Bally's</span></td><td>Fri and Sat, 4 to 6 PM</td><td>Bar and lounge specials. Menu not posted online.</td><td>Walkable to the Hall.</td></tr>
       <tr><td><a href="https://www.theoceanac.com/restaurants/ocean-steak" target="_blank" rel="noopener">Ocean Steak</a><span class="hh-where">Ocean Casino</span></td><td>Fri only, times not listed &middot; none Sat</td><td>Ocean Steak Hour: specialty cocktails and bar bites with an ocean view.</td><td>Friday only, Uber.</td></tr>
@@ -162,7 +162,7 @@ shows:
     </tbody>
   </table>
   </div>
-  <div class="entry">Out: Council Oak at Hard Rock (Monday to Wednesday only) and the Borgata steakhouses (no current happy hour found).</div>
+  <div class="entry">Out: Dougherty's at Resorts (happy hour is mostly raw bar, not our menu), Council Oak at Hard Rock (Monday to Wednesday only) and the Borgata steakhouses (no current happy hour found).</div>
 </div>
 
 <div class="memories-section" id="memories">
