@@ -81,6 +81,12 @@ shows:
     <div class="rec"><span class="cat">Neighborhood pub</span><h4>Christopher's</h4><div class="addr">108 N Wayne Ave, Wayne</div><p>Burgers, sandwiches, nachos, and craft beer. Opens 11 AM.</p></div>
     <div class="rec"><span class="cat">Diner</span><h4>Minella's Diner</h4><div class="addr">320 W Lancaster Ave, Wayne</div><p>Family diner since 1971. Breakfast all day, open early to late.</p></div>
   </div>
+  <div class="entry">Plan B if Jackson bails: skip Villanova and get a cheesesteak in South Philly on the way to the shore. John's and Tony Luke's are both off I-95 by the Walt Whitman Bridge, about 15 minutes from PHL. Eat around 1:15, in Atlantic City by about 3.</div>
+  <div class="recs">
+    <div class="rec"><span class="cat">The pick</span><h4>John's Roast Pork</h4><div class="addr">14 E Snyder Ave &middot; a couple minutes off I-95</div><p>Get the cheesesteak and the roast pork with spinach and provolone, and split them. Closes early, listed Tue to Sat until 5 or 7, so lunch only.</p></div>
+    <div class="rec"><span class="cat">Easiest</span><h4>Tony Luke's</h4><div class="addr">39 E Oregon Ave &middot; at the foot of the Walt Whitman Bridge</div><p>Walk-up window, eat and go. Open Mon to Sat 8 AM to 11 PM.</p></div>
+    <div class="rec"><span class="cat">Cult favorite</span><h4>Angelo's Pizzeria</h4><div class="addr">736 S 9th St, Italian Market &middot; about 10 minutes deeper into the city</div><p>Cash only, no seating, and the line can run long. Wed to Sun 11 AM to 7 PM. Only if there's time to burn.</p></div>
+  </div>
   <div class="entry">Keep the night low key. Drop the bags, one beer at The Seed (open until 9), then dinner at Cardinal at 7:30, and King's Pub if there's gas left in the tank.
     <div class="places"><span>The Seed (brewery)</span><span>Cardinal</span><span>King's Pub</span></div>
   </div>
