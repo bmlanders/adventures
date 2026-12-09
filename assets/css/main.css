@@ -480,6 +480,19 @@ main { max-width: 960px; margin: 0 auto; padding: 0 24px 84px; position: relativ
 }
 .tip p { margin: 0; font-size: 0.9rem; font-style: italic; }
 
+/* comparison table (e.g. a trip appendix) */
+.hh-wrap { overflow-x: auto; margin: 0 0 14px; -webkit-overflow-scrolling: touch; }
+.hh-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.86rem; }
+.hh-table th {
+  text-align: left; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--stone); padding: 8px 10px; border-bottom: 2px solid var(--green);
+}
+.hh-table td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
+.hh-table td:first-child { font-weight: 600; color: var(--ink); min-width: 140px; }
+.hh-table .hh-where { display: block; font-weight: 400; font-size: 0.76rem; font-style: italic; color: var(--stone); margin-top: 2px; }
+.hh-table tr.hh-best td:first-child { box-shadow: inset 3px 0 0 var(--gold); }
+.hh-star { color: var(--gold-deep); font-weight: 700; }
+
 /* two-up cards for the evening's dinner + show */
 .tonight { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .tonight .slot {
