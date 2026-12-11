@@ -28,18 +28,19 @@ maps:
       - { name: "The Seed", what: "Thu, a beer before dinner", lat: 39.3681814, lng: -74.4230217 }
       - { name: "Cardinal", what: "Thu dinner, 7:30 PM, booked", lat: 39.3583, lng: -74.4282 }
       - { name: "King's Pub", what: "Thu nightcap", lat: 39.3581688, lng: -74.4252523 }
-      - { name: "Hayday Coffee", what: "Fri and Sat coffee", lat: 39.3590865, lng: -74.4274354 }
-      - { name: "Jim Whelan Boardwalk Hall", what: "Goosemas, Fri and Sat 7:30 PM", kind: show, lat: 39.354905, lng: -74.438391 }
+      - { name: "Hayday Coffee", what: "Fri coffee before checkout", lat: 39.3590865, lng: -74.4274354 }
+      - { name: "Jim Whelan Boardwalk Hall", what: "Goose Fri and Sat 7:30 PM, Pigeons 1 AM Sat (Adrian Phillips Theatre)", kind: show, lat: 39.354905, lng: -74.438391 }
       - { name: "Angelo's Fairmount Tavern", what: "Fri lunch, Uber recommended", lat: 39.3602438, lng: -74.4413423 }
-      - { name: "The Biergarten", what: "Fri afternoon beer", lat: 39.3525475, lng: -74.4428569 }
+      - { name: "The Biergarten", what: "Fri afternoon beer, next to the hotel", lat: 39.3525475, lng: -74.4428569 }
       - { name: "South Beach Beer Garden", what: "Fri, Biergarten alternate", lat: 39.3505414, lng: -74.4486471 }
       - { name: "Hard Rock (Sound Waves)", what: "Dogs In A Pile, 1 AM Fri night", kind: show, lat: 39.3600959, lng: -74.4203123 }
       - { name: "The Palm", what: "Fri dinner, 5 PM, inside the Tropicana", lat: 39.3533, lng: -74.4447 }
-      - { name: "Absecon Lighthouse", what: "Sat morning", kind: sight, lat: 39.3664171, lng: -74.4141478 }
+      - { name: "Knife & Fork Inn", what: "Sat happy hour and dinner, 4:30 PM", lat: 39.35011, lng: -74.45346 }
+      - { name: "Anchor Rock Club", what: "Ruthie Bandit, 11 PM Fri", kind: show, lat: 39.3584, lng: -74.4271 }
+      - { name: "The West at Caesars", what: "Deadtronica, 9 PM Sat", kind: show, lat: 39.35582, lng: -74.43614 }
+      - { name: "Absecon Lighthouse", what: "Sat 11 AM, Uber", kind: sight, lat: 39.3664171, lng: -74.4141478 }
       - { name: "Center City Deli", what: "Sat lunch", lat: 39.36026, lng: -74.4322891 }
-      - { name: "Tony's Baltimore Grill", what: "Sat dinner", lat: 39.3546946, lng: -74.4458212 }
-      - { name: "Tennessee Avenue Beer Hall", what: "Backup bar near the Courtyard", lat: 39.3599144, lng: -74.4263941 }
-      - { name: "Perry's Cafe & Deli", what: "Backup bite near the Courtyard", lat: 39.3607671, lng: -74.4269571 }
+      - { name: "Tony's Baltimore Grill", what: "Late-night food, Sat backup", lat: 39.3546946, lng: -74.4458212 }
 shows:
   - { id: "2026-12-11-goose", label: "Goose · December 11, 2026" }
   - { id: "2026-12-12-dogs-in-a-pile", label: "Dogs In A Pile · late night, December 11, 2026" }
@@ -95,33 +96,37 @@ shows:
 
 <div class="day-block" id="dec11">
   <h3>Friday, Dec 11 · Goosemas Night One</h3>
-  <div class="day-sub">Move to the Tropicana, Angelo's for lunch, The Palm at 5, Goose at 7:30, Dogs In A Pile at 1 AM</div>
+  <div class="day-sub">Move to the Tropicana, Angelo's, a beer next door, The Palm at 5, Goose at 7:30, Ruthie Bandit at 11, Dogs In A Pile at 1 AM</div>
   <dl class="facts">
-    <div><dt>Morning</dt><dd>Coffee at Hayday, then check out of the Courtyard</dd></div>
-    <div><dt>Hotel move</dt><dd>Tropicana, 2831 Boardwalk &middot; about 1.5 mi down the island, a short drive &middot; park the rental in the Tropicana garage and drop the bags &middot; ask about early check-in (standard check-in is likely 4 PM)</dd></div>
-    <div><dt>Lunch</dt><dd>Angelo's Fairmount Tavern, 2300 Fairmount Ave &middot; old-school Italian, chicken parm, veal and pasta &middot; opens 11:30 AM &middot; about 0.6 mi from the Tropicana, quick Uber</dd></div>
-    <div><dt>Dinner</dt><dd>The Palm, inside the Tropicana (2801 Pacific Ave, The Quarter) &middot; 5:00 PM, the nicer dinner of the trip &middot; classic steakhouse, open 4 to 10 PM Fri &middot; book at 609-344-7256</dd></div>
-    <div><dt>Show</dt><dd>Goosemas Night One &middot; Jim Whelan Boardwalk Hall &middot; 7:30 PM &middot; about 0.4 mi up the Boardwalk from the Tropicana</dd></div>
-    <div><dt>Late night</dt><dd>Dogs In A Pile &middot; Sound Waves at Hard Rock Hotel &amp; Casino &middot; 1:00 AM (technically Sat) &middot; GA standing, tickets on Jen's Ticketmaster &middot; Uber from the Hall (about 1.1 mi), then Uber back to the Tropicana (about 1.5 mi)</dd></div>
+    <div><dt>8:30 AM</dt><dd>Coffee at Hayday, the last stop up north, then check out of the Courtyard</dd></div>
+    <div><dt>9:15 AM</dt><dd>Move to the Tropicana, 2831 Boardwalk &middot; about 1.5 mi by car &middot; park in the Tropicana garage (it stays there until Sunday) and drop the bags &middot; ask about early check-in (standard is likely 4 PM)</dd></div>
+    <div><dt>11:30 AM</dt><dd>Lunch at Angelo's Fairmount Tavern, 2300 Fairmount Ave &middot; old-school Italian, chicken parm, veal and pasta &middot; 0.6 mi, quick Uber or a 12 minute walk in daylight</dd></div>
+    <div><dt>1:00 PM</dt><dd>A beer at The Biergarten (2701 Boardwalk, next door) or South Beach Beer Garden (3207 Boardwalk) &middot; both on the south end, steps from the hotel</dd></div>
+    <div><dt>2:00 PM</dt><dd>Nap at the Tropicana, it's a 3 AM night &middot; optional instead: Crickets and Cicadas at 3 PM, Villain &amp; Saint at Ocean Casino (on your going list), Uber</dd></div>
+    <div><dt>4:00 PM</dt><dd>The Palm, inside the Tropicana (2801 Pacific Ave, The Quarter) &middot; bar happy hour 4 to 6:30, then dinner at 5:00, the nicer dinner of the trip &middot; 609-344-7256</dd></div>
+    <div><dt>7:30 PM</dt><dd>Goosemas Night One &middot; Jim Whelan Boardwalk Hall &middot; leave The Palm by 6:45, it's 0.4 mi up the Boardwalk</dd></div>
+    <div><dt>11:00 PM</dt><dd>Ruthie Bandit with DJ Morgan Peacock &middot; Anchor Rock Club, 247 S New York Ave &middot; $26.60, on your going list &middot; Uber from the Hall, about 1 mi</dd></div>
+    <div><dt>1:00 AM</dt><dd>Dogs In A Pile &middot; Sound Waves at Hard Rock &middot; GA standing, tickets on Jen's Ticketmaster &middot; Uber 0.4 mi from Anchor Rock, then Uber home to the Tropicana (about 1.5 mi)</dd></div>
   </dl>
   <div class="entry">Goose's first-ever shows in Atlantic City, and the 13th annual Goosemas run, always themed, always a batch of cover debuts nobody saw coming.</div>
-  <div class="tip"><div class="lbl">Happy hour option</div><p>The Palm's own bar happy hour runs 4 to 6:30 PM, so start at the bar downstairs and roll right into dinner at 5. Morton's Power Hour at Caesars (0.7 mi up the Boardwalk) is the backup. <a href="#happyhour">See the list</a>.</p></div>
+  <div class="tip"><div class="lbl">Late-night food</div><p>White House Subs inside Hard Rock until midnight, or Tony's Baltimore Grill, open 24 hours and two blocks from the Tropicana, on the way back to bed.</p></div>
   <a class="trip-shows-link" href="{{ '/shows/' | relative_url }}#2026-12-11-goose">Setlist &amp; notes &rarr;</a>
   <a class="trip-shows-link" href="{{ '/shows/' | relative_url }}#2026-12-12-dogs-in-a-pile">Late-night setlist &amp; notes &rarr;</a>
 </div>
 
 <div class="day-block" id="dec12">
   <h3>Saturday, Dec 12 · Goosemas Night Two</h3>
-  <div class="day-sub">Sleep in, the lighthouse, Tony's for dinner, Goose at 7:30, early night</div>
+  <div class="day-sub">North end by Uber in the morning, back south by 3, Knife &amp; Fork, Goose at 7:30, late-night options</div>
   <dl class="facts">
-    <div><dt>Morning</dt><dd>Sleep in, you earned it. Coffee at the Tropicana, or walk the Boardwalk up to Hayday (about 1.4 mi)</dd></div>
-    <div><dt>See</dt><dd>Absecon Lighthouse &middot; about 1.9 mi from the Tropicana, Uber</dd></div>
-    <div><dt>Lunch</dt><dd>Center City Deli &middot; about 0.9 mi from the Tropicana</dd></div>
-    <div><dt>Dinner</dt><dd>A drink at the hotel, then Tony's Baltimore Grill, two blocks inland from the Tropicana</dd></div>
-    <div><dt>Show</dt><dd>Goosemas Night Two &middot; Jim Whelan Boardwalk Hall &middot; 7:30 PM &middot; 0.4 mi up the Boardwalk, walk back the same way</dd></div>
+    <div><dt>10:00 AM</dt><dd>Sleep in. Coffee in The Quarter at the Tropicana</dd></div>
+    <div><dt>11:00 AM</dt><dd>Absecon Lighthouse, 31 S Rhode Island Ave &middot; about 1.9 mi, Uber &middot; museum free, climb $10, the tower isn't heated</dd></div>
+    <div><dt>12:15 PM</dt><dd>Lunch at Center City Deli, 1714 Atlantic Ave, on the way back south</dd></div>
+    <div><dt>1:30 PM</dt><dd>Optional, both on your going list: Be5D at 710 Dispensary, 112 Park Place (2 to 6 PM, 21+), or Flodown at Boardwalk Perks Cafe (noon to 5) &middot; then walk the Boardwalk south</dd></div>
+    <div><dt>3:00 PM</dt><dd>Back at the Tropicana. Rest, pack, and fill the rental's tank so Sunday is keys and go</dd></div>
+    <div><dt>4:30 PM</dt><dd>Knife &amp; Fork Inn, 3600 Atlantic Ave, 0.45 mi from the hotel &middot; bar happy hour until 6: half-price apps, ribeye tips with frites, Kobe sliders &middot; Tony's is the cheap backup</dd></div>
+    <div><dt>7:30 PM</dt><dd>Goosemas Night Two &middot; Jim Whelan Boardwalk Hall &middot; Uber over at 6:45, walk home 0.4 mi on the Boardwalk</dd></div>
+    <div><dt>Late night</dt><dd>Your call, both on your going list: Deadtronica at The West, Caesars (9 PM, free), then Pigeons Playing Ping Pong at 1 AM in the Adrian Phillips Theatre inside Boardwalk Hall &middot; the car leaves at 7:30 AM</dd></div>
   </dl>
-  <div class="tip"><div class="lbl">Happy hour option</div><p>Swap Tony's for steakhouse bar happy hour, 4 to 6 PM. Knife &amp; Fork is the pick, about half a mile from the Tropicana, then Uber to the Hall. <a href="#happyhour">See the list</a>.</p></div>
-  <div class="entry">Bed early after the show. The car leaves at 7:30 in the morning.</div>
   <a class="trip-shows-link" href="{{ '/shows/' | relative_url }}#2026-12-12-goose">Setlist &amp; notes &rarr;</a>
 </div>
 
