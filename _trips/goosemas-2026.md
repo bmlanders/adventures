@@ -3,7 +3,7 @@ title: "Goosemas in Atlantic City"
 status: upcoming
 dates: "Dec 10–13, 2026"
 sort_date: 2026-12-10
-route: "PHL · Villanova · rental car · Atlantic City, NJ · Jim Whelan Boardwalk Hall · four days"
+route: "PHL · Villanova · rental car · Atlantic City, NJ · Courtyard, then the Tropicana · Jim Whelan Boardwalk Hall · four days"
 blurb: "Down the shore for the 13th annual Goosemas, Goose's first-ever Atlantic City shows."
 maps:
   - title: "Philly side, Thursday"
@@ -23,10 +23,11 @@ maps:
     streetview: true
     focus_label: "Show every stop"
     points:
-      - { name: "Courtyard Beach Block", what: "Hotel, Thu to Sun", kind: hotel, lat: 39.3607749, lng: -74.4252971 }
+      - { name: "Tropicana", what: "Hotel from Fri morning, 2831 Boardwalk", kind: hotel, lat: 39.3523, lng: -74.4456 }
+      - { name: "Courtyard Beach Block", what: "Hotel Thu night only", kind: hotel, lat: 39.3607749, lng: -74.4252971 }
       - { name: "The Seed", what: "Thu, a beer before dinner", lat: 39.3681814, lng: -74.4230217 }
       - { name: "Cardinal", what: "Thu dinner, 7:30 PM, booked", lat: 39.3583, lng: -74.4282 }
-      - { name: "King's Pub", what: "Thu nightcap, Sat wings", lat: 39.3581688, lng: -74.4252523 }
+      - { name: "King's Pub", what: "Thu nightcap", lat: 39.3581688, lng: -74.4252523 }
       - { name: "Hayday Coffee", what: "Fri and Sat coffee", lat: 39.3590865, lng: -74.4274354 }
       - { name: "Jim Whelan Boardwalk Hall", what: "Goosemas, Fri and Sat 7:30 PM", kind: show, lat: 39.354905, lng: -74.438391 }
       - { name: "Angelo's Fairmount Tavern", what: "Fri lunch, Uber recommended", lat: 39.3602438, lng: -74.4413423 }
@@ -37,8 +38,8 @@ maps:
       - { name: "Absecon Lighthouse", what: "Sat morning", kind: sight, lat: 39.3664171, lng: -74.4141478 }
       - { name: "Center City Deli", what: "Sat lunch", lat: 39.36026, lng: -74.4322891 }
       - { name: "Tony's Baltimore Grill", what: "Sat dinner", lat: 39.3546946, lng: -74.4458212 }
-      - { name: "Tennessee Avenue Beer Hall", what: "Backup bar near the hotel", lat: 39.3599144, lng: -74.4263941 }
-      - { name: "Perry's Cafe & Deli", what: "Backup bite near the hotel", lat: 39.3607671, lng: -74.4269571 }
+      - { name: "Tennessee Avenue Beer Hall", what: "Backup bar near the Courtyard", lat: 39.3599144, lng: -74.4263941 }
+      - { name: "Perry's Cafe & Deli", what: "Backup bite near the Courtyard", lat: 39.3607671, lng: -74.4269571 }
 shows:
   - { id: "2026-12-11-goose", label: "Goose · December 11, 2026" }
   - { id: "2026-12-12-dogs-in-a-pile", label: "Dogs In A Pile · late night, December 11, 2026" }
@@ -94,16 +95,17 @@ shows:
 
 <div class="day-block" id="dec11">
   <h3>Friday, Dec 11 · Goosemas Night One</h3>
-  <div class="day-sub">Boardwalk, Angelo's for lunch, Dock's at 5, Goose at 7:30, Dogs In A Pile at 1 AM</div>
+  <div class="day-sub">Move to the Tropicana, Angelo's for lunch, Dock's at 5, Goose at 7:30, Dogs In A Pile at 1 AM</div>
   <dl class="facts">
-    <div><dt>Morning</dt><dd>Coffee at Hayday, then walk the Boardwalk</dd></div>
-    <div><dt>Lunch</dt><dd>Angelo's Fairmount Tavern, 2300 Fairmount Ave &middot; old-school Italian, chicken parm, veal and pasta &middot; opens 11:30 AM</dd></div>
+    <div><dt>Morning</dt><dd>Coffee at Hayday, then check out of the Courtyard</dd></div>
+    <div><dt>Hotel move</dt><dd>Tropicana, 2831 Boardwalk &middot; about 1.5 mi down the island, a short drive &middot; park the rental in the Tropicana garage and drop the bags &middot; ask about early check-in (standard check-in is likely 4 PM)</dd></div>
+    <div><dt>Lunch</dt><dd>Angelo's Fairmount Tavern, 2300 Fairmount Ave &middot; old-school Italian, chicken parm, veal and pasta &middot; opens 11:30 AM &middot; about 0.6 mi from the Tropicana, quick Uber</dd></div>
     <div><dt>Dinner</dt><dd>Dock's Oyster House &middot; 5:00 PM, the nicer dinner of the trip</dd></div>
-    <div><dt>Show</dt><dd>Goosemas Night One &middot; Jim Whelan Boardwalk Hall &middot; 7:30 PM &middot; about 0.8 mi from the hotel</dd></div>
-    <div><dt>Late night</dt><dd>Dogs In A Pile &middot; Sound Waves at Hard Rock Hotel &amp; Casino &middot; 1:00 AM (technically Sat) &middot; GA standing, tickets on Jen's Ticketmaster</dd></div>
+    <div><dt>Show</dt><dd>Goosemas Night One &middot; Jim Whelan Boardwalk Hall &middot; 7:30 PM &middot; about 0.4 mi up the Boardwalk from the Tropicana</dd></div>
+    <div><dt>Late night</dt><dd>Dogs In A Pile &middot; Sound Waves at Hard Rock Hotel &amp; Casino &middot; 1:00 AM (technically Sat) &middot; GA standing, tickets on Jen's Ticketmaster &middot; Uber from the Hall (about 1.1 mi), then Uber back to the Tropicana (about 1.5 mi)</dd></div>
   </dl>
   <div class="entry">Goose's first-ever shows in Atlantic City, and the 13th annual Goosemas run, always themed, always a batch of cover debuts nobody saw coming.</div>
-  <div class="tip"><div class="lbl">Happy hour option</div><p>Steakhouse bars open at 4. Morton's Power Hour at Caesars is the pick: petite filet sandwiches, smash burger sliders and short rib tacos, a short walk from Dock's for the 5:00 dinner. Park Place Prime at Bally's is the backup. <a href="#happyhour">See the list</a>.</p></div>
+  <div class="tip"><div class="lbl">Happy hour option</div><p>Steakhouse bars open at 4. Morton's Power Hour at Caesars is the pick: petite filet sandwiches, smash burger sliders and short rib tacos, a short walk from Dock's for the 5:00 dinner, and about 0.7 mi up the Boardwalk from the Tropicana. Park Place Prime at Bally's is the backup. <a href="#happyhour">See the list</a>.</p></div>
   <a class="trip-shows-link" href="{{ '/shows/' | relative_url }}#2026-12-11-goose">Setlist &amp; notes &rarr;</a>
   <a class="trip-shows-link" href="{{ '/shows/' | relative_url }}#2026-12-12-dogs-in-a-pile">Late-night setlist &amp; notes &rarr;</a>
 </div>
@@ -112,13 +114,13 @@ shows:
   <h3>Saturday, Dec 12 · Goosemas Night Two</h3>
   <div class="day-sub">Sleep in, the lighthouse, Tony's for dinner, Goose at 7:30, early night</div>
   <dl class="facts">
-    <div><dt>Morning</dt><dd>Sleep in, you earned it</dd></div>
-    <div><dt>See</dt><dd>Absecon Lighthouse</dd></div>
-    <div><dt>Lunch</dt><dd>Center City Deli</dd></div>
-    <div><dt>Dinner</dt><dd>King's Pub for a drink, then Tony's Baltimore Grill</dd></div>
-    <div><dt>Show</dt><dd>Goosemas Night Two &middot; Jim Whelan Boardwalk Hall &middot; 7:30 PM</dd></div>
+    <div><dt>Morning</dt><dd>Sleep in, you earned it. Coffee at the Tropicana, or walk the Boardwalk up to Hayday (about 1.4 mi)</dd></div>
+    <div><dt>See</dt><dd>Absecon Lighthouse &middot; about 1.9 mi from the Tropicana, Uber</dd></div>
+    <div><dt>Lunch</dt><dd>Center City Deli &middot; about 0.9 mi from the Tropicana</dd></div>
+    <div><dt>Dinner</dt><dd>A drink at the hotel, then Tony's Baltimore Grill, two blocks inland from the Tropicana</dd></div>
+    <div><dt>Show</dt><dd>Goosemas Night Two &middot; Jim Whelan Boardwalk Hall &middot; 7:30 PM &middot; 0.4 mi up the Boardwalk, walk back the same way</dd></div>
   </dl>
-  <div class="tip"><div class="lbl">Happy hour option</div><p>Swap Tony's for steakhouse bar happy hour, 4 to 6 PM. Knife &amp; Fork is the pick, then Uber to the Hall. <a href="#happyhour">See the list</a>.</p></div>
+  <div class="tip"><div class="lbl">Happy hour option</div><p>Swap Tony's for steakhouse bar happy hour, 4 to 6 PM. Knife &amp; Fork is the pick, about half a mile from the Tropicana, then Uber to the Hall. <a href="#happyhour">See the list</a>.</p></div>
   <div class="entry">Bed early after the show. The car leaves at 7:30 in the morning.</div>
   <a class="trip-shows-link" href="{{ '/shows/' | relative_url }}#2026-12-12-goose">Setlist &amp; notes &rarr;</a>
 </div>
@@ -128,7 +130,7 @@ shows:
   <div class="day-sub">Up at 7, on the road at 7:30, PHL and back to Chicago</div>
   <dl class="facts">
     <div><dt>Wake up</dt><dd>7:00 AM</dd></div>
-    <div><dt>Leave</dt><dd>Car out of the hotel at 7:30 AM, drop the rental at PHL around 8:45</dd></div>
+    <div><dt>Leave</dt><dd>Car out of the Tropicana garage at 7:30 AM, drop the rental at PHL around 8:45</dd></div>
     <div><dt>Flight</dt><dd>PHL &rarr; ORD, nonstop &middot; departs 10:53 AM EST, arrives 12:29 PM CST</dd></div>
   </dl>
 </div>
