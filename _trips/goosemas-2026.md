@@ -34,7 +34,7 @@ maps:
       - { name: "The Biergarten", what: "Fri afternoon beer", lat: 39.3525475, lng: -74.4428569 }
       - { name: "South Beach Beer Garden", what: "Fri, Biergarten alternate", lat: 39.3505414, lng: -74.4486471 }
       - { name: "Hard Rock (Sound Waves)", what: "Dogs In A Pile, 1 AM Fri night", kind: show, lat: 39.3600959, lng: -74.4203123 }
-      - { name: "Dock's Oyster House", what: "Fri dinner, 5 PM", lat: 39.3571431, lng: -74.4410102 }
+      - { name: "The Palm", what: "Fri dinner, 5 PM, inside the Tropicana", lat: 39.3533, lng: -74.4447 }
       - { name: "Absecon Lighthouse", what: "Sat morning", kind: sight, lat: 39.3664171, lng: -74.4141478 }
       - { name: "Center City Deli", what: "Sat lunch", lat: 39.36026, lng: -74.4322891 }
       - { name: "Tony's Baltimore Grill", what: "Sat dinner", lat: 39.3546946, lng: -74.4458212 }
@@ -95,17 +95,17 @@ shows:
 
 <div class="day-block" id="dec11">
   <h3>Friday, Dec 11 · Goosemas Night One</h3>
-  <div class="day-sub">Move to the Tropicana, Angelo's for lunch, Dock's at 5, Goose at 7:30, Dogs In A Pile at 1 AM</div>
+  <div class="day-sub">Move to the Tropicana, Angelo's for lunch, The Palm at 5, Goose at 7:30, Dogs In A Pile at 1 AM</div>
   <dl class="facts">
     <div><dt>Morning</dt><dd>Coffee at Hayday, then check out of the Courtyard</dd></div>
     <div><dt>Hotel move</dt><dd>Tropicana, 2831 Boardwalk &middot; about 1.5 mi down the island, a short drive &middot; park the rental in the Tropicana garage and drop the bags &middot; ask about early check-in (standard check-in is likely 4 PM)</dd></div>
     <div><dt>Lunch</dt><dd>Angelo's Fairmount Tavern, 2300 Fairmount Ave &middot; old-school Italian, chicken parm, veal and pasta &middot; opens 11:30 AM &middot; about 0.6 mi from the Tropicana, quick Uber</dd></div>
-    <div><dt>Dinner</dt><dd>Dock's Oyster House &middot; 5:00 PM, the nicer dinner of the trip</dd></div>
+    <div><dt>Dinner</dt><dd>The Palm, inside the Tropicana (2801 Pacific Ave, The Quarter) &middot; 5:00 PM, the nicer dinner of the trip &middot; classic steakhouse, open 4 to 10 PM Fri &middot; book at 609-344-7256</dd></div>
     <div><dt>Show</dt><dd>Goosemas Night One &middot; Jim Whelan Boardwalk Hall &middot; 7:30 PM &middot; about 0.4 mi up the Boardwalk from the Tropicana</dd></div>
     <div><dt>Late night</dt><dd>Dogs In A Pile &middot; Sound Waves at Hard Rock Hotel &amp; Casino &middot; 1:00 AM (technically Sat) &middot; GA standing, tickets on Jen's Ticketmaster &middot; Uber from the Hall (about 1.1 mi), then Uber back to the Tropicana (about 1.5 mi)</dd></div>
   </dl>
   <div class="entry">Goose's first-ever shows in Atlantic City, and the 13th annual Goosemas run, always themed, always a batch of cover debuts nobody saw coming.</div>
-  <div class="tip"><div class="lbl">Happy hour option</div><p>Steakhouse bars open at 4. Morton's Power Hour at Caesars is the pick: petite filet sandwiches, smash burger sliders and short rib tacos, a short walk from Dock's for the 5:00 dinner, and about 0.7 mi up the Boardwalk from the Tropicana. Park Place Prime at Bally's is the backup. <a href="#happyhour">See the list</a>.</p></div>
+  <div class="tip"><div class="lbl">Happy hour option</div><p>The Palm's own bar happy hour runs 4 to 6:30 PM, so start at the bar downstairs and roll right into dinner at 5. Morton's Power Hour at Caesars (0.7 mi up the Boardwalk) is the backup. <a href="#happyhour">See the list</a>.</p></div>
   <a class="trip-shows-link" href="{{ '/shows/' | relative_url }}#2026-12-11-goose">Setlist &amp; notes &rarr;</a>
   <a class="trip-shows-link" href="{{ '/shows/' | relative_url }}#2026-12-12-dogs-in-a-pile">Late-night setlist &amp; notes &rarr;</a>
 </div>
@@ -138,7 +138,7 @@ shows:
 <div class="day-block" id="todo">
   <h3>Still to do</h3>
   <div class="day-sub">Knock these out before we go</div>
-  <div class="entry">Reserve Dock's Oyster House for Fri at 5:00 PM</div>
+  <div class="entry">Reserve The Palm for Fri at 5:00 PM, 609-344-7256</div>
   <div class="entry">Book the rental car at PHL</div>
   <div class="entry">Confirm Dogs In A Pile door time and that the tickets are in hand</div>
   <div class="entry">Lock in Thursday timing and a lunch spot with Jackson</div>
@@ -153,10 +153,11 @@ shows:
   <table class="hh-table">
     <thead><tr><th>Steakhouse</th><th>Fri / Sat hours</th><th>What you get</th><th>Fit with the plan</th></tr></thead>
     <tbody>
+      <tr class="hh-best"><td><a href="https://thepalm.com/restaurants/atlantic-city/" target="_blank" rel="noopener">The Palm</a> <span class="hh-star">*</span><span class="hh-where">Tropicana, 2801 Pacific Ave</span></td><td>Fri, 4 to 6:30 PM (Sunday to Friday) &middot; none Sat</td><td>Bar happy hour at the classic steakhouse.</td><td>Friday pick. It's in the hotel, and dinner is there at 5.</td></tr>
       <tr class="hh-best"><td><a href="https://www.knifeandforkinn.com/location/knife-and-fork-inn" target="_blank" rel="noopener">Knife &amp; Fork Inn</a> <span class="hh-star">*</span><span class="hh-where">3600 Atlantic Ave</span></td><td>Fri and Sat, 4 to 6 PM</td><td>Half-price appetizers. Ribeye tips with frites $9, grilled tuna skewers $8.50, Kobe sliders, ribeye skewers, cheese plate, duck leg confit. The 1912 room, the classic pick.</td><td>Best Saturday swap for Tony's. About 1.3 mi from the Hall, Uber to the show.</td></tr>
       <tr class="hh-best"><td><a href="https://vicandanthonys.com/location/atlantic-city" target="_blank" rel="noopener">Vic &amp; Anthony's</a> <span class="hh-star">*</span><span class="hh-where">Golden Nugget, marina</span></td><td>Fri and Sat, 4 to 7 PM</td><td>Longest window in town. Menu not posted online.</td><td>Saturday, Uber both ways. Leave by 6:45 for the 7:30 show.</td></tr>
       
-      <tr class="hh-best"><td><a href="https://www.mortons.com/event/power-hour" target="_blank" rel="noopener">Morton's</a> <span class="hh-star">*</span><span class="hh-where">Caesars, Bar 12-21</span></td><td>Fri only, 4 to 6 PM (Morton's site says 6:30, confirm) &middot; none Sat</td><td>Power Hour: petite filet sandwiches, smash burger sliders, mini crab cakes, wagyu smash burger, short rib tacos, truffle fries. Cocktails and wines by the glass.</td><td>Best Friday pick, 4 to 5 before Dock's. A short walk from Dock's and the Hall.</td></tr>
+      <tr class="hh-best"><td><a href="https://www.mortons.com/event/power-hour" target="_blank" rel="noopener">Morton's</a> <span class="hh-star">*</span><span class="hh-where">Caesars, Bar 12-21</span></td><td>Fri only, 4 to 6 PM (Morton's site says 6:30, confirm) &middot; none Sat</td><td>Power Hour: petite filet sandwiches, smash burger sliders, mini crab cakes, wagyu smash burger, short rib tacos, truffle fries. Cocktails and wines by the glass.</td><td>Friday backup to The Palm's bar. About 0.7 mi up the Boardwalk from the Tropicana.</td></tr>
       <tr><td><a href="https://www.caesars.com/harrahs-ac/restaurants/gordon-ramsay-steak/social-hour-menu" target="_blank" rel="noopener">Gordon Ramsay Steak</a><span class="hh-where">Harrah's, marina</span></td><td>Not listed, call 609-441-5000</td><td>Social Hour: wings $9.99, Maine lobster roll $15.99, French dip $14.99, ahi tuna banh mi $15.99, onion dip $8.99, oysters $2.99 each, clams $1.99 each.</td><td>Uber. Confirm the days first.</td></tr>
       <tr><td><a href="https://www.visitatlanticcity.com/blog/post/atlantic-citys-top-cheers-worthy-happy-hours/" target="_blank" rel="noopener">Park Place Prime</a><span class="hh-where">Bally's</span></td><td>Fri and Sat, 4 to 6 PM</td><td>Bar and lounge specials. Menu not posted online.</td><td>Walkable to the Hall.</td></tr>
       <tr><td><a href="https://www.theoceanac.com/restaurants/ocean-steak" target="_blank" rel="noopener">Ocean Steak</a><span class="hh-where">Ocean Casino</span></td><td>Fri only, times not listed &middot; none Sat</td><td>Ocean Steak Hour: specialty cocktails and bar bites with an ocean view.</td><td>Friday only, Uber.</td></tr>
