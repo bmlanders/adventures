@@ -43,7 +43,7 @@ maps:
       - { name: "Tony's Baltimore Grill", what: "Late-night food, Sat backup", lat: 39.3546946, lng: -74.4458212 }
 shows:
   - { id: "2026-12-11-goose", label: "Goose · December 11, 2026" }
-  - { id: "2026-12-12-dogs-in-a-pile", label: "Dogs In A Pile · late night, December 11, 2026" }
+  - { id: "2026-12-11-dogs-in-a-pile", label: "Dogs In A Pile · late night, December 11, 2026" }
   - { id: "2026-12-12-goose", label: "Goose · December 12, 2026" }
 ---
 
@@ -111,7 +111,7 @@ shows:
   <div class="entry">Goose's first-ever shows in Atlantic City, and the 13th annual Goosemas run, always themed, always a batch of cover debuts nobody saw coming.</div>
   <div class="tip"><div class="lbl">Late-night food</div><p>White House Subs inside Hard Rock until midnight, or Tony's Baltimore Grill, open 24 hours and two blocks from the Tropicana, on the way back to bed.</p></div>
   <a class="trip-shows-link" href="{{ '/shows/' | relative_url }}#2026-12-11-goose">Setlist &amp; notes &rarr;</a>
-  <a class="trip-shows-link" href="{{ '/shows/' | relative_url }}#2026-12-12-dogs-in-a-pile">Late-night setlist &amp; notes &rarr;</a>
+  <a class="trip-shows-link" href="{{ '/shows/' | relative_url }}#2026-12-11-dogs-in-a-pile">Late-night setlist &amp; notes &rarr;</a>
 </div>
 
 <div class="day-block" id="dec12">
