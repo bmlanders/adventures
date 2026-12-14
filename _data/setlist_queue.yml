@@ -1,0 +1,49 @@
+# Weekly setlist lookup queue for /shows/.
+# Read and written by Claude's Monday scheduled task (see PROJECT_NOTES.md, "Weekly setlist lookups").
+# Jekyll never outputs _data files, so nothing here shows on the site.
+#
+# status:
+#   upcoming  - show date hasn't passed yet
+#   pending   - date passed, no setlist found on setlist.fm yet (attempts counts weekly tries)
+#   asked     - 3+ tries with nothing, Brendan has been asked what to do
+#   done      - setlist added to shows/index.html
+# A show is assumed attended unless it's in `skipped`.
+
+shows:
+  - id: 2026-12-30-greensky-bluegrass
+    band: Greensky Bluegrass
+    date: 2026-12-30
+    venue: The Salt Shed, Chicago, IL
+    source: told in project chat
+    status: upcoming
+    attempts: 0
+  - id: 2026-12-31-greensky-bluegrass
+    band: Greensky Bluegrass
+    date: 2026-12-31
+    venue: The Salt Shed, Chicago, IL
+    source: told in project chat
+    status: upcoming
+    attempts: 0
+  - id: 2027-01-01-greensky-bluegrass
+    band: Greensky Bluegrass
+    date: 2027-01-01
+    venue: Wings Event Center, Kalamazoo, MI
+    source: told in project chat
+    status: upcoming
+    attempts: 0
+  - id: 2027-01-02-greensky-bluegrass
+    band: Greensky Bluegrass
+    date: 2027-01-02
+    venue: Wings Event Center, Kalamazoo, MI
+    source: told in project chat
+    status: upcoming
+    attempts: 0
+
+# Shows never to add, even if a ticket email turns up for them.
+skipped:
+  - band: Wilco
+    date: 2026-12-05
+    why: Brendan didn't go (skip any Wilco Winterlude 2026 ticket)
+  - band: Dogs In A Pile
+    date: 2026-12-12
+    why: not a real show

@@ -177,6 +177,30 @@ toward any state; that's expected, not a bug to chase.
 own entry in `check.js`'s render targets — it isn't picked up by the trips
 loop since it isn't a collection file.
 
+### Weekly setlist lookups
+
+A Claude scheduled task runs every Monday morning (Chicago time) and keeps
+`/shows/` current. Its queue is `_data/setlist_queue.yml` (Jekyll never
+outputs `_data`, so it isn't on the site). Each run:
+
+1. Gathers shows from two places: what Brendan mentions in the Claude
+   project, and ticket confirmations forwarded from his main Gmail to the
+   inbox Claude reads (Ticketmaster, AXS, Seated, etc.). New ones go in the
+   queue as `upcoming`, and get an "Upcoming, setlist to come" card on
+   `/shows/` like the Greensky New Year's run.
+2. Assumes he went unless the show is listed under `skipped`.
+3. For each show whose date has passed, finds the setlist on setlist.fm and
+   fills it into the existing card (same `id`, no duplicate), with the
+   "View full setlist" link, then marks it `done`.
+4. **Never leaves a past show on the page without a setlist.** If setlist.fm
+   has nothing yet, it stays `pending` and retries the next week. After 3
+   tries Brendan gets asked (status `asked`) whether to keep waiting, use
+   another source, or drop it.
+
+This sandbox can't `curl` setlist.fm (proxy blocks it), but WebFetch on
+setlist.fm pages and its `/search?query=` page works. New cities still need
+a `CITY_COORDS` pin.
+
 ### Trip route map
 
 Every trip's layout (`_layouts/trip.html`) renders a `.trip-map` under the
