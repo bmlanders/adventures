@@ -46,9 +46,8 @@ blurb: "Every show worth the drive from now into next summer, sorted by date. Bo
 
 <div class="day-block" id="dec" data-until="2026-12-31">
   <h3>December</h3>
-  <div class="day-sub">Wilco at Thalia, Delvon Lamarr in Milwaukee and Chicago, moe. owns the third weekend, then New Year's</div>
+  <div class="day-sub">Delvon Lamarr in Milwaukee and Chicago, moe. owns the third weekend, then New Year's</div>
 
-  <div class="entry"><span class="t" style="min-width:92px;">Tue 12/8</span><div class="entry-body"><em>Wilco</em> · Thalia Hall, Chicago · local, last of the Winterlude run</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Fri 12/11</span><div class="entry-body"><em>Aoife O'Donovan and Chris Thile</em> · St. Cecilia, Grand Rapids · about an hour from Hartford</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Fri 12/11</span><div class="entry-body"><em>The Reverend Peyton's Big Damn Band</em> · Shank Hall, Milwaukee · 1.5h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Fri 12/11</span><div class="entry-body"><em>Henhouse Prowlers</em> · Lincoln Hall, Chicago · local</div></div>
