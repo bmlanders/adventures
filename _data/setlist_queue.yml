@@ -39,6 +39,56 @@ shows:
     status: upcoming
     attempts: 0
 
+  - id: 2027-02-19-billy-strings
+    band: Billy Strings
+    date: 2027-02-19
+    venue: Bridgestone Arena, Nashville, TN
+    source: nashville-2027 trip page
+    status: upcoming
+    attempts: 0
+  - id: 2027-02-20-billy-strings
+    band: Billy Strings
+    date: 2027-02-20
+    venue: Bridgestone Arena, Nashville, TN
+    source: nashville-2027 trip page
+    status: upcoming
+    attempts: 0
+  - id: 2027-03-11-andy-falco-travis-book
+    band: Andy Falco & Travis Book
+    date: 2027-03-11
+    venue: Ludlow Garage, Cincinnati, OH
+    source: Ticketmaster email (Jerry Garcia Duo show)
+    status: upcoming
+    attempts: 0
+  - id: 2027-04-11-daniel-donato
+    band: Daniel Donato
+    date: 2027-04-11
+    venue: Ponte Vedra Concert Hall, Ponte Vedra Beach, FL
+    source: AXS email, st-augustine-2027 trip page
+    status: upcoming
+    attempts: 0
+  - id: 2027-04-13-billy-strings
+    band: Billy Strings
+    date: 2027-04-13
+    venue: St. Augustine Amphitheatre, St. Augustine, FL
+    source: AXS email, st-augustine-2027 trip page
+    status: upcoming
+    attempts: 0
+  - id: 2027-08-05-billy-strings
+    band: Billy Strings
+    date: 2027-08-05
+    venue: Big Sky Events Arena, Big Sky, MT
+    source: wildlands-2027 trip page
+    status: upcoming
+    attempts: 0
+  - id: 2027-08-06-dave-matthews-band
+    band: Dave Matthews Band
+    date: 2027-08-06
+    venue: Big Sky Events Arena, Big Sky, MT
+    source: wildlands-2027 trip page
+    status: upcoming
+    attempts: 0
+
 # Shows never to add, even if a ticket email turns up for them.
 skipped:
   - band: Wilco
@@ -46,4 +96,4 @@ skipped:
     why: Brendan didn't go (skip any Wilco Winterlude 2026 ticket)
   - band: Dogs In A Pile
     date: 2026-12-12
-    why: not a real show
+    why: not a real show. The ticket says Sat Dec 12, 1:00 AM, but that's the late-night set after Goose on 12/11, already logged as 2026-12-11-dogs-in-a-pile

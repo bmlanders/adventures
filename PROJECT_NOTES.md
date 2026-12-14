@@ -183,19 +183,26 @@ A Claude scheduled task runs every Monday morning (Chicago time) and keeps
 `/shows/` current. Its queue is `_data/setlist_queue.yml` (Jekyll never
 outputs `_data`, so it isn't on the site). Each run:
 
-1. Gathers shows from two places: what Brendan mentions in the Claude
-   project, and ticket confirmations forwarded from his main Gmail to the
-   inbox Claude reads (Ticketmaster, AXS, Seated, etc.). New ones go in the
-   queue as `upcoming`, and get an "Upcoming, setlist to come" card on
-   `/shows/` like the Greensky New Year's run.
+1. Gathers shows from three places: what Brendan mentions in the Claude
+   project, ticket confirmations forwarded from his main Gmail to the inbox
+   Claude reads (Ticketmaster, AXS, Seated, etc.), and the `shows:` lists in
+   trip front matter. New ones go in the queue as `upcoming`. Use the trip
+   page's `id` when there is one, so the trip's show links land on the card.
 2. Assumes he went unless the show is listed under `skipped`.
-3. For each show whose date has passed, finds the setlist on setlist.fm and
-   fills it into the existing card (same `id`, no duplicate), with the
-   "View full setlist" link, then marks it `done`.
-4. **Never leaves a past show on the page without a setlist.** If setlist.fm
-   has nothing yet, it stays `pending` and retries the next week. After 3
-   tries Brendan gets asked (status `asked`) whether to keep waiting, use
-   another source, or drop it.
+3. For each show whose date has passed, finds the setlist on setlist.fm.
+   If the card already exists (like the Greensky New Year's run, added early
+   as "Upcoming, setlist to come"), fills the setlist into it. Otherwise adds
+   a new card in date order, with the setlist. Either way it adds the "View
+   full setlist" link and marks the show `done`.
+4. **Never adds a past show without a setlist.** Queued shows don't get a
+   card until their setlist exists, because the page counts and maps every
+   card. If setlist.fm has nothing yet, the show stays `pending` and is
+   retried the next week. After 3 tries Brendan gets asked (status `asked`)
+   whether to keep waiting, use another source, or drop it.
+
+**Late-night ticket dates.** A ticket for a late-night set can carry the
+next calendar day (Dogs In A Pile's says "Sat Dec 12, 1:00 AM"). Log it
+under the night it belongs to; that's how the phantom 12/12 show happened.
 
 This sandbox can't `curl` setlist.fm (proxy blocks it), but WebFetch on
 setlist.fm pages and its `/search?query=` page works. New cities still need
