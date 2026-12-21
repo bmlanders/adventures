@@ -18,12 +18,11 @@ blurb: "Every show worth the drive from now into next summer, sorted by date. Bo
   <div class="day-sub">These are locked, so everything below works around them</div>
 
   <dl class="facts">
-    <div><dt>Fri to Sat, Dec 11 to 12</dt><dd><b>Goose</b> · Goosemas, both nights · Jim Whelan Boardwalk Hall, Atlantic City, plus <em>Dogs In A Pile</em> late night Fri at the Hard Rock · <a href="{{ '/trips/goosemas-2026/' | relative_url }}">trip plan</a></dd></div>
     <div><dt>Wed to Thu, Dec 30 to 31</dt><dd><b>Greensky Bluegrass</b> · The Salt Shed, Chicago · 2-day GA floor passes, 7:00 PM Wed and 8:30 PM Thu</dd></div>
     <div><dt>Fri to Sat, Jan 1 to 2</dt><dd><b>Greensky Bluegrass</b> · Wings Event Center, Kalamazoo</dd></div>
     <div><dt>Fri to Sat, Feb 19 to 20</dt><dd><b>Billy Strings</b> · Bridgestone Arena, Nashville · <a href="{{ '/trips/nashville-2027/' | relative_url }}">trip plan</a></dd></div>
     <div><dt>Thu, Mar 11</dt><dd><em>Andy Falco &amp; Travis Book</em> · Jerry Garcia Duo · Ludlow Garage, Cincinnati · 7:30 PM ET · 4 seats, Sec 2 Row D</dd></div>
-    <div><dt>Sat to Sun, Apr 10 to 18</dt><dd><b>St. Augustine trip</b> · <b>Daniel Donato's Cosmic Country</b> Sun 4/11 in Ponte Vedra Beach, then <b>Billy Strings</b> Mon to Tue 4/12 to 13 and <b>Goose</b> Thu to Sat 4/15 to 17 at the St. Augustine Amphitheatre · Mon Billy and all Goose tickets still to buy · <a href="{{ '/trips/st-augustine-2027/' | relative_url }}">trip plan</a></dd></div>
+    <div><dt>Sat to Sun, Apr 10 to 18</dt><dd><b>St. Augustine trip</b> · <b>Daniel Donato's Cosmic Country</b> Sun 4/11 in Ponte Vedra Beach, then <b>Billy Strings</b> Mon to Tue 4/12 to 13 and <b>Goose</b> Thu to Sat 4/15 to 17 at the St. Augustine Amphitheatre · Sat Goose tickets in hand, Mon Billy and Thu and Fri Goose still to buy · <a href="{{ '/trips/st-augustine-2027/' | relative_url }}">trip plan</a></dd></div>
     <div><dt>Sat to Fri, May 22 to 28</dt><dd>Rhythm &amp; Sails · sailing the Grenadines with musicians on the boats, lineup still to come · <a href="{{ '/trips/rhythm-sails-2027/' | relative_url }}">trip plan</a></dd></div>
     <div><dt>Thu to Fri, Aug 5 to 6</dt><dd><b>Billy Strings</b> and <b>Dave Matthews</b> · Wildlands, Big Sky Events Arena, Big Sky MT · <a href="{{ '/trips/wildlands-2027/' | relative_url }}">trip plan</a></dd></div>
   </dl>

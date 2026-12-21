@@ -80,7 +80,7 @@ shows:
   <div class="day-sub">Last night in town</div>
   <dl class="facts">
     <div><dt>Show</dt><dd>Goose &middot; St. Augustine Amphitheatre &middot; 6:30 PM</dd></div>
-    <div><dt>Tickets</dt><dd>Not yet &middot; buying last minute</dd></div>
+    <div><dt>Tickets</dt><dd>Got them &middot; 2 reserved seats, Section 203 &middot; from CashorTrade, the seller is transferring them to the original ticketing account, so watch for that</dd></div>
   </dl>
 </div>
 
