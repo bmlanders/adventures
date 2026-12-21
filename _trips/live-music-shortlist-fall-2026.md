@@ -34,35 +34,25 @@ blurb: "Every show worth the drive from now into next summer, sorted by date. Bo
 
 <div class="day-block" id="new">
   <h3>New since the last update</h3>
-  <div class="day-sub">Updated Dec 7, 2026</div>
+  <div class="day-sub">Updated Dec 21, 2026</div>
 
-  <div class="entry"><span class="t" style="min-width:92px;">Wed 12/16</span><div class="entry-body"><b>Delvon Lamarr Organ Trio</b>, Milwaukee (Fri 12/18 in Chicago)</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Thu 2/11</span><div class="entry-body"><b>Widespread Panic</b>, three nights at The Truth, Nashville (Feb 11 to 13)</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Sun 3/7</span><div class="entry-body"><b>James McMurtry</b>, Evanston</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Sat 3/13</span><div class="entry-body"><em>The Mary Wallopers</em>, Chicago</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Changed</span><div class="entry-body">Cleared out the first week of December now that it's come and gone, Wilco included.</div></div>
+  <div class="entry"><span class="t" style="min-width:92px;">Tue 2/9</span><div class="entry-body"><b>Spafford</b>, Pittsburgh, the night before Bowling Green</div></div>
+  <div class="entry"><span class="t" style="min-width:92px;">Fri 3/12</span><div class="entry-body"><em>Gaelic Storm</em>, two nights in Chicago, then Milwaukee on St. Patrick's Day</div></div>
+  <div class="entry"><span class="t" style="min-width:92px;">Sun 3/21</span><div class="entry-body"><em>The Mary Wallopers</em>, Indianapolis and Milwaukee (Tue 3/23), on top of the Chicago date</div></div>
+  <div class="entry"><span class="t" style="min-width:92px;">Changed</span><div class="entry-body">Goosemas is in the books, so it's off the calendar, along with everything else through Dec 20 (moe. at Garcia's, Delvon Lamarr, Dogs In A Pile, Los Lobos).</div></div>
 </div>
 
 <div class="day-block" id="dec" data-until="2026-12-31">
   <h3>December</h3>
-  <div class="day-sub">Delvon Lamarr in Milwaukee and Chicago, moe. owns the third weekend, then New Year's</div>
+  <div class="day-sub">Toy Factory Project at the Ryman and Spafford in Milwaukee, then Greensky for New Year's</div>
 
-  <div class="entry"><span class="t" style="min-width:92px;">Fri 12/11</span><div class="entry-body"><em>Aoife O'Donovan and Chris Thile</em> · St. Cecilia, Grand Rapids · about an hour from Hartford</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Fri 12/11</span><div class="entry-body"><em>The Reverend Peyton's Big Damn Band</em> · Shank Hall, Milwaukee · 1.5h</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Fri 12/11</span><div class="entry-body"><em>Henhouse Prowlers</em> · Lincoln Hall, Chicago · local</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Wed to Fri</span><div class="entry-body"><em>Los Lobos</em> · City Winery Chicago and Arcada, St. Charles · Dec 16 to 18</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Wed 12/16</span><div class="entry-body"><b>Delvon Lamarr Organ Trio</b> · Shank Hall, Milwaukee · 1.5h</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Thu 12/17</span><div class="entry-body"><em>Ricky Skaggs &amp; Kentucky Thunder</em> · Arcada Theatre, St. Charles · 1h</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Thu to Fri</span><div class="entry-body"><em>Dogs In A Pile</em> · Garcia's (Thu) and Thalia Hall (Fri), Chicago · Dec 17 to 18 · local (Sat 12/19 at The Vogue, Indianapolis)</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Fri 12/18</span><div class="entry-body"><b>Delvon Lamarr Organ Trio</b> · Reggies, Chicago · local</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Fri to Sun</span><div class="entry-body"><b>moe.</b> · Garcia's, Chicago · Dec 18 to 20 · local</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Mon to Tue</span><div class="entry-body"><em>Toy Factory Project</em>, a Marshall Tucker Band tribute with <b>Marcus King</b>, <b>Sam Bush</b> and more · Ryman, Nashville · Dec 28 to 29 · 7h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Tue 12/29</span><div class="entry-body"><b>Spafford</b> · Vivarium, Milwaukee · 1.5h (runs through Thu 12/31, but you have Greensky those nights)</div></div>
 </div>
 
 <div class="day-block" id="winter" data-until="2027-04-30">
   <h3>January to April</h3>
-  <div class="day-sub">Umphrey's in Aurora and South Bend, Yonder in Evanston, Spafford, Greensky and three nights of Panic in February, The High Kings at the Vic, Pigeons in Milwaukee, McMurtry in Evanston, The Mary Wallopers at the Riv, then Greensky's big March swing through the Midwest and Dan Tyminski at The Caverns</div>
+  <div class="day-sub">Umphrey's in Aurora and South Bend, Yonder in Evanston, Spafford, Greensky and three nights of Panic in February, The High Kings at the Vic, Pigeons in Milwaukee, McMurtry in Evanston, Gaelic Storm and The Mary Wallopers for St. Patrick's season, then Greensky's big March swing through the Midwest and Dan Tyminski at The Caverns</div>
 
   <div class="entry"><span class="t" style="min-width:92px;">Thu 1/7</span><div class="entry-body"><em>G. Love &amp; Special Sauce</em> · Moontown Brewing, Whitestown IN · 3h (Wed 1/6 at Blueberry Hill, St. Louis)</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Fri to Sat</span><div class="entry-body"><em>Chicago Farmer</em> · Hey Nonny, Arlington Heights · Jan 15 to 16 · 1h</div></div>
@@ -77,7 +67,7 @@ blurb: "Every show worth the drive from now into next summer, sorted by date. Bo
   <div class="entry"><span class="t" style="min-width:92px;">Wed 2/3</span><div class="entry-body"><em>Umphrey's McGee</em> · Detroit, venue still to be named · 4.5h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Fri 2/5</span><div class="entry-body"><em>The Marshall Tucker Band</em> · Hard Rock Casino, Gary IN · 45 min (Sat 2/27 at The Caverns, Pelham TN)</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Wed 2/10</span><div class="entry-body"><b>Greensky Bluegrass</b> with Clay Street Unit · Globe Iron, Cleveland · 5h</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Wed to Fri</span><div class="entry-body"><b>Spafford</b> · Cla-Zel Theater, Bowling Green OH (Wed 2/10 · 4h), Ludlow Garage, Cincinnati (Thu 2/11 · 4.5h) and Eastside Bowl, Nashville (Fri 2/12 · 7h) · also Wed 2/17 at The Regency Live, Springfield MO</div></div>
+  <div class="entry"><span class="t" style="min-width:92px;">Tue to Fri</span><div class="entry-body"><b>Spafford</b> · Thunderbird Music Hall, Pittsburgh (Tue 2/9 · 7h), Cla-Zel Theater, Bowling Green OH (Wed 2/10 · 4h), Ludlow Garage, Cincinnati (Thu 2/11 · 4.5h) and Eastside Bowl, Nashville (Fri 2/12 · 7h) · also Wed 2/17 at The Regency Live, Springfield MO</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Thu to Sat</span><div class="entry-body"><b>Widespread Panic</b>, their first time at The Truth · Nashville · Feb 11 to 13 · 7h. Spafford at Eastside Bowl Fri 2/12 makes it an easy doubleheader weekend.</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Fri 2/12</span><div class="entry-body"><b>Chicken Wire Empire</b> with Sicard Hollow · Garcia's, Chicago · local</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Sat 2/13</span><div class="entry-body"><em>Tab Benoit &amp; Duane Betts</em> · The Caverns, Pelham TN · 8h</div></div>
@@ -93,8 +83,9 @@ blurb: "Every show worth the drive from now into next summer, sorted by date. Bo
   <div class="entry"><span class="t" style="min-width:92px;">Sat 3/6</span><div class="entry-body"><b>Pigeons Playing Ping Pong</b> with Hot Like Mars · Headliners Music Hall, Louisville · 5h, last night of the run</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Sun 3/7</span><div class="entry-body"><b>James McMurtry</b> · SPACE, Evanston · 1h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Thu 3/11</span><div class="entry-body"><b>Warren Haynes</b> · Schermerhorn Symphony Center, Nashville · Mar 11 to 12 · 7h</div></div>
+  <div class="entry"><span class="t" style="min-width:92px;">Fri to Sat</span><div class="entry-body"><em>Gaelic Storm</em>, St. Patrick's tour · House of Blues, Chicago · Mar 12 to 13 · local (Wed 3/17 at the Pabst Theater, Milwaukee · 1.5h, on St. Patrick's Day itself)</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Sat 3/13</span><div class="entry-body"><b>Greensky Bluegrass</b> with Miles Miller · Riverside Theater, Milwaukee · 1.5h (Fri 3/12 at the Palace Theatre, St. Paul)</div></div>
-  <div class="entry"><span class="t" style="min-width:92px;">Sat 3/13</span><div class="entry-body"><em>The Mary Wallopers</em>, the Dundalk ballad-and-banjo crew, Paddywhackery tour · Riviera Theatre, Chicago · local, but it's the same night as Greensky in Milwaukee</div></div>
+  <div class="entry"><span class="t" style="min-width:92px;">Sat 3/13</span><div class="entry-body"><em>The Mary Wallopers</em>, the Dundalk ballad-and-banjo crew, Paddywhackery tour · Riviera Theatre, Chicago · local, but it's the same night as Greensky in Milwaukee. Also Sun 3/21 at The Vogue, Indianapolis (3h) and Tue 3/23 at The Argo, Milwaukee (1.5h), which clears the conflict.</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Sun 3/14</span><div class="entry-body"><em>Dan Tyminski</em> · The Caverns, Pelham TN · 8h</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Tue 3/16</span><div class="entry-body"><b>Greensky Bluegrass</b> · Blue Gate Performing Arts Center, Shipshewana IN · 2.5h, about 1.5h from Hartford</div></div>
   <div class="entry"><span class="t" style="min-width:92px;">Thu 3/18</span><div class="entry-body"><b>Greensky Bluegrass</b> · The Pageant, St. Louis · 4.5h</div></div>
