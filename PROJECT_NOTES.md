@@ -361,6 +361,12 @@ of `main.css` (`fl-` classes). It calls the Worker's `/flights` route through
   Google doesn't support it (`ABROAD` airports), and the page says so.
 - Never more than one stop (`STOPS`). "Nonstop only" starts ticked and filters
   results already on the page, so flipping it doesn't use a search.
+- Buy or wait (`advise`): points for Google's price level, today's price against
+  its own last 60 days, and Google's published booking windows (`WINDOWS`,
+  refresh yearly). A judgment call, not a forecast, and the page says so. History
+  comes from the Worker's `/price-check`, one extra search per direction. Google
+  only gives it for one airport pair with basic economy included. Without it the
+  call falls back to timing only.
 - One search covers up to 7 airports per side. Each day in each direction is one
   search against the 250 a month.
 - 50 and 100 mile options are straight-line distance from the city's first

@@ -66,6 +66,7 @@ editing page, tap Sign in with Google. Good for about 90 days.
 
 ## Later
 
+- Flights page says the Worker needs an update: paste in the new `worker.js` (below).
 - Turning on the Flights page: update the Worker code (below), then add the `SERPAPI_KEY` secret (step 3). The free SerpApi plan is 250 searches a month.
 - Add or remove someone: edit `ALLOWED_EMAILS` in the Worker settings. Removal takes effect immediately.
 - Sign-in suddenly fails with GitHub errors: the Worker's `GITHUB_TOKEN` expired. Make a new one (step 2) and replace the secret.

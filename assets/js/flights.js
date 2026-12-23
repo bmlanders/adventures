@@ -367,7 +367,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     return legs;
   }
   function changed() {
-    const o = read(), k = plan(o).reduce((s, l) => s + l.days.length, 0);
+    const o = read(), k = plan(o).reduce((s, l) => s + l.days.length + 1, 0); // + 1 for the price check
     $('cost').textContent = k ? `Uses ${k} of our 250 free searches a month.` : '';
     store.set('form', o);
   }
@@ -467,6 +467,69 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     return u ? `Nonstop, and $${u.price - p.price} less than United's best nonstop.` : 'Best nonstop. United has none that fits.';
   }
 
+  // ---- buy now or wait ----
+  // Google's booking windows, in days before departure (Google Flights, 2026,
+  // five years of fares): cheapest range hi..lo, cheapest day best.
+  // blog.google/products-and-platforms/products/search/holiday-travel-trends-2026/
+  const WINDOWS = {
+    us: { hi: 57, best: 39, lo: 22, what: 'US flights' },
+    xmas: { hi: 67, best: 56, lo: 33, what: 'Christmas week flights' },
+    abroad: { hi: 133, best: 89, lo: 50, what: 'International flights' },
+  };
+  const abroad = f => ABROAD.includes(f.from) || ABROAD.includes(f.to);
+  const windowFor = f => abroad(f) ? WINDOWS.abroad : /-12-(2\d|3[01])/.test(f.dep) ? WINDOWS.xmas : WINDOWS.us;
+  const until = d => { const [y, m, k] = parts(d), [a, b, c] = parts(today()); return Math.round((Date.UTC(y, m - 1, k) - Date.UTC(a, b - 1, c)) / 864e5); };
+  const tipKey = f => [f.from, f.to, f.dep.slice(0, 10), f.stops ? 1 : 0].join('|');
+
+  // Google's price_insights -> the few numbers we use
+  function trend(data) {
+    const p = data && data.price_insights, h = ((p && p.price_history) || []).map(x => x[1]).filter(Number.isFinite);
+    if (!p || !Number.isFinite(p.lowest_price)) return null;
+    const enough = h.length > 13;
+    return { now: p.lowest_price, level: p.price_level, range: p.typical_price_range || null, min: enough ? Math.min(...h) : null, max: enough ? Math.max(...h) : null };
+  }
+  // A rough guide, not a forecast: points for each sign the price has room to fall.
+  function advise(f, t) {
+    const day = f.dep.slice(0, 10), left = until(day), w = windowFor(f), out = abroad(f), why = [], late = left < w.lo;
+    let pts = late ? -3 : !out && left > w.best ? 1 : 0;
+    if (t) {
+      const low = /low/.test(t.level), high = /high/.test(t.level);
+      pts += high ? 2 : low ? -2 : 0;
+      why.push(`Google's cheapest ${f.stops ? 'flight' : 'nonstop'} from ${f.from} is $${t.now}, ${low ? 'low' : high ? 'high' : 'normal'} for this route${t.range ? ` (usually $${t.range[0]} to $${t.range[1]})` : ''}.`);
+      if (t.min != null) {
+        if (t.max <= t.min * 1.05) why.push('It has barely moved in two months.');
+        else if (t.now <= t.min * 1.03) { pts -= 1; why.push("That's about the lowest it's been in two months."); }
+        else { if (t.now >= t.min * 1.15) pts += 1; why.push(`It's been as low as $${t.min} in the past two months.`); }
+      }
+    }
+    if (late) why.push(`${w.what} are usually cheapest ${w.lo} to ${w.hi} days out, and this one leaves in ${left}.`);
+    else if (out) why.push(`${w.what} rarely drop much, so Google says to book as soon as you can.`);
+    else if (left > w.best) why.push(`${w.what} are usually cheapest about ${w.best} days out, around ${nice(shift(day, -w.best))}.`);
+    else why.push(`${w.what} are usually cheapest ${w.lo} to ${w.hi} days out, and you're in that window.`);
+    const wait = pts > 0;
+    if (wait) why.push(`Buy by ${nice(shift(day, -w.lo))} either way.`);
+    else if (united(f)) why.push('If it drops after you buy, United usually lets you switch and keep the difference as a credit.');
+    return { cls: wait ? 'wait' : 'buy', head: pts > 1 ? 'Wait to buy' : wait ? 'Fine to wait' : 'Buy now', odds: pts > 1 ? 'Good chance it drops' : wait ? 'Some chance it drops' : 'Not likely to drop', why: why.join(' ') };
+  }
+  async function checkPrice(f) {
+    const v = view, k = tipKey(f);
+    v.tips = v.tips || {};
+    if (v.tips[k]) return;
+    v.tips[k] = { busy: true }; draw();
+    try {
+      const data = await LOT.worker(`price-check?from=${f.from}&to=${f.to}&date=${f.dep.slice(0, 10)}&nonstop=${f.stops ? 0 : 1}`);
+      if (data.service) throw new Error('the Worker needs its latest update.');
+      const t = trend(data);
+      v.tips[k] = { t, note: t ? '' : 'Google has no price history for this one, so this is timing only.' };
+    } catch (x) { v.tips[k] = { note: `Timing only. No price history: ${x.message}` }; }
+    if (view === v) { draw(); store.set('last', v); }
+  }
+  function tip(f, i) {
+    const got = (view.tips || {})[tipKey(f)], a = advise(f, got && got.t);
+    const foot = !got ? `Timing only. <button type="button" class="ct-link" data-tip="${i}">Check price history</button> (1 search)` : got.busy ? 'Checking the price history&hellip;' : esc(got.note);
+    return `<div class="fl-tip ${a.cls}"><strong>${a.head}</strong> <span>${a.odds}</span><p>${esc(a.why)}</p>${foot ? `<p class="hint">${foot}</p>` : ''}</div>`;
+  }
+
   // ---- links out ----
   const google = f => 'https://www.google.com/travel/flights?q=' + encodeURIComponent(`one way flights from ${f.from} to ${f.to} on ${f.dep.slice(0, 10)}`);
   function book(f, n) {
@@ -490,6 +553,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     if ($('ns').checked && one) return `No nonstops ${day.length ? 'in that time window' : 'this day'}.${other}<br><button type="button" class="ct-link" data-one>Show ${one} one-stop flight${s(one)}</button>`;
     return day.length ? `Nothing leaves in that time window.${other}` : 'Nothing with one stop or fewer. Try more airports or another day.';
   }
+  const pickOf = leg => best(inWindow(leg, flights(leg, leg.sel || leg.date)));
   let view = null;
   function draw() {
     if (!view) { $('sum').innerHTML = $('legs').innerHTML = ''; return; }
@@ -517,6 +581,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
           <div class="fl-top"><h3>${esc(p.airlines.join(' + '))}</h3><div class="fl-price">$${p.price}</div></div>
           <p><b>${esc(when(p))}</b><br>${esc(how(p))}<br>${esc(p.no)}${p.late ? '. Often 30+ minutes late.' : ''}</p>
           <p>${esc(why(p, list))}</p>
+          ${tip(p, i)}
           <div class="fl-links">${link(u, 'Check on ' + b, 'btn')}${b === 'Google Flights' ? '' : link(google(p), 'Google Flights', 'btn secondary')}</div>
         </div>
         ${save.length ? `<div class="section-rule"><span class="eyebrow">Ways to save</span></div><ul class="fl-list save">${save.map(([f, t]) => row(f, n, t)).join('')}</ul>` : ''}
@@ -526,7 +591,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
 
     const ok = picks.length && picks.every(Boolean), total = ok ? picks.reduce((s, f) => s + f.price, 0) : 0;
     const city = s => esc(s.replace(/ \(.*/, ''));
-    $('sum').innerHTML = ok ? `<strong>${city(view.o.from)} to ${city(view.o.to)}: $${total} per person</strong>${n > 1 ? `, about $${total * n} for ${n}` : ''}.${picks[1] && picks[0].from !== picks[1].to ? ` <strong>Heads up: out of ${esc(picks[0].from)}, back into ${esc(picks[1].to)}.</strong>` : ''}${picks[1] && picks[0].to !== picks[1].from ? ` <strong>Lands at ${esc(picks[0].to)}, but leaves from ${esc(picks[1].from)}.</strong>` : ''}<br><span class="hint">Checked ${esc(new Date(view.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}. ${view.legs.some(l => [...l.a, ...l.b].some(a => ABROAD.includes(a))) ? 'International fares can include basic economy, so check the fare type.' : 'No basic economy, carry-on included.'} Pick the window or aisle seat when you book.</span>` : '';
+    $('sum').innerHTML = ok ? `<strong>${city(view.o.from)} to ${city(view.o.to)}: $${total} per person</strong>${n > 1 ? `, about $${total * n} for ${n}` : ''}.${picks[1] && picks[0].from !== picks[1].to ? ` <strong>Heads up: out of ${esc(picks[0].from)}, back into ${esc(picks[1].to)}.</strong>` : ''}${picks[1] && picks[0].to !== picks[1].from ? ` <strong>Lands at ${esc(picks[0].to)}, but leaves from ${esc(picks[1].from)}.</strong>` : ''}<br><span class="hint">Checked ${esc(new Date(view.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}. ${view.legs.some(l => [...l.a, ...l.b].some(a => ABROAD.includes(a))) ? 'International fares can include basic economy, so check the fare type.' : 'No basic economy, carry-on included.'} Pick the window or aisle seat when you book. Buy or wait is a rough guide. Its price history covers the cheapest ticket, basic economy included, so it can run below the fare here.</span>` : '';
   }
 
   async function search(e) {
@@ -550,6 +615,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
       if (legs.every(l => l.days.every(d => l.fares[d].err))) return say(failed, true);
       view = { o, legs, at: Date.now() };
       draw(); store.set('last', view);
+      legs.map(pickOf).filter(Boolean).forEach(checkPrice);
       say(failed ? 'Part of that search failed: ' + failed : '', !!failed);
       $('results').scrollIntoView();
     } finally { $('go').disabled = false; }
@@ -588,7 +654,8 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
   $('fill').onclick = typed;
   $('ask').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); typed(); } };
   $('legs').onclick = e => {
-    const b = e.target.closest('[data-day],[data-all],[data-one]'); if (!b) return;
+    const b = e.target.closest('[data-day],[data-all],[data-one],[data-tip]'); if (!b) return;
+    if (b.dataset.tip) return void checkPrice(pickOf(view.legs[b.dataset.tip]));
     if ('one' in b.dataset) { $('ns').checked = false; changed(); return draw(); }
     if (b.dataset.day) { const l = view.legs[b.dataset.leg]; l.sel = b.dataset.day; l.all = false; } else view.legs[b.dataset.all].all = true;
     draw();

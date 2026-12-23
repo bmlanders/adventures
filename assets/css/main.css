@@ -933,6 +933,13 @@ input[type=tel], .modal-card input[type=url] { width: 100%; font-family: var(--s
 .fl-price { font-family: var(--serif); font-size: 2rem; font-weight: 600; line-height: 1; color: var(--green); }
 .fl-pick p { margin: 8px 0 0; font-size: 0.92rem; color: var(--ink-soft); }
 .fl-pick p b { color: var(--ink); }
+.fl-tip { margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--green-pale); font-size: 0.9rem; }
+.fl-tip.wait { background: var(--gold-soft); }
+.fl-tip strong { color: var(--green-deep); margin-right: 8px; }
+.fl-tip.wait strong { color: var(--gold-deep); }
+.fl-tip span { color: var(--ink-soft); }
+.fl-tip p { margin: 4px 0 0; font-size: 0.86rem; }
+.fl-tip .hint { font-size: 0.8rem; color: var(--ink-soft); }
 .fl-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .fl-list { list-style: none; margin: 0; padding: 0; }
 .fl-list li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 0.86rem; color: var(--stone); }
