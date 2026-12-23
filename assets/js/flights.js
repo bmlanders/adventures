@@ -338,9 +338,11 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
 
   // ---- form ----
   const FIELDS = ['d1', 'a1', 'b1', 'd2', 'a2', 'b2', 'n'];
-  const BLANK = { from: HOME, to: 'Nashville', d1: '', a1: 0, b1: 24, d2: '', a2: 0, b2: 24, n: 1, early: false, late: false, rf: 0, rt: 0 };
+  const FLEX = ['e1', 'l1', 'e2', 'l2'];  // a day earlier / later, per direction
+  const BLANK = { from: HOME, to: 'Nashville', d1: '', a1: 0, b1: 24, d2: '', a2: 0, b2: 24, n: 1, e1: false, l1: false, e2: false, l2: false, rf: 0, rt: 0 };
   function read() {
-    const o = { from: $('from').value, to: $('to').value, fa: ticked('from'), ta: ticked('to'), rf: radius.from, rt: radius.to, early: $('early').checked, late: $('late').checked };
+    const o = { from: $('from').value, to: $('to').value, fa: ticked('from'), ta: ticked('to'), rf: radius.from, rt: radius.to };
+    FLEX.forEach(k => { o[k] = $(k).checked; });
     FIELDS.forEach(k => { o[k] = $(k).value; });
     return o;
   }
@@ -350,15 +352,15 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     radius.from = +o.rf || 0; radius.to = +o.rt || 0;
     drawAirports('from', o.fa); drawAirports('to', o.ta);
     FIELDS.forEach(k => { $(k).value = String(o[k]); });
-    $('early').checked = !!o.early; $('late').checked = !!o.late;
+    FLEX.forEach(k => { $(k).checked = !!o[k]; });
     changed();
   }
   function plan(o) {
     const legs = [];
-    const add = (date, a, b, lo, hi) => legs.push({ date, a, b, lo: +lo, hi: +hi,
-      days: [...(o.early && shift(date, -1) >= today() ? [shift(date, -1)] : []), date, ...(o.late ? [shift(date, 1)] : [])] });
-    if (o.d1) add(o.d1, o.fa, o.ta, o.a1, o.b1);
-    if (o.d2) add(o.d2, o.ta, o.fa, o.a2, o.b2);
+    const add = (date, a, b, lo, hi, early, late, first) => legs.push({ date, a, b, lo: +lo, hi: +hi,
+      days: [...(early && shift(date, -1) >= first ? [shift(date, -1)] : []), date, ...(late ? [shift(date, 1)] : [])] });
+    if (o.d1) add(o.d1, o.fa, o.ta, o.a1, o.b1, o.e1, o.l1, today());
+    if (o.d2) add(o.d2, o.ta, o.fa, o.a2, o.b2, o.e2, o.l2, o.d1 || today());
     return legs;
   }
   function changed() {
@@ -407,7 +409,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     if (n) o.n = +n[1] || ['two', 'three', 'four', 'five', 'six'].indexOf(n[1]) + 2;
     const mi = t.match(/within\s+(50|100)\s*mi/);
     if (mi) o.rt = +mi[1];
-    if (/flexible|day either|give or take/.test(t)) o.early = o.late = true;
+    if (/flexible|day either|give or take/.test(t)) o.e1 = o.l1 = o.e2 = o.l2 = true;
     if (!o.to) notes.push("I didn't spot a city from the list.");
     if (!o.d1) notes.push("I didn't spot a date.");
     return { o, notes };

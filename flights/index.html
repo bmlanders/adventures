@@ -38,14 +38,20 @@ title: "Flights"
     <div><label for="fl-a1">Not before</label><select id="fl-a1"></select></div>
     <div><label for="fl-b1">Not after</label><select id="fl-b1"></select></div>
   </div>
+  <div class="fl-chips" role="group" aria-label="Flexible departure date">
+    <label class="fl-chip"><input type="checkbox" id="fl-e1">Check a day earlier</label>
+    <label class="fl-chip"><input type="checkbox" id="fl-l1">Check a day later</label>
+  </div>
   <div class="fl-three">
     <div class="fl-date"><label for="fl-d2">Return <span class="ct-opt">(blank for one way)</span></label><input type="date" id="fl-d2"></div>
     <div><label for="fl-a2">Not before</label><select id="fl-a2"></select></div>
     <div><label for="fl-b2">Not after</label><select id="fl-b2"></select></div>
   </div>
+  <div class="fl-chips" role="group" aria-label="Flexible return date">
+    <label class="fl-chip"><input type="checkbox" id="fl-e2">Check a day earlier</label>
+    <label class="fl-chip"><input type="checkbox" id="fl-l2">Check a day later</label>
+  </div>
   <div class="fl-chips" style="margin-top:18px;">
-    <label class="fl-chip"><input type="checkbox" id="fl-early">Check a day earlier</label>
-    <label class="fl-chip"><input type="checkbox" id="fl-late">Check a day later</label>
     <label class="fl-chip">Travelers <select id="fl-n"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
   </div>
   <div class="fl-go"><button class="btn" id="fl-go">Search flights</button><span class="hint" id="fl-cost"></span></div>
