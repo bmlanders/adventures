@@ -2,6 +2,7 @@
 // (Google Flights via SerpApi), so searching needs the Google sign-in.
 (function () {
   const EDGE = 75;   // another airline's nonstop has to save this much to beat United
+  const STOPS = 1;   // never show anything with more stops than this
   const MAX = 7;     // airports per side in one search
 
   // code, latitude, longitude, name. Airports with regular airline service.
@@ -339,10 +340,11 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
   // ---- form ----
   const FIELDS = ['d1', 'a1', 'b1', 'd2', 'a2', 'b2', 'n'];
   const FLEX = ['e1', 'l1', 'e2', 'l2'];  // a day earlier / later, per direction
-  const BLANK = { from: HOME, to: 'Nashville', d1: '', a1: 0, b1: 24, d2: '', a2: 0, b2: 24, n: 1, e1: false, l1: false, e2: false, l2: false, rf: 0, rt: 0 };
+  const BLANK = { from: HOME, to: 'Nashville', d1: '', a1: 0, b1: 24, d2: '', a2: 0, b2: 24, n: 1, e1: false, l1: false, e2: false, l2: false, ns: true, rf: 0, rt: 0 };
   function read() {
     const o = { from: $('from').value, to: $('to').value, fa: ticked('from'), ta: ticked('to'), rf: radius.from, rt: radius.to };
     FLEX.forEach(k => { o[k] = $(k).checked; });
+    o.ns = $('ns').checked;
     FIELDS.forEach(k => { o[k] = $(k).value; });
     return o;
   }
@@ -353,6 +355,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     drawAirports('from', o.fa); drawAirports('to', o.ta);
     FIELDS.forEach(k => { $(k).value = String(o[k]); });
     FLEX.forEach(k => { $(k).checked = !!o[k]; });
+    $('ns').checked = !!o.ns;
     changed();
   }
   function plan(o) {
@@ -420,7 +423,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     const seen = new Set(), out = [];
     [...(data.best_flights || []), ...(data.other_flights || [])].forEach(x => {
       const s = x.flights || [], a = s[0], z = s[s.length - 1];
-      if (!a || !Number.isFinite(x.price)) return;
+      if (!a || !Number.isFinite(x.price) || s.length - 1 > STOPS) return;
       const f = {
         price: x.price, airlines: [...new Set(s.map(q => q.airline))], no: s.map(q => q.flight_number).join(', '),
         from: a.departure_airport.id, to: z.arrival_airport.id, dep: a.departure_airport.time, arr: z.arrival_airport.time,
@@ -447,6 +450,9 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
   const cheapest = l => l.slice().sort((a, b) => a.price - b.price || a.mins - b.mins)[0];
   const nicest = l => l.slice().sort((a, b) => worth(a) - worth(b))[0];
   const inWindow = (leg, l) => l.filter(f => { const h = +f.dep.slice(11, 13) + f.dep.slice(14, 16) / 60; return h >= leg.lo && h <= leg.hi; });
+  // One day's flights we'd actually take. The checkbox filters what we already
+  // have, so flipping it after a search doesn't use another one.
+  const flights = (leg, d, any) => ((leg.fares[d] || {}).list || []).filter(f => f.stops <= (!any && $('ns').checked ? 0 : STOPS));
   function best(list) {
     const ns = list.filter(f => !f.stops), pool = ns.length ? ns : list;
     if (!pool.length) return null;
@@ -478,24 +484,30 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     const [b, u] = book(f, n);
     return `<li><div><b>${esc(title || f.airlines.join(' + '))}</b>${title ? esc(f.airlines.join(' + ')) + ', ' : ''}${esc(when(f))}<br>${esc(how(f))}</div><div class="fl-amt"><b>$${f.price}</b>${link(u, b)}</div></li>`;
   }
+  function none(leg, d, day) {
+    const one = inWindow(leg, flights(leg, d, true)).length, s = n => n === 1 ? '' : 's';
+    const other = day.length ? ` ${day.length} ${$('ns').checked ? 'nonstop' : 'flight'}${s(day.length)} at other times.` : '';
+    if ($('ns').checked && one) return `No nonstops ${day.length ? 'in that time window' : 'this day'}.${other}<br><button type="button" class="ct-link" data-one>Show ${one} one-stop flight${s(one)}</button>`;
+    return day.length ? `Nothing leaves in that time window.${other}` : 'Nothing with one stop or fewer. Try more airports or another day.';
+  }
   let view = null;
   function draw() {
     if (!view) { $('sum').innerHTML = $('legs').innerHTML = ''; return; }
     const n = +view.o.n || 1, picks = [];
     $('legs').innerHTML = view.legs.map((leg, i) => {
-      const sel = leg.sel || leg.date, day = leg.fares[sel] || { list: [] }, list = inWindow(leg, day.list), p = best(list);
+      const sel = leg.sel || leg.date, err = (leg.fares[sel] || {}).err, day = flights(leg, sel), list = inWindow(leg, day), p = best(list);
       picks.push(p);
-      const strip = leg.days.length > 1 ? `<div class="fl-days">${leg.days.map(d => { const r = leg.fares[d], b = r && best(inWindow(leg, r.list));
+      const strip = leg.days.length > 1 ? `<div class="fl-days">${leg.days.map(d => { const r = leg.fares[d], b = best(inWindow(leg, flights(leg, d)));
         return `<button type="button" data-leg="${i}" data-day="${d}" aria-pressed="${d === sel}">${esc(nice(d))}<b>${b ? '$' + b.price : r && r.err ? 'Failed' : 'None'}</b></button>`; }).join('')}</div>` : '';
       const head = `<section><div class="eyebrow">${i ? 'Return' : 'Outbound'}</div><h2>${esc(nice(sel))}</h2>${strip}`;
-      if (!p) return `${head}<div class="ct-empty" style="margin-top:14px;">${day.err ? esc(day.err) : day.list.length ? `Nothing leaves in that time window. ${day.list.length} flights leave at other times.` : 'No flights found. Try more airports or another day.'}</div></section>`;
+      if (!p) return `${head}<div class="ct-empty" style="margin-top:14px;">${err ? esc(err) : none(leg, sel, day)}</div></section>`;
 
       const save = [];
       const offer = (l, label) => { const f = cheapest(l.filter(x => p.price - x.price >= 25)); if (f && !save.some(s => s[0] === f)) save.push([f, `Save $${p.price - f.price} ${label}`]); };
       offer(list.filter(f => !f.stops), 'on another nonstop');
       offer(list.filter(f => f.stops && f.mins <= p.mins + 180), 'with a stop');
-      offer(day.list.filter(f => !list.includes(f) && f.stops <= p.stops), 'at another time');
-      leg.days.filter(d => d !== sel).forEach(d => offer(inWindow(leg, (leg.fares[d] || { list: [] }).list).filter(f => f.stops <= p.stops), `on ${nice(d)}`));
+      offer(day.filter(f => !list.includes(f) && f.stops <= p.stops), 'at another time');
+      leg.days.filter(d => d !== sel).forEach(d => offer(inWindow(leg, flights(leg, d)).filter(f => f.stops <= p.stops), `on ${nice(d)}`));
 
       const rank = f => f.price - (united(f) ? EDGE : 0);
       const rest = list.filter(f => f !== p).sort((a, b) => (a.stops > 0) - (b.stops > 0) || rank(a) - rank(b) || a.dep.localeCompare(b.dep));
@@ -562,6 +574,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     $(side).onchange = () => { drawAirports(side); changed(); };
     $(side + '-a').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; radius[side] = +b.dataset.r; drawAirports(side); changed(); };
   });
+  $('ns').onchange = draw;
   $('d1').min = $('d2').min = today();
   const form = document.getElementById('search');
   form.addEventListener('change', changed);
@@ -569,20 +582,21 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
   const typed = () => {
     if (!$('ask').value.trim()) return;
     const { o, notes } = understand($('ask').value);
-    fill({ to: $('to').value, ...o });
+    fill({ to: $('to').value, ns: $('ns').checked, ...o });
     say(notes.length ? notes.join(' ') : 'Filled in. Check it over, then search.', notes.length > 0);
   };
   $('fill').onclick = typed;
   $('ask').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); typed(); } };
   $('legs').onclick = e => {
-    const b = e.target.closest('[data-day],[data-all]'); if (!b) return;
+    const b = e.target.closest('[data-day],[data-all],[data-one]'); if (!b) return;
+    if ('one' in b.dataset) { $('ns').checked = false; changed(); return draw(); }
     if (b.dataset.day) { const l = view.legs[b.dataset.leg]; l.sel = b.dataset.day; l.all = false; } else view.legs[b.dataset.all].all = true;
     draw();
   };
   const picks = [...document.querySelectorAll('#fl-trips a')];
   picks.forEach(a => {
     a.hidden = a.dataset.out < today();
-    a.onclick = e => { e.preventDefault(); fill({ from: a.dataset.from || HOME, to: a.dataset.to || HOME, d1: a.dataset.out, d2: a.dataset.back }); say(''); };
+    a.onclick = e => { e.preventDefault(); fill({ from: a.dataset.from || HOME, to: a.dataset.to || HOME, d1: a.dataset.out, d2: a.dataset.back, ns: $('ns').checked }); say(''); };
   });
   $('trips').hidden = !picks.some(a => !a.hidden);
 

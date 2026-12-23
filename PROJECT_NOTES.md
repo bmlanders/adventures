@@ -359,6 +359,8 @@ of `main.css` (`fl-` classes). It calls the Worker's `/flights` route through
 - Pick rules: nonstop first, then United unless another nonstop is $75+ cheaper
   (`EDGE`). Basic economy is excluded, except on international flights, where
   Google doesn't support it (`ABROAD` airports), and the page says so.
+- Never more than one stop (`STOPS`). "Nonstop only" starts ticked and filters
+  results already on the page, so flipping it doesn't use a search.
 - One search covers up to 7 airports per side. Each day in each direction is one
   search against the 250 a month.
 - 50 and 100 mile options are straight-line distance from the city's first
