@@ -350,6 +350,22 @@ git ls-remote https://github.com/bmlanders/adventures.git refs/heads/main
 
 Never handle the user's GitHub token.
 
+### Flights (`/flights/`)
+
+Page in `flights/index.html`, logic in `assets/js/flights.js`, styles at the end
+of `main.css` (`fl-` classes). It calls the Worker's `/flights` route through
+`LOT.worker(path)`; the SerpApi key lives only in the Worker (`SERPAPI_KEY`).
+
+- Pick rules: nonstop first, then United unless another nonstop is $75+ cheaper
+  (`EDGE`). Basic economy is excluded, except on international flights, where
+  Google doesn't support it (`ABROAD` airports), and the page says so.
+- One search covers up to 7 airports per side. Each day in each direction is one
+  search against the 250 a month.
+- 50 and 100 mile options are straight-line distance from the city's first
+  airport, using coordinates in `AIRPORTS` (from OurAirports, trimmed by hand).
+- West Palm Beach is `DJT`, not `PBI`, since August 18, 2026.
+- "Still to book" links come from `fly:` in trip front matter. Remove it once booked.
+
 ## Sign-in (Google via a Cloudflare Worker)
 
 Added Nov 2026 because pasting a GitHub token on every device was a dealbreaker.

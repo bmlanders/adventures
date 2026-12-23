@@ -807,9 +807,9 @@ footer.site-footer a { color: var(--stone); }
 }
 
 @media (max-width: 560px) {
-  .masthead { padding: 46px 20px 36px; }
+  .masthead { padding: 46px 20px 36px; margin-left: -16px; margin-right: -16px; }
   .masthead h1 { font-size: 1.8rem; }
-  .trip-hero { padding: 36px 20px 28px; }
+  .trip-hero { padding: 36px 20px 28px; margin-left: -16px; margin-right: -16px; }
   .trip-hero h1 { font-size: 1.55rem; }
   .trip-map { height: 220px; }
   .trip-map.trip-map-multi.tall { height: 420px; }
@@ -890,3 +890,63 @@ input[type=tel], .modal-card input[type=url] { width: 100%; font-family: var(--s
   .ct-toolbar select { flex: 1 1 100%; }
   .site-nav a + a { margin-left: 14px; }
 }
+
+/* ===== Flights (/flights/) ===== */
+.fl-picks { position: static; padding: 0; margin: 0; background: none; }
+.fl-ask { display: flex; gap: 10px; }
+.fl-ask input { flex: 1; min-width: 0; }
+.fl-ask .btn { flex: none; }
+.fl-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.fl-three { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0 14px; }
+.fl-two > div, .fl-three > div { min-width: 0; }
+.card-block .fl-three input, .card-block .fl-three select, .card-block .fl-two > div > select { height: 46px; }
+.fl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.fl-chip {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0; min-height: 40px; padding: 4px 14px;
+  border: 1px solid var(--line); border-radius: 30px; background: var(--card); cursor: pointer;
+}
+.fl-chip:has(input:checked) { background: var(--green-pale); border-color: var(--green); color: var(--green-deep); }
+.fl-chip input { width: 16px; height: 16px; margin: 0; accent-color: var(--green); }
+.fl-chip select { width: auto; border: none; padding: 4px; background: transparent; font-weight: 600; }
+.fl-radius { flex: 0 0 100%; max-width: max-content; }
+.fl-radius button { padding: 7px 13px; font-size: 0.8rem; white-space: nowrap; }
+.fl-chips .hint { flex: 0 0 100%; margin: 0; }
+.fl-picks a[hidden], #fl-trips[hidden] { display: none; }
+.fl-go { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 20px; }
+.fl-go .hint { margin: 0; }
+#fl-msg:empty { display: none; }
+#fl-results { scroll-margin-top: 16px; }
+.fl-legs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 30px 24px; }
+.fl-legs section { min-width: 0; }
+.fl-legs h2 { font-size: 1.42rem; margin: 0; }
+.fl-legs .section-rule { margin: 26px 0 6px; }
+.fl-days { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-top: 12px; }
+.fl-days button {
+  font: 600 0.8rem/1.35 var(--sans); color: var(--ink-soft); background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 4px; cursor: pointer;
+}
+.fl-days button b { display: block; font-size: 1rem; }
+.fl-days [aria-pressed=true] { background: var(--green); border-color: var(--green); color: #fff; }
+.fl-pick { margin: 14px 0 0; border-top: 2px solid var(--gold); }
+.fl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.fl-top h3 { font-size: 1.35rem; }
+.fl-price { font-family: var(--serif); font-size: 2rem; font-weight: 600; line-height: 1; color: var(--green); }
+.fl-pick p { margin: 8px 0 0; font-size: 0.92rem; color: var(--ink-soft); }
+.fl-pick p b { color: var(--ink); }
+.fl-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.fl-list { list-style: none; margin: 0; padding: 0; }
+.fl-list li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 0.86rem; color: var(--stone); }
+.fl-list li > div { min-width: 0; }
+.fl-list b { display: block; font-size: 0.95rem; color: var(--ink); }
+.fl-list .fl-amt { flex: none; text-align: right; }
+.fl-list .fl-amt b { font-family: var(--serif); font-size: 1.1rem; }
+.fl-list.save .fl-amt b { color: var(--live); }
+@media (max-width: 620px) {
+  .fl-two { grid-template-columns: minmax(0, 1fr); }
+  .fl-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fl-date { grid-column: 1 / -1; }
+  .fl-ask { flex-direction: column; }
+  .fl-ask input { flex: none; }
+  .fl-ask .btn, .fl-go .btn { justify-content: center; width: 100%; }
+}
+@media (max-width: 480px) { .site-nav a + a { margin-left: 11px; } }

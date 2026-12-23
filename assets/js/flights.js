@@ -1,0 +1,594 @@
+// Flight search for /flights/. Fares come from the Worker's /flights route
+// (Google Flights via SerpApi), so searching needs the Google sign-in.
+(function () {
+  const EDGE = 75;   // another airline's nonstop has to save this much to beat United
+  const MAX = 7;     // airports per side in one search
+
+  // code, latitude, longitude, name. Airports with regular airline service.
+  const AIRPORTS = Object.fromEntries(`ABE 40.65 -75.44 Allentown
+ABQ 35.04 -106.61 Albuquerque
+ACY 39.46 -74.58 Atlantic City
+ALB 42.75 -73.8 Albany
+AMA 35.22 -101.71 Amarillo
+ANC 61.18 -149.99 Anchorage
+ASE 39.22 -106.87 Aspen
+ATL 33.64 -84.43 Atlanta
+ATW 44.26 -88.52 Appleton
+AUS 30.2 -97.66 Austin
+AVL 35.44 -82.54 Asheville
+AZA 33.31 -111.65 Mesa
+AZO 42.23 -85.55 Kalamazoo
+BDL 41.94 -72.69 Hartford
+BGR 44.81 -68.83 Bangor
+BHM 33.56 -86.75 Birmingham
+BIL 45.81 -108.54 Billings
+BLI 48.79 -122.54 Bellingham
+BMI 40.48 -88.92 Bloomington
+BNA 36.12 -86.68 Nashville
+BOI 43.56 -116.22 Boise
+BOS 42.36 -71.01 Boston
+BRO 25.91 -97.43 Brownsville
+BTR 30.53 -91.15 Baton Rouge
+BTV 44.47 -73.15 Burlington
+BUF 42.94 -78.73 Buffalo
+BUR 34.2 -118.36 Burbank
+BWI 39.18 -76.67 Baltimore
+BZN 45.78 -111.15 Bozeman
+CAE 33.94 -81.12 Columbia
+CAK 40.92 -81.44 Akron
+CHA 35.04 -85.2 Chattanooga
+CHS 32.9 -80.04 Charleston
+CID 41.88 -91.71 Cedar Rapids
+CLE 41.41 -81.85 Cleveland
+CLT 35.21 -80.94 Charlotte
+CMH 40.0 -82.89 Columbus
+COS 38.81 -104.7 Colorado Springs
+COU 38.82 -92.22 Columbia
+CRP 27.77 -97.5 Corpus Christi
+CUN 21.04 -86.87 Cancun
+CVG 39.05 -84.67 Cincinnati
+DAB 29.18 -81.06 Daytona Beach
+DAL 32.84 -96.85 Love Field
+DAY 39.9 -84.22 Dayton
+DCA 38.85 -77.04 Reagan
+DEN 39.86 -104.67 Denver
+DFW 32.9 -97.04 DFW
+DJT 26.68 -80.1 West Palm Beach
+DRO 37.15 -107.75 Durango
+DSM 41.53 -93.66 Des Moines
+DTW 42.21 -83.35 Detroit
+ECP 30.36 -85.8 Panama City Beach
+EGE 39.64 -106.92 Vail
+ELP 31.81 -106.38 El Paso
+EUG 44.12 -123.21 Eugene
+EVV 38.04 -87.53 Evansville
+EWR 40.69 -74.17 Newark
+EYW 24.56 -81.76 Key West
+FAR 46.92 -96.82 Fargo
+FAT 36.78 -119.72 Fresno
+FCA 48.31 -114.26 Kalispell
+FLL 26.07 -80.15 Fort Lauderdale
+FNT 42.97 -83.74 Flint
+FSD 43.59 -96.74 Sioux Falls
+FWA 40.98 -85.19 Fort Wayne
+GEG 47.62 -117.53 Spokane
+GJT 39.13 -108.53 Grand Junction
+GNV 29.69 -82.27 Gainesville
+GPT 30.41 -89.07 Gulfport
+GRB 44.48 -88.13 Green Bay
+GRR 42.88 -85.52 Grand Rapids
+GSO 36.1 -79.94 Greensboro
+GSP 34.9 -82.22 Greenville
+HDN 40.48 -107.22 Steamboat
+HHH 32.22 -80.7 Hilton Head Island
+HNL 21.32 -157.93 Honolulu
+HOU 29.65 -95.28 Hobby
+HPN 41.07 -73.71 White Plains
+HRL 26.23 -97.65 Harlingen
+HSV 34.64 -86.77 Huntsville
+IAD 38.94 -77.46 Dulles
+IAH 29.98 -95.34 Intercontinental
+ICT 37.65 -97.43 Wichita
+IDA 43.51 -112.07 Idaho Falls
+ILM 34.27 -77.91 Wilmington
+IND 39.72 -86.29 Indianapolis
+ISP 40.8 -73.1 Long Island
+JAC 43.61 -110.74 Jackson Hole
+JAN 32.31 -90.08 Jackson
+JAX 30.49 -81.69 Jacksonville
+JFK 40.64 -73.78 JFK
+KOA 19.74 -156.05 Kona
+LAN 42.78 -84.59 Lansing
+LAS 36.08 -115.15 Las Vegas
+LAX 33.94 -118.41 Los Angeles
+LBB 33.66 -101.82 Lubbock
+LEX 38.04 -84.61 Lexington
+LFT 30.21 -91.99 Lafayette
+LGA 40.78 -73.87 LaGuardia
+LGB 33.82 -118.15 Long Beach
+LIH 21.97 -159.34 Kauai
+LIT 34.73 -92.22 Little Rock
+MAF 31.94 -102.2 Midland
+MCI 39.3 -94.71 Kansas City
+MCO 28.43 -81.31 Orlando
+MDT 40.19 -76.76 Harrisburg
+MDW 41.79 -87.75 Midway
+MEM 35.04 -89.98 Memphis
+MFE 26.18 -98.24 McAllen
+MHT 42.93 -71.44 Manchester
+MIA 25.8 -80.29 Miami
+MKE 42.95 -87.9 Milwaukee
+MLB 28.1 -80.64 Melbourne
+MLI 41.45 -90.51 Moline
+MOB 30.69 -88.24 Mobile
+MRY 36.59 -121.84 Monterey
+MSN 43.14 -89.34 Madison
+MSO 46.92 -114.09 Missoula
+MSP 44.88 -93.22 Minneapolis
+MSY 29.99 -90.26 New Orleans
+MTJ 38.51 -107.89 Montrose
+MYR 33.68 -78.93 Myrtle Beach
+OAK 37.72 -122.22 Oakland
+OGG 20.9 -156.43 Maui
+OKC 35.39 -97.6 Oklahoma City
+OMA 41.3 -95.89 Omaha
+ONT 34.06 -117.6 Ontario
+ORD 41.98 -87.9 O'Hare
+ORF 36.9 -76.2 Norfolk
+PDX 45.59 -122.6 Portland
+PGD 26.92 -81.99 Punta Gorda
+PHF 37.13 -76.49 Newport News
+PHL 39.87 -75.24 Philadelphia
+PHX 33.44 -112.01 Phoenix
+PIA 40.66 -89.69 Peoria
+PIE 27.91 -82.69 St. Pete
+PIT 40.49 -80.23 Pittsburgh
+PNS 30.47 -87.19 Pensacola
+PSC 46.26 -119.12 Pasco
+PSP 33.83 -116.51 Palm Springs
+PVD 41.73 -71.43 Providence
+PVR 20.68 -105.25 Puerto Vallarta
+PWM 43.65 -70.31 Portland
+RAP 44.05 -103.06 Rapid City
+RDM 44.25 -121.15 Redmond
+RDU 35.88 -78.79 Raleigh
+RIC 37.51 -77.32 Richmond
+RNO 39.5 -119.77 Reno
+ROA 37.33 -79.98 Roanoke
+ROC 43.12 -77.67 Rochester
+RSW 26.53 -81.75 Fort Myers
+SAF 35.62 -106.09 Santa Fe
+SAN 32.73 -117.19 San Diego
+SAT 29.53 -98.47 San Antonio
+SAV 32.13 -81.2 Savannah
+SBA 34.43 -119.84 Santa Barbara
+SBN 41.71 -86.32 South Bend
+SDF 38.17 -85.74 Louisville
+SEA 47.45 -122.31 Seattle
+SFB 28.77 -81.23 Sanford
+SFO 37.62 -122.37 San Francisco
+SGF 37.25 -93.39 Springfield
+SHV 32.44 -93.83 Shreveport
+SJC 37.36 -121.93 San Jose
+SJU 18.44 -66.0 San Juan
+SLC 40.79 -111.98 Salt Lake City
+SMF 38.7 -121.59 Sacramento
+SNA 33.68 -117.87 Orange County
+SRQ 27.39 -82.55 Sarasota
+STL 38.75 -90.37 St. Louis
+STT 18.34 -64.97 St. Thomas
+STX 17.7 -64.8 St. Croix
+SUN 43.5 -114.3 Sun Valley
+SVD 13.16 -61.15 St. Vincent
+SYR 43.11 -76.11 Syracuse
+TLH 30.4 -84.35 Tallahassee
+TOL 41.59 -83.81 Toledo
+TPA 27.98 -82.53 Tampa
+TTN 40.28 -74.81 Trenton
+TUL 36.2 -95.89 Tulsa
+TUS 32.12 -110.94 Tucson
+TVC 44.74 -85.58 Traverse City
+TYS 35.81 -83.99 Knoxville
+VPS 30.48 -86.52 Destin
+VRB 27.66 -80.42 Vero Beach
+XNA 36.28 -94.31 NW Arkansas
+YTZ 43.63 -79.4 Toronto Island
+YUL 45.47 -73.74 Montreal
+YVR 49.19 -123.18 Vancouver
+YYZ 43.68 -79.63 Pearson`.split('\n').map(l => {
+    const [code, lat, lng, ...name] = l.split(' ');
+    return [code, { code, lat: +lat, lng: +lng, name: name.join(' ') }];
+  }));
+  // city | its airports, main one first
+  const CITIES = `Home (Chicago + Michigan)|ORD MDW SBN GRR AZO
+Albuquerque|ABQ
+Asheville|AVL
+Aspen|ASE
+Atlanta|ATL
+Atlantic City|ACY PHL
+Austin|AUS
+Baltimore|BWI
+Billings|BIL
+Birmingham|BHM
+Boise|BOI
+Boston|BOS
+Bozeman|BZN
+Buffalo|BUF
+Cancun|CUN
+Charleston|CHS
+Charlotte|CLT
+Chicago|ORD MDW
+Cincinnati|CVG
+Cleveland|CLE
+Columbus|CMH
+Dallas|DFW DAL
+Denver|DEN
+Des Moines|DSM
+Detroit|DTW
+Fort Lauderdale|FLL MIA
+Fort Myers|RSW
+Grand Rapids|GRR
+Hartford|BDL
+Honolulu|HNL
+Houston|IAH HOU
+Indianapolis|IND
+Jackson Hole|JAC
+Jacksonville|JAX
+Kalamazoo|AZO
+Kansas City|MCI
+Kauai|LIH
+Key West|EYW
+Las Vegas|LAS
+Los Angeles|LAX BUR SNA
+Louisville|SDF
+Madison|MSN
+Maui|OGG
+Memphis|MEM
+Miami|MIA FLL
+Milwaukee|MKE
+Minneapolis|MSP
+Montreal|YUL
+Myrtle Beach|MYR
+Nashville|BNA
+New Orleans|MSY
+New York|LGA EWR JFK
+Norfolk|ORF
+Oklahoma City|OKC
+Omaha|OMA
+Orlando|MCO
+Palm Springs|PSP
+Pensacola / Destin|VPS PNS
+Philadelphia|PHL
+Phoenix|PHX
+Pittsburgh|PIT
+Portland, ME|PWM
+Portland, OR|PDX
+Puerto Vallarta|PVR
+Raleigh|RDU
+Reno / Tahoe|RNO
+Richmond|RIC
+Sacramento|SMF
+Salt Lake City|SLC
+San Antonio|SAT
+San Diego|SAN
+San Francisco|SFO OAK SJC
+San Juan|SJU
+Santa Fe|SAF ABQ
+Sarasota|SRQ
+Savannah|SAV
+Seattle|SEA
+South Bend|SBN
+St. Louis|STL
+St. Vincent|SVD
+Tampa|TPA
+Toronto|YYZ YTZ
+Traverse City|TVC
+Tucson|TUS
+Tulsa|TUL
+Vail|EGE
+Vancouver|YVR
+Washington, DC|DCA IAD
+West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); return { name, codes: codes.split(' ') }; });
+  const HOME = CITIES[0].name;
+  // Google can't filter out basic economy on international flights.
+  const ABROAD = ['CUN', 'PVR', 'YUL', 'YYZ', 'YTZ', 'YVR', 'SVD'];
+
+  const $ = id => document.getElementById('fl-' + id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const store = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem('lot_flights_' + k)); return v == null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('lot_flights_' + k, JSON.stringify(v)); } catch (e) {} },
+  };
+
+  // ---- dates and times ----
+  const parts = s => s.split('-').map(Number);
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const today = () => iso(new Date());
+  const shift = (s, k) => { const [y, m, d] = parts(s); return iso(new Date(y, m - 1, d + k)); };
+  const nice = s => { const [y, m, d] = parts(s); return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
+  const hour = h => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM');
+  const clock = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+  const dur = m => `${Math.floor(m / 60)}h ${m % 60}m`;
+
+  // ---- airports ----
+  const miles = (a, b) => {
+    const r = Math.PI / 180, p = AIRPORTS[a], q = AIRPORTS[b];
+    const h = Math.sin((p.lat - q.lat) * r / 2) ** 2 + Math.cos(p.lat * r) * Math.cos(q.lat * r) * Math.sin((p.lng - q.lng) * r / 2) ** 2;
+    return Math.round(7918 * Math.asin(Math.sqrt(h)));
+  };
+  const cityOf = side => CITIES.find(c => c.name === $(side).value) || CITIES[0];
+  const radius = { from: 0, to: 0 };
+  // The city's own airports, then everything inside the radius of the main one, nearest first.
+  function nearby(side) {
+    const c = cityOf(side), main = c.codes[0], r = c.name === HOME ? 0 : radius[side];
+    const extra = Object.keys(AIRPORTS).filter(a => !c.codes.includes(a) && miles(main, a) <= r).sort((a, b) => miles(main, a) - miles(main, b));
+    return c.codes.concat(extra);
+  }
+  function drawAirports(side, picked) {
+    const c = cityOf(side), all = nearby(side), home = c.name === HOME;
+    const on = picked || all.slice(0, MAX);
+    const seg = home ? '' : `<div class="ct-seg fl-radius" role="group" aria-label="How far from ${esc(c.name)}">${[[0, 'Main only'], [50, '50 miles'], [100, '100 miles']]
+      .map(([v, t]) => `<button type="button" data-r="${v}" class="${radius[side] === v ? 'on' : ''}" aria-pressed="${radius[side] === v}">${t}</button>`).join('')}</div>`;
+    const none = radius[side] && all.length === c.codes.length && !home ? `<div class="hint">No other major airports within ${radius[side]} miles.</div>` : '';
+    const far = radius[side] && !home ? `<div class="hint">Straight-line miles from ${esc(c.codes[0])}.${all.length > MAX ? ` Pick up to ${MAX} at a time.` : ''}</div>` : '';
+    $(side + '-a').innerHTML = seg + all.map(a =>
+      `<label class="fl-chip"><input type="checkbox" value="${a}" ${on.includes(a) ? 'checked' : ''}>${a} ${esc(AIRPORTS[a].name)}${!home && a !== c.codes[0] ? ` <span class="ct-opt">${miles(c.codes[0], a)} mi</span>` : ''}</label>`).join('') + (none || far);
+  }
+  const ticked = side => [...$(side + '-a').querySelectorAll('input:checked')].map(e => e.value);
+
+  // ---- form ----
+  const FIELDS = ['d1', 'a1', 'b1', 'd2', 'a2', 'b2', 'n'];
+  const BLANK = { from: HOME, to: 'Nashville', d1: '', a1: 0, b1: 24, d2: '', a2: 0, b2: 24, n: 1, early: false, late: false, rf: 0, rt: 0 };
+  function read() {
+    const o = { from: $('from').value, to: $('to').value, fa: ticked('from'), ta: ticked('to'), rf: radius.from, rt: radius.to, early: $('early').checked, late: $('late').checked };
+    FIELDS.forEach(k => { o[k] = $(k).value; });
+    return o;
+  }
+  function fill(o) {
+    o = { ...BLANK, ...o };
+    $('from').value = o.from; $('to').value = o.to;
+    radius.from = +o.rf || 0; radius.to = +o.rt || 0;
+    drawAirports('from', o.fa); drawAirports('to', o.ta);
+    FIELDS.forEach(k => { $(k).value = String(o[k]); });
+    $('early').checked = !!o.early; $('late').checked = !!o.late;
+    changed();
+  }
+  function plan(o) {
+    const legs = [];
+    const add = (date, a, b, lo, hi) => legs.push({ date, a, b, lo: +lo, hi: +hi,
+      days: [...(o.early && shift(date, -1) >= today() ? [shift(date, -1)] : []), date, ...(o.late ? [shift(date, 1)] : [])] });
+    if (o.d1) add(o.d1, o.fa, o.ta, o.a1, o.b1);
+    if (o.d2) add(o.d2, o.ta, o.fa, o.a2, o.b2);
+    return legs;
+  }
+  function changed() {
+    const o = read(), k = plan(o).reduce((s, l) => s + l.days.length, 0);
+    $('cost').textContent = k ? `Uses ${k} of our 250 free searches a month.` : '';
+    store.set('form', o);
+  }
+  const say = (t, err) => { $('msg').textContent = t || ''; $('msg').className = 'status-msg' + (err ? ' err' : ' ok'); };
+
+  // "Nashville 2/11 after 3pm, back 2/13 before 8pm, 2 people" -> form values
+  const MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
+  function understand(text) {
+    const t = ' ' + text.toLowerCase() + ' ', o = {}, notes = [];
+    const found = [];
+    CITIES.slice(1).forEach(c => c.name.toLowerCase().split(' / ').map(n => n.split(',')[0]).forEach(n => {
+      const at = t.search(new RegExp('[^a-z]' + n.replace(/\./g, '\\.?') + '[^a-z]'));
+      if (at >= 0) found.push({ name: c.name, at, len: n.length });
+    }));
+    CITIES.slice(1).forEach(c => c.codes.forEach(a => { const m = text.match(new RegExp('\\b' + a + '\\b')); if (m && c.codes[0] === a) found.push({ name: c.name, at: m.index + 1, len: 3 }); }));
+    // "Portland" fits two cities; an exact state wins, otherwise the first listed
+    const states = found.filter(f => f.name.includes(',') && t.includes(f.name.split(', ')[1].toLowerCase() + ' '));
+    found.sort((a, b) => a.at - b.at || states.includes(b) - states.includes(a));
+    const isFrom = f => /from\s*$/.test(t.slice(0, f.at + 1));
+    const from = found.find(isFrom), to = found.find(f => !isFrom(f) && (!from || f.name !== from.name));
+    if (from) o.from = from.name;
+    if (to) o.to = to.name; else if (from && /home/.test(t)) o.to = HOME;
+    const dates = [];
+    const re = /\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})\b/g;
+    for (let m; (m = re.exec(t));) {
+      const mo = m[1] ? +m[1] : MONTHS.indexOf(m[4]) + 1, d = +(m[2] || m[5]);
+      let y = m[3] ? +m[3] + (m[3].length === 2 ? 2000 : 0) : new Date().getFullYear();
+      let s = iso(new Date(y, mo - 1, d));
+      if (!m[3] && s < today()) s = iso(new Date(y + 1, mo - 1, d));
+      if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) dates.push({ s, at: m.index });
+    }
+    if (dates[0]) o.d1 = dates[0].s;
+    if (dates[1]) o.d2 = dates[1].s;
+    const tm = /\b(after|before|by|past)\s+(\d{1,2})(?::\d\d)?\s*(am|pm|a|p)?\b(?!\/)|\b(after|before|by)\s+(noon)\b/g;
+    for (let m; (m = tm.exec(t));) {
+      let h = m[5] ? 12 : +m[2]; if (h > 12 && m[3] || h > 23) continue;
+      if (!m[5]) { if (/^p/.test(m[3] || '') || (!m[3] && h < 8)) h = h % 12 + 12; else if (/^a/.test(m[3] || '')) h = h % 12; }
+      const leg = dates[1] && m.index > dates[1].at ? 2 : 1, late = /after|past/.test(m[1] || m[4]);
+      if (h >= (late ? 5 : 6) && h <= (late ? 22 : 23)) o[(late ? 'a' : 'b') + leg] = h;
+    }
+    const n = t.match(/\b([1-6]|two|three|four|five|six)\s+(?:people|travelers|tickets|seats|of us|adults)/);
+    if (n) o.n = +n[1] || ['two', 'three', 'four', 'five', 'six'].indexOf(n[1]) + 2;
+    const mi = t.match(/within\s+(50|100)\s*mi/);
+    if (mi) o.rt = +mi[1];
+    if (/flexible|day either|give or take/.test(t)) o.early = o.late = true;
+    if (!o.to) notes.push("I didn't spot a city from the list.");
+    if (!o.d1) notes.push("I didn't spot a date.");
+    return { o, notes };
+  }
+
+  // ---- fares ----
+  function parse(data) {
+    const seen = new Set(), out = [];
+    [...(data.best_flights || []), ...(data.other_flights || [])].forEach(x => {
+      const s = x.flights || [], a = s[0], z = s[s.length - 1];
+      if (!a || !Number.isFinite(x.price)) return;
+      const f = {
+        price: x.price, airlines: [...new Set(s.map(q => q.airline))], no: s.map(q => q.flight_number).join(', '),
+        from: a.departure_airport.id, to: z.arrival_airport.id, dep: a.departure_airport.time, arr: z.arrival_airport.time,
+        mins: x.total_duration || 0, stops: s.length - 1,
+        via: (x.layovers || []).map(l => `${dur(l.duration || 0)} in ${l.id}`).join(', '),
+        late: s.some(q => q.often_delayed_by_over_30_min),
+      };
+      const key = f.no + f.dep + f.from;
+      if (!seen.has(key)) { seen.add(key); out.push(f); }
+    });
+    return out;
+  }
+  async function fetchFares(leg, date) {
+    const intl = [...leg.a, ...leg.b].some(a => ABROAD.includes(a)) ? '&intl=1' : '';
+    const data = await LOT.worker(`flights?from=${leg.a.join(',')}&to=${leg.b.join(',')}&date=${date}${intl}`);
+    if (data.service) throw new Error('The sign-in Worker needs its flights update first. See worker/README.md.');
+    if (data.error && !/any results|no results/i.test(data.error)) throw new Error(data.error);
+    return parse(data);
+  }
+
+  // ---- ranking: nonstop first, then United unless EDGE is beaten ----
+  const united = f => f.airlines.includes('United');
+  const worth = f => f.price + f.mins * 0.2;
+  const cheapest = l => l.slice().sort((a, b) => a.price - b.price || a.mins - b.mins)[0];
+  const nicest = l => l.slice().sort((a, b) => worth(a) - worth(b))[0];
+  const inWindow = (leg, l) => l.filter(f => { const h = +f.dep.slice(11, 13) + f.dep.slice(14, 16) / 60; return h >= leg.lo && h <= leg.hi; });
+  function best(list) {
+    const ns = list.filter(f => !f.stops), pool = ns.length ? ns : list;
+    if (!pool.length) return null;
+    const u = nicest(pool.filter(united)), other = cheapest(pool.filter(f => !united(f)));
+    if (!u) return nicest(pool);
+    return other && u.price - other.price >= EDGE ? nicest(pool.filter(f => !united(f) && u.price - f.price >= EDGE)) : u;
+  }
+  function why(p, list) {
+    if (p.stops) return 'No nonstop fits, so this is the best connection.';
+    const o = cheapest(list.filter(f => !f.stops && !united(f))), u = cheapest(list.filter(f => !f.stops && united(f)));
+    if (united(p)) return o && o.price < p.price ? `Nonstop on United, within $75 of the cheapest nonstop (${o.airlines[0]}, $${o.price}).` : 'Nonstop on United, and no nonstop is cheaper.';
+    return u ? `Nonstop, and $${u.price - p.price} less than United's best nonstop.` : 'Best nonstop. United has none that fits.';
+  }
+
+  // ---- links out ----
+  const google = f => 'https://www.google.com/travel/flights?q=' + encodeURIComponent(`one way flights from ${f.from} to ${f.to} on ${f.dep.slice(0, 10)}`);
+  function book(f, n) {
+    const d = f.dep.slice(0, 10), only = f.airlines.length === 1;
+    if (only && united(f)) return ['United', `https://www.united.com/en/us/fsr/choose-flights?f=${f.from}&t=${f.to}&d=${d}&tt=1&sc=7&px=${n}&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=R`];
+    if (only && f.airlines[0] === 'Southwest') return ['Southwest', `https://www.southwest.com/air/booking/select-depart.html?adultPassengersCount=${n}&departureDate=${d}&destinationAirportCode=${f.to}&fareType=USD&originationAirportCode=${f.from}&passengerType=ADULT&tripType=oneway`];
+    return ['Google Flights', google(f)];
+  }
+
+  // ---- results ----
+  const when = f => { const k = Math.round((new Date(f.arr.slice(0, 10)) - new Date(f.dep.slice(0, 10))) / 864e5); return `${clock(f.dep.slice(11))} – ${clock(f.arr.slice(11))}${k ? ` +${k} day` : ''}`; };
+  const how = f => `${f.from} to ${f.to}, ${f.stops ? `${f.stops} stop${f.stops > 1 ? 's' : ''}${f.via ? ', ' + f.via : ''}` : 'nonstop'}, ${dur(f.mins)}`;
+  const link = (u, t, cls) => `<a ${cls ? `class="${cls}" ` : ''}href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  function row(f, n, title) {
+    const [b, u] = book(f, n);
+    return `<li><div><b>${esc(title || f.airlines.join(' + '))}</b>${title ? esc(f.airlines.join(' + ')) + ', ' : ''}${esc(when(f))}<br>${esc(how(f))}</div><div class="fl-amt"><b>$${f.price}</b>${link(u, b)}</div></li>`;
+  }
+  let view = null;
+  function draw() {
+    if (!view) { $('sum').innerHTML = $('legs').innerHTML = ''; return; }
+    const n = +view.o.n || 1, picks = [];
+    $('legs').innerHTML = view.legs.map((leg, i) => {
+      const sel = leg.sel || leg.date, day = leg.fares[sel] || { list: [] }, list = inWindow(leg, day.list), p = best(list);
+      picks.push(p);
+      const strip = leg.days.length > 1 ? `<div class="fl-days">${leg.days.map(d => { const r = leg.fares[d], b = r && best(inWindow(leg, r.list));
+        return `<button type="button" data-leg="${i}" data-day="${d}" aria-pressed="${d === sel}">${esc(nice(d))}<b>${b ? '$' + b.price : r && r.err ? 'Failed' : 'None'}</b></button>`; }).join('')}</div>` : '';
+      const head = `<section><div class="eyebrow">${i ? 'Return' : 'Outbound'}</div><h2>${esc(nice(sel))}</h2>${strip}`;
+      if (!p) return `${head}<div class="ct-empty" style="margin-top:14px;">${day.err ? esc(day.err) : day.list.length ? `Nothing leaves in that time window. ${day.list.length} flights leave at other times.` : 'No flights found. Try more airports or another day.'}</div></section>`;
+
+      const save = [];
+      const offer = (l, label) => { const f = cheapest(l.filter(x => p.price - x.price >= 25)); if (f && !save.some(s => s[0] === f)) save.push([f, `Save $${p.price - f.price} ${label}`]); };
+      offer(list.filter(f => !f.stops), 'on another nonstop');
+      offer(list.filter(f => f.stops && f.mins <= p.mins + 180), 'with a stop');
+      offer(day.list.filter(f => !list.includes(f) && f.stops <= p.stops), 'at another time');
+      leg.days.filter(d => d !== sel).forEach(d => offer(inWindow(leg, (leg.fares[d] || { list: [] }).list).filter(f => f.stops <= p.stops), `on ${nice(d)}`));
+
+      const rank = f => f.price - (united(f) ? EDGE : 0);
+      const rest = list.filter(f => f !== p).sort((a, b) => (a.stops > 0) - (b.stops > 0) || rank(a) - rank(b) || a.dep.localeCompare(b.dep));
+      const shown = leg.all ? rest : rest.slice(0, 8), [b, u] = book(p, n);
+      return `${head}
+        <div class="day-block fl-pick">
+          <div class="fl-top"><h3>${esc(p.airlines.join(' + '))}</h3><div class="fl-price">$${p.price}</div></div>
+          <p><b>${esc(when(p))}</b><br>${esc(how(p))}<br>${esc(p.no)}${p.late ? '. Often 30+ minutes late.' : ''}</p>
+          <p>${esc(why(p, list))}</p>
+          <div class="fl-links">${link(u, 'Check on ' + b, 'btn')}${b === 'Google Flights' ? '' : link(google(p), 'Google Flights', 'btn secondary')}</div>
+        </div>
+        ${save.length ? `<div class="section-rule"><span class="eyebrow">Ways to save</span></div><ul class="fl-list save">${save.map(([f, t]) => row(f, n, t)).join('')}</ul>` : ''}
+        ${rest.length ? `<div class="section-rule"><span class="eyebrow">Other flights, nonstops first</span></div><ul class="fl-list">${shown.map(f => row(f, n)).join('')}</ul>${rest.length > shown.length ? `<button type="button" class="ct-toggle" data-all="${i}">Show all ${rest.length}</button>` : ''}` : ''}
+      </section>`;
+    }).join('');
+
+    const ok = picks.length && picks.every(Boolean), total = ok ? picks.reduce((s, f) => s + f.price, 0) : 0;
+    const city = s => esc(s.replace(/ \(.*/, ''));
+    $('sum').innerHTML = ok ? `<strong>${city(view.o.from)} to ${city(view.o.to)}: $${total} per person</strong>${n > 1 ? `, about $${total * n} for ${n}` : ''}.${picks[1] && picks[0].from !== picks[1].to ? ` <strong>Heads up: out of ${esc(picks[0].from)}, back into ${esc(picks[1].to)}.</strong>` : ''}${picks[1] && picks[0].to !== picks[1].from ? ` <strong>Lands at ${esc(picks[0].to)}, but leaves from ${esc(picks[1].from)}.</strong>` : ''}<br><span class="hint">Checked ${esc(new Date(view.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}. ${view.legs.some(l => [...l.a, ...l.b].some(a => ABROAD.includes(a))) ? 'International fares can include basic economy, so check the fare type.' : 'No basic economy, carry-on included.'} Pick the window or aisle seat when you book.</span>` : '';
+  }
+
+  async function search(e) {
+    e.preventDefault();
+    const o = read(), legs = plan(o);
+    if (!LOT.google || !LOT.user()) return say('Sign in with Google above to search.', true);
+    if (!o.fa.length || !o.ta.length) return say('Tick at least one airport at each end.', true);
+    if (o.fa.length > MAX || o.ta.length > MAX) return say(`Pick up to ${MAX} airports at each end.`, true);
+    if (o.fa.some(a => o.ta.includes(a))) return say('The same airport is ticked on both ends. Untick one.', true);
+    if (!o.d1 || o.d1 < today()) return say('Pick a departure date from today on.', true);
+    if (o.d2 && o.d2 < o.d1) return say('The return is before you leave.', true);
+
+    const total = legs.reduce((s, l) => s + l.days.length, 0); let done = 0, failed = '';
+    const tick = () => say(`Searching, ${done} of ${total} done. This can take up to a minute.`);
+    $('go').disabled = true; tick();
+    try {
+      await Promise.all(legs.flatMap(l => { l.fares = {}; return l.days.map(async d => {
+        try { l.fares[d] = { list: await fetchFares(l, d) }; } catch (x) { failed = x.message; l.fares[d] = { list: [], err: x.message }; }
+        done++; tick();
+      }); }));
+      if (legs.every(l => l.days.every(d => l.fares[d].err))) return say(failed, true);
+      view = { o, legs, at: Date.now() };
+      draw(); store.set('last', view);
+      say(failed ? 'Part of that search failed: ' + failed : '', !!failed);
+      $('results').scrollIntoView();
+    } finally { $('go').disabled = false; }
+  }
+
+  // ---- sign-in ----
+  function account() {
+    const u = LOT.user(), ok = LOT.google && u;
+    $('connect').innerHTML = ok ? `Searching as <strong>${esc(u.name)}</strong> &middot; <button type="button" class="ct-link" id="fl-out">sign out</button>` : 'Sign in to search. Only Brendan and Jen can use it.';
+    $('gbtn').hidden = !!ok;
+    if (ok) $('out').onclick = () => LOT.signOut();
+    else LOT.renderButton($('gbtn'), m => say(m, true)).catch(e => say(e.message, true));
+  }
+
+  // ---- wire up ----
+  $('from').innerHTML = $('to').innerHTML = CITIES.map(c => `<option>${esc(c.name)}</option>`).join('');
+  [1, 2].forEach(i => {
+    const opts = (first, lo, hi) => `<option value="${first}">Any time</option>` + Array.from({ length: hi - lo + 1 }, (_, k) => `<option value="${lo + k}">${hour(lo + k)}</option>`).join('');
+    $('a' + i).innerHTML = opts(0, 5, 22); $('b' + i).innerHTML = opts(24, 6, 23);
+  });
+  ['from', 'to'].forEach(side => {
+    $(side).onchange = () => { drawAirports(side); changed(); };
+    $(side + '-a').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; radius[side] = +b.dataset.r; drawAirports(side); changed(); };
+  });
+  $('d1').min = $('d2').min = today();
+  const form = document.getElementById('search');
+  form.addEventListener('change', changed);
+  form.onsubmit = search;
+  const typed = () => {
+    if (!$('ask').value.trim()) return;
+    const { o, notes } = understand($('ask').value);
+    fill({ to: $('to').value, ...o });
+    say(notes.length ? notes.join(' ') : 'Filled in. Check it over, then search.', notes.length > 0);
+  };
+  $('fill').onclick = typed;
+  $('ask').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); typed(); } };
+  $('legs').onclick = e => {
+    const b = e.target.closest('[data-day],[data-all]'); if (!b) return;
+    if (b.dataset.day) { const l = view.legs[b.dataset.leg]; l.sel = b.dataset.day; l.all = false; } else view.legs[b.dataset.all].all = true;
+    draw();
+  };
+  const picks = [...document.querySelectorAll('#fl-trips a')];
+  picks.forEach(a => {
+    a.hidden = a.dataset.out < today();
+    a.onclick = e => { e.preventDefault(); fill({ from: a.dataset.from || HOME, to: a.dataset.to || HOME, d1: a.dataset.out, d2: a.dataset.back }); say(''); };
+  });
+  $('trips').hidden = !picks.some(a => !a.hidden);
+
+  const saved = store.get('form', null);
+  fill(saved && CITIES.some(c => c.name === saved.to) && (!saved.d1 || saved.d1 >= today()) ? saved : {});
+  view = store.get('last', null);
+  if (view && view.o.d1 < today()) view = null;
+  draw();
+  LOT.onChange(account);
+  account();
+})();

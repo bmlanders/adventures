@@ -11,6 +11,8 @@ map:
 shows:
   - { id: "2027-02-19-billy-strings", label: "Billy Strings · February 19, 2027" }
   - { id: "2027-02-20-billy-strings", label: "Billy Strings · February 20, 2027" }
+fly:
+  - { label: "Nashville, Feb 18 to 22", to: "Nashville", out: "2027-02-18", back: "2027-02-22" }
 ---
 
 <div class="day-nav">

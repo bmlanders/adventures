@@ -49,6 +49,17 @@
     return res;
   }
 
+  // GET a signed-in-only Worker route, e.g. worker('flights?from=ORD&to=BNA&date=2027-02-18')
+  async function worker(path) {
+    const u = user();
+    if (!google || !u) throw new Error('Sign in with Google first.');
+    const res = await fetch(`${CONFIG.worker}/${path}`, { headers: { Authorization: 'Bearer ' + u.session }, cache: 'no-store' });
+    if (res.status === 401) { ls.del('lot_user'); notify(); throw new Error('Your sign-in expired. Sign in again.'); }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || `Request failed (${res.status}).`);
+    return data;
+  }
+
   let gisLoading;
   function loadGis() {
     if (window.google && window.google.accounts && window.google.accounts.id) return Promise.resolve();
@@ -95,5 +106,5 @@
     notify();
   }
 
-  window.LOT = { google, config: CONFIG, user, gh, renderButton, signOut, onChange };
+  window.LOT = { google, config: CONFIG, user, gh, worker, renderButton, signOut, onChange };
 })();

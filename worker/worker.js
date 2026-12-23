@@ -5,6 +5,8 @@
 //                 Only emails in ALLOWED_EMAILS get a session.
 //   GET|PUT /gh/contents/<path>   proxied to the GitHub contents API for REPO,
 //                 using the GitHub token stored here, for signed-in users only.
+//   GET /flights?from=ORD,MDW&to=BNA&date=2027-02-18   one-way fares from SerpApi's
+//                 Google Flights search, for signed-in users only.
 //
 // Settings (Cloudflare dashboard > Worker > Settings > Variables and Secrets):
 //   GOOGLE_CLIENT_ID  text    the Web client ID from Google Cloud
@@ -13,8 +15,13 @@
 //   ALLOWED_ORIGINS   text    https://bmlanders.github.io,http://localhost:4000
 //   GITHUB_TOKEN      secret  fine-grained token, Contents read/write on REPO only
 //   SESSION_SECRET    secret  any long random string (signs the 90-day sessions)
+//   SERPAPI_KEY       secret  from serpapi.com/manage-api-key (only /flights needs it)
 
 const SESSION_DAYS = 90;
+
+// Only the fields the flights page reads. The full answer is close to 1 MB.
+const FLIGHT_ROW = '[].{price, total_duration, layovers[].{id, duration}, flights[].{airline, flight_number, departure_airport.{id, time}, arrival_airport.{id, time}, often_delayed_by_over_30_min}}';
+const FLIGHT_FIELDS = `error, best_flights${FLIGHT_ROW}, other_flights${FLIGHT_ROW}`;
 
 export default {
   async fetch(request, env) {
@@ -88,6 +95,35 @@ export default {
           status: gh.status,
           headers: { ...cors, 'Content-Type': gh.headers.get('Content-Type') || 'application/json', 'Cache-Control': 'no-store' },
         });
+      }
+
+      if (url.pathname === '/flights' && request.method === 'GET') {
+        const user = await verify(request, env);
+        if (!user) return json({ message: 'Sign in again.' }, 401);
+        if (!env.SERPAPI_KEY) return json({ message: "The Worker doesn't have a SERPAPI_KEY yet." }, 501);
+        const q = (k) => url.searchParams.get(k) || '';
+        const airports = /^[A-Z]{3}(,[A-Z]{3}){0,6}$/;
+        if (!airports.test(q('from')) || !airports.test(q('to')) || !/^\d{4}-\d{2}-\d{2}$/.test(q('date'))) {
+          return json({ message: 'Bad flight search.' }, 400);
+        }
+        const params = new URLSearchParams({
+          engine: 'google_flights', type: '2', travel_class: '1', adults: '1', bags: '1',
+          departure_id: q('from'), arrival_id: q('to'), outbound_date: q('date'),
+          gl: 'us', hl: 'en', currency: 'USD', deep_search: 'true', show_hidden: 'true',
+          json_restrictor: FLIGHT_FIELDS, api_key: env.SERPAPI_KEY,
+        });
+        // Google can only leave out basic economy on flights within the US.
+        if (q('intl') !== '1') params.set('exclude_basic', 'true');
+        const r = await fetch('https://serpapi.com/search.json?' + params);
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          // Never pass on a 401: the site reads that as "your sign-in expired".
+          const message = r.status === 429 ? 'Out of free flight searches for now (50 an hour, 250 a month).'
+            : r.status === 401 ? 'SerpApi did not accept the SERPAPI_KEY in the Worker.'
+            : data.error || `Flight search failed (${r.status}).`;
+          return json({ message }, r.status === 429 ? 429 : 502);
+        }
+        return json(data);
       }
 
       return json({ ok: true, service: 'landers-on-tour sign-in' });

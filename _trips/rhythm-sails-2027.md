@@ -7,6 +7,8 @@ route: "St. Vincent & the Grenadines · sailing charter · round two"
 blurb: "Back on the water for another week of island hopping and dinghy sessions."
 map:
   - { name: "St. Vincent", lat: 13.1350, lng: -61.2100 }
+fly:
+  - { label: "St. Vincent, May 22 to 28", to: "St. Vincent", out: "2027-05-22", back: "2027-05-28" }
 ---
 
 <div class="day-nav">

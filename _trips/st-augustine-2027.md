@@ -12,6 +12,8 @@ map:
   - { name: "St. Augustine Beach", lat: 29.8505, lng: -81.2659 }
 shows:
   - { id: "2027-04-13-billy-strings", label: "Billy Strings · April 13, 2027" }
+fly:
+  - { label: "Home from St. Augustine, Apr 18", from: "Jacksonville", out: "2027-04-18" }
 ---
 
 <div class="day-nav">

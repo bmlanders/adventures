@@ -121,6 +121,16 @@ app.get('/contractors/', async (req, res) => {
   }
 });
 
+app.get('/flights/', async (req, res) => {
+  try {
+    const cfg = loadConfig();
+    const html = await renderPage(cfg, path.join(SITE_DIR, 'flights', 'index.html'), 'default');
+    res.set('Content-Type', 'text/html').send(html);
+  } catch (e) {
+    res.status(500).send(`<pre>${e.stack}</pre>`);
+  }
+});
+
 app.get('/admin/', async (req, res) => {
   const candidates = [
     path.join(SITE_DIR, 'admin', 'index.html'),

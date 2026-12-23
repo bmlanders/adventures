@@ -15,6 +15,8 @@ map:
 shows:
   - { id: "2027-08-05-billy-strings", label: "Billy Strings · August 5, 2027" }
   - { id: "2027-08-06-dave-matthews-band", label: "Dave Matthews · August 6, 2027" }
+fly:
+  - { label: "Home from Big Sky, Aug 8", from: "Bozeman", out: "2027-08-08" }
 ---
 
 <div class="day-nav">

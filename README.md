@@ -67,10 +67,28 @@ _trips/           one file per trip — the whole archive
 _layouts/         page templates (default + trip detail)
 assets/css/       the visual design
 admin/index.html  the admin page — talks to GitHub's API from your browser
+flights/          one-way fare search (assets/js/flights.js does the work)
 contractors/      the house book: contractors for Hartford and Palos, rated
 assets/data/contractors.json  the contractor list itself (the page edits it)
 robots.txt        keeps the site out of search engines
 ```
+
+## Flights
+
+`/flights/` searches one-way fares each direction. Anyone can open the page, but
+searching needs the Google sign-in. Fares come from Google Flights through
+SerpApi, 250 free searches a month, and the page says how many a search uses.
+
+To get a trip under "Still to book", add this to its front matter, and take it
+out once the flight is booked:
+
+```yaml
+fly:
+  - { label: "Nashville, Feb 18 to 22", to: "Nashville", out: "2027-02-18", back: "2027-02-22" }
+```
+
+`from` and `to` are city names from the list in `assets/js/flights.js`. Leave one
+out and it means home. Leave out `back` for a one-way.
 
 ## Contractors
 
