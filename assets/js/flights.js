@@ -335,14 +335,61 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     $(side + '-a').innerHTML = seg + all.map(a =>
       `<label class="fl-chip"><input type="checkbox" value="${a}" ${on.includes(a) ? 'checked' : ''}>${a} ${esc(AIRPORTS[a].name)}${!home && a !== c.codes[0] ? ` <span class="ct-opt">${miles(c.codes[0], a)} mi</span>` : ''}</label>`).join('') + (none || far);
   }
+  // Airports for a multi-city stop: what's ticked up top if it's the same city,
+  // otherwise the city's own plus any inside its radius.
+  function stopAirports(o, s) {
+    if (s.to === o.from) return o.fa;
+    if (s.to === o.to) return o.ta;
+    const c = CITIES.find(x => x.name === s.to) || CITIES[0], main = c.codes[0], r = c.name === HOME ? 0 : +s.near;
+    return c.codes.concat(Object.keys(AIRPORTS).filter(a => !c.codes.includes(a) && miles(main, a) <= r).sort((a, b) => miles(main, a) - miles(main, b))).slice(0, MAX);
+  }
   const ticked = side => [...$(side + '-a').querySelectorAll('input:checked')].map(e => e.value);
 
   // ---- form ----
   const FIELDS = ['d1', 'a1', 'b1', 'd2', 'a2', 'b2', 'n'];
   const FLEX = ['e1', 'l1', 'e2', 'l2'];  // a day earlier / later, per direction
   const BLANK = { from: HOME, to: 'Nashville', d1: '', a1: 0, b1: 24, d2: '', a2: 0, b2: 24, n: 1, e1: false, l1: false, e2: false, l2: false, ns: true, rf: 0, rt: 0 };
+  const LEGS = 6;        // most flights in one multi-city trip
+  let mode = 'round';    // one | round | multi
+  let more = [];         // multi-city legs after the first
+  const stop = (to, date) => ({ to, date: date || '', lo: 0, hi: 24, near: 0, early: false, late: false });
+  const times = (first, lo, hi) => `<option value="${first}">Any time</option>` + Array.from({ length: hi - lo + 1 }, (_, k) => `<option value="${lo + k}">${hour(lo + k)}</option>`).join('');
+  const cityOptions = CITIES.map(c => `<option>${esc(c.name)}</option>`).join('');
+  function drawMore() {
+    $('more').innerHTML = (mode === 'multi' ? more : []).map((s, i) => `<fieldset class="fl-leg" data-i="${i}">
+      <legend>Flight ${i + 2}</legend>
+      <div class="fl-two">
+        <div><label for="fl-m${i}-to">Then to</label><select id="fl-m${i}-to" data-k="to">${cityOptions}</select></div>
+        <div><label for="fl-m${i}-near">Airports</label><select id="fl-m${i}-near" data-k="near"><option value="0">Main only</option><option value="50">Within 50 miles</option><option value="100">Within 100 miles</option></select></div>
+      </div>
+      <div class="hint" id="fl-m${i}-hint"></div>
+      <div class="fl-three">
+        <div class="fl-date"><label for="fl-m${i}-date">Leave</label><input type="date" id="fl-m${i}-date" data-k="date"></div>
+        <div><label for="fl-m${i}-lo">Not before</label><select id="fl-m${i}-lo" data-k="lo">${times(0, 5, 22)}</select></div>
+        <div><label for="fl-m${i}-hi">Not after</label><select id="fl-m${i}-hi" data-k="hi">${times(24, 6, 23)}</select></div>
+      </div>
+      <div class="fl-chips">
+        <label class="fl-chip"><input type="checkbox" data-k="early">Check a day earlier</label>
+        <label class="fl-chip"><input type="checkbox" data-k="late">Check a day later</label>
+        ${more.length > 1 ? `<button type="button" class="ct-link" data-drop="${i}">Remove</button>` : ''}
+      </div>
+    </fieldset>`).join('');
+    $('more').querySelectorAll('[data-k]').forEach(e => {
+      const v = more[e.closest('[data-i]').dataset.i][e.dataset.k];
+      if (e.type === 'checkbox') e.checked = v; else e.value = String(v);
+    });
+    $('add').hidden = more.length >= LEGS - 1;
+  }
+  function setMode(m) {
+    mode = m;
+    if (m === 'multi' && !more.length) { more = [stop($('from').value, $('d2').value)]; }
+    $('mode').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.v === m); b.setAttribute('aria-pressed', b.dataset.v === m); });
+    $('ret').hidden = m !== 'round'; $('multi').hidden = m !== 'multi';
+    $('d2').disabled = m !== 'round'; // a hidden date can't be allowed to block the search
+    drawMore();
+  }
   function read() {
-    const o = { from: $('from').value, to: $('to').value, fa: ticked('from'), ta: ticked('to'), rf: radius.from, rt: radius.to };
+    const o = { mode, more: more.map(s => ({ ...s })), from: $('from').value, to: $('to').value, fa: ticked('from'), ta: ticked('to'), rf: radius.from, rt: radius.to };
     FLEX.forEach(k => { o[k] = $(k).checked; });
     o.ns = $('ns').checked;
     FIELDS.forEach(k => { o[k] = $(k).value; });
@@ -356,20 +403,41 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     FIELDS.forEach(k => { $(k).value = String(o[k]); });
     FLEX.forEach(k => { $(k).checked = !!o[k]; });
     $('ns').checked = !!o.ns;
+    more = (o.more || []).map(s => ({ ...stop(HOME), ...s }));
+    setMode(o.mode || (o.d1 && !o.d2 ? 'one' : 'round'));
     changed();
   }
   function plan(o) {
     const legs = [];
-    const add = (date, a, b, lo, hi, early, late, first) => legs.push({ date, a, b, lo: +lo, hi: +hi,
+    const add = (name, date, a, b, lo, hi, early, late, first) => legs.push({ name, date, a, b, lo: +lo, hi: +hi,
       days: [...(early && shift(date, -1) >= first ? [shift(date, -1)] : []), date, ...(late ? [shift(date, 1)] : [])] });
-    if (o.d1) add(o.d1, o.fa, o.ta, o.a1, o.b1, o.e1, o.l1, today());
-    if (o.d2) add(o.d2, o.ta, o.fa, o.a2, o.b2, o.e2, o.l2, o.d1 || today());
+    if (!o.d1) return legs;
+    const short = c => c.replace(/ \(.*/, '');
+    add(o.mode === 'one' ? 'One way' : o.mode === 'multi' ? `Flight 1: ${short(o.from)} to ${short(o.to)}` : 'Outbound', o.d1, o.fa, o.ta, o.a1, o.b1, o.e1, o.l1, today());
+    if (o.mode === 'round' && o.d2) add('Return', o.d2, o.ta, o.fa, o.a2, o.b2, o.e2, o.l2, o.d1);
+    if (o.mode === 'multi') {
+      let at = { to: o.to, air: o.ta, date: o.d1 };
+      o.more.forEach((s, k) => {
+        const air = stopAirports(o, s);
+        if (s.date) add(`Flight ${k + 2}: ${short(at.to)} to ${short(s.to)}`, s.date, at.air, air, s.lo, s.hi, s.early, s.late, at.date);
+        at = { to: s.to, air, date: s.date || at.date };
+      });
+    }
     return legs;
   }
   function changed() {
     const o = read(), k = plan(o).reduce((s, l) => s + l.days.length + 1, 0); // + 1 for the price check
     $('cost').textContent = k ? `Uses ${k} of our 250 free searches a month.` : '';
     store.set('form', o);
+    let from = o.ta, date = o.d1;
+    if (mode === 'multi') o.more.forEach((s, i) => {
+      const air = stopAirports(o, s), same = s.to === o.from || s.to === o.to;
+      $(`m${i}-hint`).textContent = `From ${from.join(', ')} to ${air.join(', ')}`;
+      $(`m${i}-near`).disabled = same || s.to === HOME;
+      $(`m${i}-date`).min = date || today();
+      from = air; date = s.date || date;
+    });
+    $('d2').min = o.d1 || today();
   }
   const say = (t, err) => { $('msg').textContent = t || ''; $('msg').className = 'status-msg' + (err ? ' err' : ' ok'); };
 
@@ -399,20 +467,37 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
       if (!m[3] && s < today()) s = iso(new Date(y + 1, mo - 1, d));
       if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) dates.push({ s, at: m.index });
     }
-    if (dates[0]) o.d1 = dates[0].s;
-    if (dates[1]) o.d2 = dates[1].s;
+    // "for two nights" stands in for the next date
+    const COUNT = { a: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7 };
+    const nights = [...t.matchAll(/\b(a|one|two|three|four|five|six|seven|\d{1,2})\s+nights?\b/g)].map(m => COUNT[m[1]] || +m[1]);
+    const days = dates.map(d => d.s);
+    if (days.length === 1) nights.forEach(k => days.push(shift(days[days.length - 1], k)));
+    if (days[0]) o.d1 = days[0];
+    // two or more places means multi-city, in the order they were typed
+    const stops = found.filter((f, i) => !isFrom(f) && (!from || f.name !== from.name) && found.findIndex(g => g.at === f.at || g.name === f.name) === i);
+    const home = t.search(/\bhome\b(?!.*\bhome\b)/);
+    const multi = stops.length > 1;
+    if (multi) {
+      if (home > stops[stops.length - 1].at) stops.push({ name: from ? from.name : HOME, at: home });
+      o.mode = 'multi';
+      o.more = stops.slice(1, LEGS).map((s, i) => stop(s.name, days[i + 1]));
+      if (o.more.some(s => !s.date)) notes.push('Add the missing dates.');
+    } else if (days[1]) o.d2 = days[1];
+    if (/\bone[- ]way\b/.test(t)) { o.mode = 'one'; delete o.d2; delete o.more; }
     const tm = /\b(after|before|by|past)\s+(\d{1,2})(?::\d\d)?\s*(am|pm|a|p)?\b(?!\/)|\b(after|before|by)\s+(noon)\b/g;
     for (let m; (m = tm.exec(t));) {
       let h = m[5] ? 12 : +m[2]; if (h > 12 && m[3] || h > 23) continue;
       if (!m[5]) { if (/^p/.test(m[3] || '') || (!m[3] && h < 8)) h = h % 12 + 12; else if (/^a/.test(m[3] || '')) h = h % 12; }
-      const leg = dates[1] && m.index > dates[1].at ? 2 : 1, late = /after|past/.test(m[1] || m[4]);
-      if (h >= (late ? 5 : 6) && h <= (late ? 22 : 23)) o[(late ? 'a' : 'b') + leg] = h;
+      const late = /after|past/.test(m[1] || m[4]);
+      const leg = o.more ? Math.max(1, stops.filter(s => s.at < m.index).length) : dates[1] && m.index > dates[1].at ? 2 : 1;
+      if (h < (late ? 5 : 6) || h > (late ? 22 : 23)) continue;
+      if (o.more && leg > 1) { if (o.more[leg - 2]) o.more[leg - 2][late ? 'lo' : 'hi'] = h; } else o[(late ? 'a' : 'b') + leg] = h;
     }
     const n = t.match(/\b([1-6]|two|three|four|five|six)\s+(?:people|travelers|tickets|seats|of us|adults)/);
     if (n) o.n = +n[1] || ['two', 'three', 'four', 'five', 'six'].indexOf(n[1]) + 2;
     const mi = t.match(/within\s+(50|100)\s*mi/);
     if (mi) o.rt = +mi[1];
-    if (/flexible|day either|give or take/.test(t)) o.e1 = o.l1 = o.e2 = o.l2 = true;
+    if (/flexible|day either|give or take/.test(t)) { o.e1 = o.l1 = o.e2 = o.l2 = true; (o.more || []).forEach(s => { s.early = s.late = true; }); }
     if (!o.to) notes.push("I didn't spot a city from the list.");
     if (!o.d1) notes.push("I didn't spot a date.");
     return { o, notes };
@@ -563,7 +648,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
       picks.push(p);
       const strip = leg.days.length > 1 ? `<div class="fl-days">${leg.days.map(d => { const r = leg.fares[d], b = best(inWindow(leg, flights(leg, d)));
         return `<button type="button" data-leg="${i}" data-day="${d}" aria-pressed="${d === sel}">${esc(nice(d))}<b>${b ? '$' + b.price : r && r.err ? 'Failed' : 'None'}</b></button>`; }).join('')}</div>` : '';
-      const head = `<section><div class="eyebrow">${i ? 'Return' : 'Outbound'}</div><h2>${esc(nice(sel))}</h2>${strip}`;
+      const head = `<section><div class="eyebrow">${esc(leg.name || (i ? 'Return' : 'Outbound'))}</div><h2>${esc(nice(sel))}</h2>${strip}`;
       if (!p) return `${head}<div class="ct-empty" style="margin-top:14px;">${err ? esc(err) : none(leg, sel, day)}</div></section>`;
 
       const save = [];
@@ -591,7 +676,13 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
 
     const ok = picks.length && picks.every(Boolean), total = ok ? picks.reduce((s, f) => s + f.price, 0) : 0;
     const city = s => esc(s.replace(/ \(.*/, ''));
-    $('sum').innerHTML = ok ? `<strong>${city(view.o.from)} to ${city(view.o.to)}: $${total} per person</strong>${n > 1 ? `, about $${total * n} for ${n}` : ''}.${picks[1] && picks[0].from !== picks[1].to ? ` <strong>Heads up: out of ${esc(picks[0].from)}, back into ${esc(picks[1].to)}.</strong>` : ''}${picks[1] && picks[0].to !== picks[1].from ? ` <strong>Lands at ${esc(picks[0].to)}, but leaves from ${esc(picks[1].from)}.</strong>` : ''}<br><span class="hint">Checked ${esc(new Date(view.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}. ${view.legs.some(l => [...l.a, ...l.b].some(a => ABROAD.includes(a))) ? 'International fares can include basic economy, so check the fare type.' : 'No basic economy, carry-on included.'} Pick the window or aisle seat when you book. Buy or wait is a rough guide. Its price history covers the cheapest ticket, basic economy included, so it can run below the fare here.</span>` : '';
+    const route = [view.o.from, view.o.to, ...(view.o.mode === 'multi' ? view.o.more.map(s => s.to) : [])];
+    const back = view.o.mode === 'multi' ? route.length > 2 && route[route.length - 1] === route[0] : picks.length > 1;
+    const end = picks[picks.length - 1], notes = [];
+    if (ok && back && picks[0].from !== end.to) notes.push(`Heads up: out of ${picks[0].from}, back into ${end.to}.`);
+    if (ok) picks.slice(1).forEach((f, i) => { if (picks[i].to !== f.from) notes.push(`Lands at ${picks[i].to}, but leaves from ${f.from}.`); });
+    const heads = notes.map(x => ` <strong>${esc(x)}</strong>`).join('');
+    $('sum').innerHTML = ok ? `<strong>${route.map(city).join(' to ')}: $${total} per person</strong>${n > 1 ? `, about $${total * n} for ${n}` : ''}.${heads}<br><span class="hint">Checked ${esc(new Date(view.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}. ${view.legs.some(l => [...l.a, ...l.b].some(a => ABROAD.includes(a))) ? 'International fares can include basic economy, so check the fare type.' : 'No basic economy, carry-on included.'} Pick the window or aisle seat when you book. Buy or wait is a rough guide. Its price history covers the cheapest ticket, basic economy included, so it can run below the fare here.</span>` : '';
   }
 
   async function search(e) {
@@ -602,7 +693,15 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     if (o.fa.length > MAX || o.ta.length > MAX) return say(`Pick up to ${MAX} airports at each end.`, true);
     if (o.fa.some(a => o.ta.includes(a))) return say('The same airport is ticked on both ends. Untick one.', true);
     if (!o.d1 || o.d1 < today()) return say('Pick a departure date from today on.', true);
-    if (o.d2 && o.d2 < o.d1) return say('The return is before you leave.', true);
+    if (mode === 'round' && !o.d2) return say('Pick a return date, or switch to One way.', true);
+    if (mode === 'round' && o.d2 < o.d1) return say('The return is before you leave.', true);
+    if (mode === 'multi') {
+      const gap = o.more.findIndex(s => !s.date), back = o.more.findIndex((s, i) => s.date < (i ? o.more[i - 1].date : o.d1));
+      if (gap >= 0) return say(`Pick a date for flight ${gap + 2}.`, true);
+      if (back >= 0) return say(`Flight ${back + 2} leaves before flight ${back + 1}.`, true);
+      const same = legs.findIndex(l => l.a.some(a => l.b.includes(a)));
+      if (same >= 0) return say(`Flight ${same + 1} starts and ends in the same place.`, true);
+    }
 
     const total = legs.reduce((s, l) => s + l.days.length, 0); let done = 0, failed = '';
     const tick = () => say(`Searching, ${done} of ${total} done. This can take up to a minute.`);
@@ -631,16 +730,24 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
   }
 
   // ---- wire up ----
-  $('from').innerHTML = $('to').innerHTML = CITIES.map(c => `<option>${esc(c.name)}</option>`).join('');
+  $('from').innerHTML = $('to').innerHTML = cityOptions;
   [1, 2].forEach(i => {
-    const opts = (first, lo, hi) => `<option value="${first}">Any time</option>` + Array.from({ length: hi - lo + 1 }, (_, k) => `<option value="${lo + k}">${hour(lo + k)}</option>`).join('');
-    $('a' + i).innerHTML = opts(0, 5, 22); $('b' + i).innerHTML = opts(24, 6, 23);
+    $('a' + i).innerHTML = times(0, 5, 22); $('b' + i).innerHTML = times(24, 6, 23);
   });
   ['from', 'to'].forEach(side => {
     $(side).onchange = () => { drawAirports(side); changed(); };
     $(side + '-a').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; radius[side] = +b.dataset.r; drawAirports(side); changed(); };
   });
   $('ns').onchange = draw;
+  $('mode').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { setMode(b.dataset.v); changed(); } };
+  $('more').onchange = e => { const k = e.target.dataset.k; if (k) more[e.target.closest('[data-i]').dataset.i][k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; };
+  $('more').onclick = e => { const b = e.target.closest('[data-drop]'); if (b) { more.splice(+b.dataset.drop, 1); drawMore(); changed(); } };
+  // A new stop goes in before the flight home, if there is one.
+  $('add').onclick = () => {
+    const home = more.length && more[more.length - 1].to === $('from').value, at = more.length - (home ? 1 : 0);
+    more.splice(at, 0, stop(CITIES[1].name));
+    drawMore(); changed(); $(`m${at}-to`).focus();
+  };
   $('d1').min = $('d2').min = today();
   const form = document.getElementById('search');
   form.addEventListener('change', changed);

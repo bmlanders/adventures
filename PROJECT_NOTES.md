@@ -367,6 +367,8 @@ of `main.css` (`fl-` classes). It calls the Worker's `/flights` route through
   comes from the Worker's `/price-check`, one extra search per direction. Google
   only gives it for one airport pair with basic economy included. Without it the
   call falls back to timing only.
+- One way, round trip or multi-city (up to 6 flights, `LEGS`). Multi-city keeps
+  its flights after the first in `more`, each leaving from the stop before it.
 - One search covers up to 7 airports per side. Each day in each direction is one
   search against the 250 a month.
 - 50 and 100 mile options are straight-line distance from the city's first
