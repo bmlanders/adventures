@@ -628,9 +628,9 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
   const when = f => { const k = Math.round((new Date(f.arr.slice(0, 10)) - new Date(f.dep.slice(0, 10))) / 864e5); return `${clock(f.dep.slice(11))} – ${clock(f.arr.slice(11))}${k ? ` +${k} day` : ''}`; };
   const how = f => `${f.from} to ${f.to}, ${f.stops ? `${f.stops} stop${f.stops > 1 ? 's' : ''}${f.via ? ', ' + f.via : ''}` : 'nonstop'}, ${dur(f.mins)}`;
   const link = (u, t, cls) => `<a ${cls ? `class="${cls}" ` : ''}href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
-  function row(f, n, title) {
+  function row(f, n, title, i) {
     const [b, u] = book(f, n);
-    return `<li><div><b>${esc(title || f.airlines.join(' + '))}</b>${title ? esc(f.airlines.join(' + ')) + ', ' : ''}${esc(when(f))}<br>${esc(how(f))}</div><div class="fl-amt"><b>$${f.price}</b>${link(u, b)}</div></li>`;
+    return `<li><div><b>${esc(title || f.airlines.join(' + '))}</b>${title ? esc(f.airlines.join(' + ')) + ', ' : ''}${esc(when(f))}<br>${esc(how(f))}</div><div class="fl-amt"><b>$${f.price}</b>${link(u, b)}${i == null ? '' : `<br><button type="button" class="ct-link" data-choose="${i}" data-f="${esc(flightKey(f))}">Choose</button>`}</div></li>`;
   }
   function none(leg, d, day) {
     const one = inWindow(leg, flights(leg, d, true)).length, s = n => n === 1 ? '' : 's';
@@ -638,13 +638,115 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     if ($('ns').checked && one) return `No nonstops ${day.length ? 'in that time window' : 'this day'}.${other}<br><button type="button" class="ct-link" data-one>Show ${one} one-stop flight${s(one)}</button>`;
     return day.length ? `Nothing leaves in that time window.${other}` : 'Nothing with one stop or fewer. Try more airports or another day.';
   }
-  const pickOf = leg => best(inWindow(leg, flights(leg, leg.sel || leg.date)));
+  // The flight we're going with: the one someone chose from the list, or our pick.
+  const flightKey = f => [f.no, f.dep, f.from].join('|');
+  const choose = (leg, list) => (leg.pick && list.find(f => flightKey(f) === leg.pick)) || best(list);
+  const pickOf = leg => choose(leg, inWindow(leg, flights(leg, leg.sel || leg.date)));
+  // ---- what you can do with a pick ----
+  const picks = [...document.querySelectorAll('#fl-trips a')]; // the "Still to book" links
+  let watches = null; // null until the Worker has told us
+  const watched = f => (watches || []).find(w => w.flight.no === f.no && w.date === f.dep.slice(0, 10) && w.flight.from === f.from);
+  function acts(f, i) {
+    const done = (view.booked || {})[flightKey(f)];
+    if (done) return `<p><b>Booked.</b> It'll be on <a href="${esc(done)}">the trip page</a> in a minute or two.</p>`;
+    return `<div class="fl-acts">${watched(f) ? '<span>Watching the price</span>' : `<button type="button" class="ct-link" data-watch="${i}">Watch this price</button>`}<button type="button" class="ct-link" data-book="${i}">We booked it</button></div>`;
+  }
+
+  // Price watch. The Worker keeps the list and rechecks each one weekly.
+  const day = s => new Date(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  function drawWatches() {
+    const list = (watches || []).filter(w => w.date >= today());
+    $('watches').innerHTML = !list.length ? '' : `<div class="section-rule" style="margin-top:0;"><span class="eyebrow">Watching</span></div><ul class="fl-list fl-watch">${list.map(w => {
+      const h = w.history, last = h[h.length - 1], seen = h.filter(x => x.price), now = seen[seen.length - 1], prev = seen[seen.length - 2], first = seen[0];
+      const diff = prev ? now.price - prev.price : 0, f = { dep: w.flight.dep, from: w.flight.from, to: w.flight.to };
+      const by = shift(w.date, -windowFor(f).lo), stale = Date.now() - Date.parse(w.checked) > 10 * 864e5;
+      const move = !last.price ? `Not listed on ${day(last.at)}. It was $${now.price}.` : !prev ? `Watching since ${day(first.at)}. First recheck in about a week.`
+        : `${diff ? `<b class="${diff < 0 ? 'down' : 'up'}">${diff < 0 ? 'Down' : 'Up'} $${Math.abs(diff)}</b> since ${day(prev.at)}` : `No change since ${day(prev.at)}`}${seen.length > 2 ? `, $${first.price} when we started` : ''}.`;
+      const low = last.low && last.low < (last.price || Infinity) ? ` Cheapest that fits: ${esc(last.lowBy)}, $${last.low}.` : '';
+      return `<li><div><b>${esc(w.flight.airline)}, ${esc(w.flight.from)} to ${esc(w.flight.to)}</b>${esc(nice(w.date))}, ${esc(clock(w.flight.dep.slice(11)))}<br>${move}${low} ${by > today() ? `Buy by ${esc(nice(by))}.` : 'Fares usually climb from here, so buy soon.'}${stale ? ' <br>The weekly check looks stuck. See worker/README.md.' : ''}</div>
+        <div class="fl-amt"><b>${last.price ? '$' + last.price : '&ndash;'}</b><button type="button" class="ct-link" data-find="${esc(w.id)}">Search</button><br><button type="button" class="ct-link" data-unwatch="${esc(w.id)}">Remove</button></div></li>`;
+    }).join('')}</ul>`;
+  }
+  async function loadWatches() {
+    watches = null;
+    if (LOT.google && LOT.user()) try { watches = (await LOT.worker('watches')).watches || null; } catch (e) { /* not set up yet: the button says why */ }
+    drawWatches(); draw();
+  }
+  async function addWatch(leg, f) {
+    say('Adding it to the watch list.');
+    try {
+      const r = await LOT.worker('watches', { method: 'POST', body: JSON.stringify({
+        from: leg.a.join(','), to: leg.b.join(','), date: f.dep.slice(0, 10), lo: leg.lo, hi: leg.hi, stops: f.stops, price: f.price, intl: [...leg.a, ...leg.b].some(a => ABROAD.includes(a)),
+        flight: { no: f.no, airline: f.airlines.join(' + '), from: f.from, to: f.to, dep: f.dep, arr: f.arr } }) });
+      if (!r.watch) throw new Error('The Worker needs its latest update first. See worker/README.md.');
+      watches = [...(watches || []), r.watch].sort((a, b) => a.date.localeCompare(b.date));
+      say('Watching. We recheck it once a week, about 4 searches a month.'); drawWatches(); draw();
+    } catch (e) { say(e.message, true); alertNear(leg, e.message); }
+  }
+  // The form is off screen when you're down in the results, so say it there too.
+  function alertNear(leg, text) {
+    const el = $('legs').children[view.legs.indexOf(leg)], at = el && el.querySelector('.fl-acts');
+    if (at) at.insertAdjacentHTML('beforeend', `<span class="status-msg err" style="margin:0;">${esc(text)}</span>`);
+  }
+  async function unwatch(id) {
+    await LOT.worker('watches?id=' + encodeURIComponent(id), { method: 'DELETE' });
+    watches = (watches || []).filter(w => w.id !== id); drawWatches(); draw();
+  }
+
+  // Text for the group
+  async function share(picks, total, n) {
+    const place = a => a === 'ORD' || a === 'MDW' ? 'Chicago' : (CITIES.slice(1).find(c => c.codes[0] === a) || {}).name || AIRPORTS[a].name;
+    const text = picks.map(f => `${nice(f.dep.slice(0, 10))}: ${place(f.from)} to ${place(f.to)}\n${f.airlines.join(' + ')} ${f.no}\n${f.from} ${clock(f.dep.slice(11))} to ${f.to} ${clock(f.arr.slice(11))}, ${f.stops ? '1 stop' : 'nonstop'}, $${f.price}`).join('\n\n')
+      + `\n\n$${total} per person${n > 1 ? `, about $${total * n} for ${n}` : ''}. Prices as of ${day(view.at)}.`;
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text); $('share').textContent = 'Copied'; } catch (e) { window.prompt('Copy this:', text); }
+  }
+
+  // We booked it: writes the flight onto the trip page through the Worker
+  let booking = null;
+  function openBook(f) {
+    booking = f;
+    const d = f.dep.slice(0, 10), days = x => (Date.parse(d) - Date.parse(x)) / 864e5;
+    const link = picks.find(a => !a.hidden && [a.dataset.out, a.dataset.back].some(x => x && Math.abs(days(x)) <= 1));
+    const near = [...$('book-trip').options].filter(o => o.dataset.start && days(o.dataset.start) >= -2 && days(o.dataset.start) <= 10).sort((a, b) => days(a.dataset.start) - days(b.dataset.start))[0];
+    $('book-trip').value = link ? link.dataset.trip : near ? near.value : '';
+    $('book-what').textContent = `${f.airlines.join(' + ')} ${f.no}, ${nice(d)}. ${f.from} ${clock(f.dep.slice(11))} to ${f.to} ${clock(f.arr.slice(11))}.`;
+    $('book-msg').textContent = ''; $('book').classList.remove('hidden'); $('book-trip').focus();
+  }
+  const closeBook = () => $('book').classList.add('hidden');
+  async function saveBook(e) {
+    e.preventDefault();
+    const f = booking, url = $('book-trip').value, slug = url.replace(/\/$/, '').split('/').pop(), date = f.dep.slice(0, 10);
+    const tell = (t, err) => { $('book-msg').textContent = t; $('book-msg').className = 'status-msg ' + (err ? 'err' : 'ok'); };
+    if (!/^[\w-]+$/.test(slug)) return tell('Pick a trip.', true);
+    $('book-go').disabled = true; tell('Saving.');
+    try {
+      const path = `contents/_trips/${slug}.md`, get = await LOT.gh(`${path}?ref=main&t=${Date.now()}`);
+      if (!get.ok) throw new Error(`Couldn't open that trip page (${get.status}).`);
+      const file = await get.json();
+      const text = new TextDecoder().decode(Uint8Array.from(atob(file.content.replace(/\s/g, '')), c => c.charCodeAt(0)));
+      const out = LOT_BOOK.book(text, { date, no: f.no, from: f.from, to: f.to, stops: f.stops, dep: clock(f.dep.slice(11)), arr: clock(f.arr.slice(11)), plus: f.arr.slice(0, 10) > date });
+      if (out.text !== text) {
+        let bin = ''; new TextEncoder().encode(out.text).forEach(b => { bin += String.fromCharCode(b); });
+        const put = await LOT.gh(path, { method: 'PUT', body: JSON.stringify({ message: `Booked ${f.no}, ${f.from} to ${f.to}, ${date}`, content: btoa(bin), sha: file.sha, branch: 'main' }) });
+        if (!put.ok) throw new Error(put.status === 409 ? 'That page just changed. Try again.' : `Save failed (${put.status}).`);
+      }
+      (view.booked = view.booked || {})[flightKey(f)] = document.querySelector('.site-header .brand').getAttribute('href').replace(/\/$/, '') + url;
+      const a = out.hit && picks.find(x => x.dataset.trip === url && [x.dataset.out, x.dataset.back].some(k => k && Math.abs(Date.parse(k) - Date.parse(date)) <= 864e5));
+      if (a && out.left) { Object.assign(a.dataset, { from: out.left.from || '', to: out.left.to || '', out: out.left.out, back: '' }); a.textContent = out.left.label; }
+      else if (a) a.hidden = true;
+      $('trips').hidden = !picks.some(x => !x.hidden);
+      store.set('last', view); draw(); closeBook();
+      const w = watched(f); if (w) unwatch(w.id).catch(() => {});
+    } catch (x) { tell(x.message, true); } finally { $('book-go').disabled = false; }
+  }
+
   let view = null;
   function draw() {
     if (!view) { $('sum').innerHTML = $('legs').innerHTML = ''; return; }
-    const n = +view.o.n || 1, picks = [];
+    const n = +view.o.n || 1, picks = []; // one flight per leg
     $('legs').innerHTML = view.legs.map((leg, i) => {
-      const sel = leg.sel || leg.date, err = (leg.fares[sel] || {}).err, day = flights(leg, sel), list = inWindow(leg, day), p = best(list);
+      const sel = leg.sel || leg.date, err = (leg.fares[sel] || {}).err, day = flights(leg, sel), list = inWindow(leg, day), p = choose(leg, list);
       picks.push(p);
       const strip = leg.days.length > 1 ? `<div class="fl-days">${leg.days.map(d => { const r = leg.fares[d], b = best(inWindow(leg, flights(leg, d)));
         return `<button type="button" data-leg="${i}" data-day="${d}" aria-pressed="${d === sel}">${esc(nice(d))}<b>${b ? '$' + b.price : r && r.err ? 'Failed' : 'None'}</b></button>`; }).join('')}</div>` : '';
@@ -665,12 +767,13 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
         <div class="day-block fl-pick">
           <div class="fl-top"><h3>${esc(p.airlines.join(' + '))}</h3><div class="fl-price">$${p.price}</div></div>
           <p><b>${esc(when(p))}</b><br>${esc(how(p))}<br>${esc(p.no)}${p.late ? '. Often 30+ minutes late.' : ''}</p>
-          <p>${esc(why(p, list))}</p>
+          <p>${p === best(list) ? esc(why(p, list)) : `Your choice. <button type="button" class="ct-link" data-choose="${i}" data-f="">Back to our pick</button>`}</p>
           ${tip(p, i)}
           <div class="fl-links">${link(u, 'Check on ' + b, 'btn')}${b === 'Google Flights' ? '' : link(google(p), 'Google Flights', 'btn secondary')}</div>
+          ${acts(p, i)}
         </div>
-        ${save.length ? `<div class="section-rule"><span class="eyebrow">Ways to save</span></div><ul class="fl-list save">${save.map(([f, t]) => row(f, n, t)).join('')}</ul>` : ''}
-        ${rest.length ? `<div class="section-rule"><span class="eyebrow">Other flights, nonstops first</span></div><ul class="fl-list">${shown.map(f => row(f, n)).join('')}</ul>${rest.length > shown.length ? `<button type="button" class="ct-toggle" data-all="${i}">Show all ${rest.length}</button>` : ''}` : ''}
+        ${save.length ? `<div class="section-rule"><span class="eyebrow">Ways to save</span></div><ul class="fl-list save">${save.map(([f, t]) => row(f, n, t, list.includes(f) ? i : null)).join('')}</ul>` : ''}
+        ${rest.length ? `<div class="section-rule"><span class="eyebrow">Other flights, nonstops first</span></div><ul class="fl-list">${shown.map(f => row(f, n, '', i)).join('')}</ul>${rest.length > shown.length ? `<button type="button" class="ct-toggle" data-all="${i}">Show all ${rest.length}</button>` : ''}` : ''}
       </section>`;
     }).join('');
 
@@ -682,7 +785,8 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     if (ok && back && picks[0].from !== end.to) notes.push(`Heads up: out of ${picks[0].from}, back into ${end.to}.`);
     if (ok) picks.slice(1).forEach((f, i) => { if (picks[i].to !== f.from) notes.push(`Lands at ${picks[i].to}, but leaves from ${f.from}.`); });
     const heads = notes.map(x => ` <strong>${esc(x)}</strong>`).join('');
-    $('sum').innerHTML = ok ? `<strong>${route.map(city).join(' to ')}: $${total} per person</strong>${n > 1 ? `, about $${total * n} for ${n}` : ''}.${heads}<br><span class="hint">Checked ${esc(new Date(view.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}. ${view.legs.some(l => [...l.a, ...l.b].some(a => ABROAD.includes(a))) ? 'International fares can include basic economy, so check the fare type.' : 'No basic economy, carry-on included.'} Pick the window or aisle seat when you book. Buy or wait is a rough guide. Its price history covers the cheapest ticket, basic economy included, so it can run below the fare here.</span>` : '';
+    $('sum').innerHTML = ok ? `<strong>${route.map(city).join(' to ')}: $${total} per person</strong>${n > 1 ? `, about $${total * n} for ${n}` : ''}.${heads} <button type="button" class="ct-link" id="fl-share">Copy to text</button><br><span class="hint">Checked ${esc(new Date(view.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}. ${view.legs.some(l => [...l.a, ...l.b].some(a => ABROAD.includes(a))) ? 'International fares can include basic economy, so check the fare type.' : 'No basic economy, carry-on included.'} Pick the window or aisle seat when you book. Buy or wait is a rough guide. Its price history covers the cheapest ticket, basic economy included, so it can run below the fare here.</span>` : '';
+    if (ok) $('share').onclick = () => share(picks, total, n);
   }
 
   async function search(e) {
@@ -761,13 +865,16 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
   $('fill').onclick = typed;
   $('ask').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); typed(); } };
   $('legs').onclick = e => {
-    const b = e.target.closest('[data-day],[data-all],[data-one],[data-tip]'); if (!b) return;
+    const b = e.target.closest('[data-day],[data-all],[data-one],[data-tip],[data-choose],[data-watch],[data-book]'); if (!b) return;
+    const legOf = k => view.legs[b.dataset[k]];
+    if (b.dataset.watch) return void addWatch(legOf('watch'), pickOf(legOf('watch')));
+    if (b.dataset.book) return openBook(pickOf(legOf('book')));
+    if (b.dataset.choose) { legOf('choose').pick = b.dataset.f; draw(); store.set('last', view); return $('legs').children[b.dataset.choose].scrollIntoView({ block: 'nearest' }); }
     if (b.dataset.tip) return void checkPrice(pickOf(view.legs[b.dataset.tip]));
     if ('one' in b.dataset) { $('ns').checked = false; changed(); return draw(); }
-    if (b.dataset.day) { const l = view.legs[b.dataset.leg]; l.sel = b.dataset.day; l.all = false; } else view.legs[b.dataset.all].all = true;
+    if (b.dataset.day) { const l = view.legs[b.dataset.leg]; l.sel = b.dataset.day; l.all = false; l.pick = ''; } else view.legs[b.dataset.all].all = true;
     draw();
   };
-  const picks = [...document.querySelectorAll('#fl-trips a')];
   picks.forEach(a => {
     a.hidden = a.dataset.out < today();
     a.onclick = e => { e.preventDefault(); fill({ from: a.dataset.from || HOME, to: a.dataset.to || HOME, d1: a.dataset.out, d2: a.dataset.back, ns: $('ns').checked }); say(''); };
@@ -779,6 +886,19 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
   view = store.get('last', null);
   if (view && view.o.d1 < today()) view = null;
   draw();
-  LOT.onChange(account);
-  account();
+  document.body.appendChild($('book')); // fixed boxes inside main end up under the footer
+  $('book-f').onsubmit = saveBook;
+  $('book-x').onclick = closeBook;
+  $('book').onclick = e => { if (e.target === $('book')) closeBook(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBook(); });
+  $('watches').onclick = e => {
+    const b = e.target.closest('[data-find],[data-unwatch]'); if (!b) return;
+    if (b.dataset.unwatch) return void unwatch(b.dataset.unwatch).catch(x => say(x.message, true));
+    const w = watches.find(x => x.id === b.dataset.find), a = w.from.split(','), z = w.to.split(',');
+    const city = c => (CITIES.find(x => x.codes.includes(c[0])) || CITIES[0]).name;
+    fill({ mode: 'one', from: city(a), to: city(z), fa: a, ta: z, d1: w.date, a1: w.lo, b1: w.hi, ns: !w.stops });
+    form.scrollIntoView();
+  };
+  LOT.onChange(() => { account(); loadWatches(); });
+  account(); loadWatches();
 })();

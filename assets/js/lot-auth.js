@@ -50,10 +50,10 @@
   }
 
   // GET a signed-in-only Worker route, e.g. worker('flights?from=ORD&to=BNA&date=2027-02-18')
-  async function worker(path) {
+  async function worker(path, opts) {
     const u = user();
     if (!google || !u) throw new Error('Sign in with Google first.');
-    const res = await fetch(`${CONFIG.worker}/${path}`, { headers: { Authorization: 'Bearer ' + u.session }, cache: 'no-store' });
+    const res = await fetch(`${CONFIG.worker}/${path}`, { ...opts, headers: { Authorization: 'Bearer ' + u.session }, cache: 'no-store' });
     if (res.status === 401) { ls.del('lot_user'); notify(); throw new Error('Your sign-in expired. Sign in again.'); }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.message || `Request failed (${res.status}).`);

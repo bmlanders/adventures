@@ -13,12 +13,14 @@ title: "Flights"
 <div class="ct-connect" id="fl-connect"></div>
 <div id="fl-gbtn" style="margin-bottom:18px;"></div>
 
+<div id="fl-watches"></div>
+
 {% comment %} Trips that still need a flight list it in front matter as `fly:`. {% endcomment %}
 <div class="trip-shows" id="fl-trips" hidden>
   <span class="trip-shows-lbl">Still to book</span>
   <div class="day-nav fl-picks">
   {% for trip in site.trips %}{% for f in trip.fly %}
-    <a href="#search" data-from="{{ f.from }}" data-to="{{ f.to }}" data-out="{{ f.out }}" data-back="{{ f.back }}">{{ f.label }}</a>
+    <a href="#search" data-trip="{{ trip.url }}" data-from="{{ f.from }}" data-to="{{ f.to }}" data-out="{{ f.out }}" data-back="{{ f.back }}">{{ f.label }}</a>
   {% endfor %}{% endfor %}
   </div>
 </div>
@@ -75,5 +77,21 @@ title: "Flights"
   <div class="fl-legs" id="fl-legs"></div>
 </div>
 
+<div class="modal-overlay hidden" id="fl-book" role="dialog" aria-modal="true" aria-labelledby="fl-book-h">
+  <form class="modal-card" id="fl-book-f">
+    <div class="modal-head"><h3 id="fl-book-h">We booked it</h3><button class="modal-close" type="button" id="fl-book-x" aria-label="Close">&times;</button></div>
+    <p id="fl-book-what"></p>
+    <label for="fl-book-trip">Which trip?</label>
+    <select id="fl-book-trip" required>
+      <option value="">Pick a trip</option>
+      {% for trip in site.trips %}{% if trip.status != 'complete' and trip.nav_only != true %}<option value="{{ trip.url }}" data-start="{{ trip.sort_date | date: '%Y-%m-%d' }}">{{ trip.title }}, {{ trip.dates }}</option>{% endif %}{% endfor %}
+    </select>
+    <div class="hint">Adds the flight to that day on the trip page, which anyone with the link can see, and takes it off Still to book.</div>
+    <div class="fl-go"><button class="btn" id="fl-book-go">Save to trip</button></div>
+    <div class="status-msg" id="fl-book-msg" role="status"></div>
+  </form>
+</div>
+
 <script src="{{ '/assets/js/lot-auth.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/flight-booking.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/flights.js' | relative_url }}"></script>

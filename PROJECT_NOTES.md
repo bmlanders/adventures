@@ -369,6 +369,11 @@ of `main.css` (`fl-` classes). It calls the Worker's `/flights` route through
   call falls back to timing only.
 - One way, round trip or multi-city (up to 6 flights, `LEGS`). Multi-city keeps
   its flights after the first in `more`, each leaving from the stop before it.
+- Price watch: the list lives in the Worker's KV (`FLIGHTS`), not the repo, because
+  the repo is public. `scheduled()` rechecks each watch weekly, up to 15 watches.
+- "We booked it" edits the trip's markdown through `/gh/` using
+  `assets/js/flight-booking.js` (plain text in and out, no DOM). It fills the
+  day's "Not booked yet" row, or adds a row or a day, and trims `fly:`.
 - One search covers up to 7 airports per side. Each day in each direction is one
   search against the 250 a month.
 - 50 and 100 mile options are straight-line distance from the city's first

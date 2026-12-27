@@ -9,6 +9,8 @@
 //                 Google Flights search, for signed-in users only.
 //   GET /price-check?from=ORD&to=BNA&date=2027-02-18&nonstop=1   Google's 60-day
 //                 price history and usual range for that route, signed-in only.
+//   GET/POST/DELETE /watches   the price watch list, signed-in only. A daily Cron
+//                 Trigger rechecks each one weekly.
 //
 // Settings (Cloudflare dashboard > Worker > Settings > Variables and Secrets):
 //   GOOGLE_CLIENT_ID  text    the Web client ID from Google Cloud
@@ -17,9 +19,60 @@
 //   ALLOWED_ORIGINS   text    https://bmlanders.github.io,http://localhost:4000
 //   GITHUB_TOKEN      secret  fine-grained token, Contents read/write on REPO only
 //   SESSION_SECRET    secret  any long random string (signs the 90-day sessions)
-//   SERPAPI_KEY       secret  from serpapi.com/manage-api-key (only /flights and /price-check need it)
+//   SERPAPI_KEY       secret  from serpapi.com/manage-api-key (only the flights page needs it)
+//   FLIGHTS           KV namespace binding, holds the price watch list
 
 const SESSION_DAYS = 90;
+
+// ---- price watch: one KV entry per watched flight, rechecked weekly by a cron ----
+const WATCH_MAX = 15;        // about 65 searches a month if they're all used
+const WATCH_EVERY = 6.5;     // days between checks
+const WATCH_PER_RUN = 5;
+const AIRPORTS_RE = /^[A-Z]{3}(,[A-Z]{3}){0,6}$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+async function allWatches(env) {
+  const { keys } = await env.FLIGHTS.list({ prefix: 'w:' });
+  const list = await Promise.all(keys.map(k => env.FLIGHTS.get(k.name, 'json')));
+  return list.filter(Boolean).sort((a, b) => a.date.localeCompare(b.date));
+}
+// Build a clean watch from what the page sent, or null.
+function cleanWatch(b, user) {
+  const f = b.flight || {}, text = (v, n) => String(v == null ? '' : v).slice(0, n), price = Math.round(+b.price);
+  if (!AIRPORTS_RE.test(b.from) || !AIRPORTS_RE.test(b.to) || !DATE_RE.test(b.date) || !(price > 0) || !/^[A-Z]{3}$/.test(f.from) || !/^[A-Z]{3}$/.test(f.to)) return null;
+  const now = new Date().toISOString();
+  return {
+    id: crypto.randomUUID(), by: user.name, from: b.from, to: b.to, date: b.date, lo: +b.lo || 0, hi: +b.hi || 24, stops: b.stops ? 1 : 0, intl: !!b.intl,
+    flight: { no: text(f.no, 60), airline: text(f.airline, 60), from: f.from, to: f.to, dep: text(f.dep, 16), arr: text(f.arr, 16) },
+    checked: now, history: [{ at: now, price }],
+  };
+}
+async function checkWatch(w, env) {
+  const row = '[].{price, flights[].{airline, flight_number, departure_airport.{id, time}}}';
+  const params = new URLSearchParams({
+    engine: 'google_flights', type: '2', travel_class: '1', adults: '1', bags: '1',
+    departure_id: w.from, arrival_id: w.to, outbound_date: w.date, stops: w.stops ? '2' : '1',
+    gl: 'us', hl: 'en', currency: 'USD', deep_search: 'true', show_hidden: 'true',
+    json_restrictor: `error, best_flights${row}, other_flights${row}`, api_key: env.SERPAPI_KEY,
+  });
+  if (!w.intl) params.set('exclude_basic', 'true');
+  const r = await fetch('https://serpapi.com/search.json?' + params);
+  if (!r.ok) throw new Error('SerpApi ' + r.status);
+  const d = await r.json();
+  if (d.error && !/no results|any results/i.test(d.error)) throw new Error(d.error);
+  const list = [...(d.best_flights || []), ...(d.other_flights || [])].filter(x => {
+    const s = x.flights || [], t = s[0] && s[0].departure_airport.time;
+    if (!t || !(x.price > 0) || s.length - 1 > w.stops) return false;
+    const h = +t.slice(11, 13) + t.slice(14, 16) / 60;
+    return h >= w.lo && h <= w.hi;
+  });
+  const same = list.find(x => x.flights.map(s => s.flight_number).join(', ') === w.flight.no && x.flights[0].departure_airport.id === w.flight.from);
+  const low = list.sort((a, b) => a.price - b.price)[0];
+  const at = new Date().toISOString();
+  w.checked = at;
+  w.history = [...w.history, { at, price: same ? same.price : null, low: low ? low.price : null, lowBy: low ? low.flights[0].airline : null }].slice(-60);
+  return w;
+}
 
 // Only the fields the flights page reads. The full answer is close to 1 MB.
 const FLIGHT_ROW = '[].{price, total_duration, layovers[].{id, duration}, flights[].{airline, flight_number, departure_airport.{id, time}, arrival_airport.{id, time}, often_delayed_by_over_30_min}}';
@@ -37,12 +90,30 @@ async function serpapi(params, json) {
 }
 
 export default {
+  // Runs daily (Cron Trigger). Each watch is due once a week.
+  async scheduled(event, env) {
+    if (!env.FLIGHTS || !env.SERPAPI_KEY) return;
+    const day = new Date().toISOString().slice(0, 10), due = [];
+    for (const w of await allWatches(env)) {
+      if (w.date < day) await env.FLIGHTS.delete('w:' + w.id);
+      else if (Date.now() - Date.parse(w.checked) > WATCH_EVERY * 864e5) due.push(w);
+    }
+    due.sort((a, b) => a.checked.localeCompare(b.checked));
+    for (const w of due.slice(0, WATCH_PER_RUN)) {
+      try {
+        await checkWatch(w, env);
+        // skip it if someone removed it while we were looking
+        if (await env.FLIGHTS.get('w:' + w.id)) await env.FLIGHTS.put('w:' + w.id, JSON.stringify(w));
+      } catch (e) { console.log('watch', w.id, e.message); } // tries again tomorrow
+    }
+  },
+
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
     const allowed = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
     const cors = {
       'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : (allowed[0] || ''),
-      'Access-Control-Allow-Methods': 'GET, PUT, POST, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, PUT, POST, DELETE, OPTIONS',
       'Access-Control-Allow-Headers': 'Authorization, Content-Type, Accept',
       'Access-Control-Max-Age': '86400',
       'Vary': 'Origin',
@@ -128,6 +199,27 @@ export default {
         // Google can only leave out basic economy on flights within the US.
         if (q('intl') !== '1') params.set('exclude_basic', 'true');
         return serpapi(params, json);
+      }
+
+      if (url.pathname === '/watches') {
+        const user = await verify(request, env);
+        if (!user) return json({ message: 'Sign in again.' }, 401);
+        if (!env.FLIGHTS) return json({ message: "The Worker doesn't have its FLIGHTS storage yet. See worker/README.md." }, 501);
+        if (request.method === 'GET') return json({ watches: await allWatches(env) });
+        if (request.method === 'POST') {
+          const w = cleanWatch(await request.json().catch(() => ({})), user);
+          if (!w) return json({ message: 'Bad price watch.' }, 400);
+          if ((await allWatches(env)).length >= WATCH_MAX) return json({ message: `That's the most we can watch (${WATCH_MAX}). Remove one first.` }, 409);
+          await env.FLIGHTS.put('w:' + w.id, JSON.stringify(w));
+          return json({ watch: w });
+        }
+        if (request.method === 'DELETE') {
+          const id = url.searchParams.get('id') || '';
+          if (!/^[\w-]{36}$/.test(id)) return json({ message: 'Bad price watch.' }, 400);
+          await env.FLIGHTS.delete('w:' + id);
+          return json({ ok: true });
+        }
+        return json({ message: 'Method not allowed.' }, 405);
       }
 
       if (url.pathname === '/price-check' && request.method === 'GET') {

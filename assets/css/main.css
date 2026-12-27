@@ -953,6 +953,11 @@ input[type=tel], .modal-card input[type=url] { width: 100%; font-family: var(--s
 .fl-list b { display: block; font-size: 0.95rem; color: var(--ink); }
 .fl-list .fl-amt { flex: none; text-align: right; }
 .fl-list .fl-amt b { font-family: var(--serif); font-size: 1.1rem; }
+.fl-acts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 0.88rem; }
+.fl-list .ct-link { font-size: 0.82rem; }
+.fl-watch { margin-bottom: 26px; }
+.fl-watch li > div > b.down, .fl-watch li > div > b.up { display: inline; font-size: inherit; color: var(--green); }
+.fl-watch li > div > b.up { color: var(--live); }
 .fl-list.save .fl-amt b { color: var(--live); }
 @media (max-width: 620px) {
   .fl-two { grid-template-columns: minmax(0, 1fr); }
