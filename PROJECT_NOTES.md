@@ -378,6 +378,8 @@ of `main.css` (`fl-` classes). It calls the Worker's `/flights` route through
   United States group counts as international (`ABROAD`).
 - `main.css` and this page's scripts carry `?v={{ site.time }}` so browsers pick up
   each deploy without a hard refresh.
+- City boxes are an autocomplete over a hidden `<select>`, which still holds the
+  value. Set the select, then call `changed()`, and the box follows.
 - One search covers up to 7 airports per side. Each day in each direction is one
   search against the 250 a month.
 - 50 and 100 mile options are straight-line distance from the city's first

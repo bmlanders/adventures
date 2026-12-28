@@ -575,6 +575,63 @@ Tokyo|HND NRT`.split('\n').reduce((all, l) => {
   const FIELDS = ['d1', 'a1', 'b1', 'd2', 'a2', 'b2', 'n'];
   const FLEX = ['e1', 'l1', 'e2', 'l2'];  // a day earlier / later, per direction
   const BLANK = { from: HOME, to: 'Nashville', d1: '', a1: 0, b1: 24, d2: '', a2: 0, b2: 24, n: 1, e1: false, l1: false, e2: false, l2: false, ns: true, rf: 0, rt: 0 };
+  // ---- city autocomplete ----
+  // Each city <select> stays as the value everything else reads. This hides it
+  // behind a text box that suggests as you type.
+  const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f.']/g, '');
+  const LOOKUP = CITIES.map(c => ({ c, names: c.name.split(/ \/ | \(|\)/).filter(Boolean).map(plain), codes: c.codes.map(plain), air: c.codes.map(a => plain(AIRPORTS[a].name)), group: plain(c.group || '') }));
+  function suggest(text) {
+    const q = plain(text).trim();
+    if (!q) return CITIES.slice();
+    const word = n => n.startsWith(q) || n.split(/[\s,+-]+/).some(w => w.startsWith(q));
+    const score = x => x.codes.includes(q) ? 0 : x.names.some(n => n.startsWith(q)) ? 1 : x.names.some(word) ? 2 : x.air.some(word) || x.codes.some(a => a.startsWith(q)) ? 3
+      : word(x.group) ? 4 : q.length > 2 && x.names.some(n => n.includes(q)) ? 5 : 9;
+    return LOOKUP.map(x => ({ c: x.c, s: score(x) })).filter(x => x.s < 9).sort((a, b) => a.s - b.s || a.c.name.localeCompare(b.c.name)).map(x => x.c);
+  }
+  function autocomplete(sel) {
+    const id = sel.id + '-in', box = document.createElement('div');
+    box.className = 'fl-ac';
+    box.innerHTML = `<input type="text" id="${id}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="City or airport code"><div class="fl-ac-list" id="${id}-list" role="listbox" hidden></div>`;
+    sel.after(box); sel.hidden = true;
+    document.querySelector(`label[for="${sel.id}"]`).htmlFor = id;
+    const input = box.firstChild, list = box.lastChild;
+    let hits = [], at = 0;
+    const sync = () => { if (document.activeElement !== input || list.hidden) input.value = sel.value; };
+    const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); };
+    const mark = scroll => {
+      [...list.querySelectorAll('[role=option]')].forEach((o, i) => { o.setAttribute('aria-selected', i === at); if (i === at && scroll) o.scrollIntoView({ block: 'nearest' }); });
+      if (hits.length) input.setAttribute('aria-activedescendant', `${id}-${at}`); else input.removeAttribute('aria-activedescendant');
+    };
+    const open = text => {
+      hits = suggest(text); at = text ? 0 : Math.max(0, hits.findIndex(c => c.name === sel.value));
+      let group = '';
+      list.innerHTML = hits.map((c, i) => {
+        const head = !text && c.group && c.group !== group ? `<div class="fl-ac-head" role="presentation">${esc(group = c.group)}</div>` : '';
+        return `${head}<div role="option" id="${id}-${i}" data-i="${i}"><span>${esc(c.name)}</span><small>${esc(c.codes.join(', '))}${text && c.group && c.group !== 'United States' ? ' &middot; ' + esc(c.group) : ''}</small></div>`;
+      }).join('') || '<div class="fl-ac-none">No match. Try a nearby bigger city or an airport code.</div>';
+      list.hidden = false; list.scrollTop = 0; input.setAttribute('aria-expanded', 'true'); mark(!text);
+    };
+    let typed = false;
+    const take = c => { typed = false; close(); input.value = c.name; if (sel.value !== c.name) { sel.value = c.name; sel.dispatchEvent(new Event('change', { bubbles: true })); } };
+    input.onfocus = () => { typed = false; input.select(); open(''); };
+    input.onclick = () => { if (list.hidden) { input.select(); open(''); } };
+    input.oninput = () => { typed = true; open(input.value.trim()); };
+    input.onchange = e => e.stopPropagation(); // only a picked city counts as a change
+    input.onblur = () => { if (typed && input.value.trim() && hits[at]) take(hits[at]); close(); input.value = sel.value; }; // going straight to Search takes the highlighted city
+    input.onkeydown = e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (list.hidden) return open('');
+        if (hits.length) { at = (at + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length; typed = true; mark(true); }
+      } else if (e.key === 'Enter') { if (!list.hidden) { e.preventDefault(); if (hits[at]) take(hits[at]); } }
+      else if (e.key === 'Tab') { if (!list.hidden && typed && input.value.trim() && hits[at]) take(hits[at]); }
+      else if (e.key === 'Escape' && !list.hidden) { e.stopPropagation(); typed = false; close(); input.value = sel.value; }
+    };
+    list.onmousedown = e => e.preventDefault(); // keep the box focused while clicking or scrolling
+    list.onclick = e => { const o = e.target.closest('[data-i]'); if (o) { take(hits[o.dataset.i]); input.blur(); } };
+    sel.sync = sync; sync();
+  }
+
   const LEGS = 6;        // most flights in one multi-city trip
   let mode = 'round';    // one | round | multi
   let more = [];         // multi-city legs after the first
@@ -605,6 +662,7 @@ Tokyo|HND NRT`.split('\n').reduce((all, l) => {
       const v = more[e.closest('[data-i]').dataset.i][e.dataset.k];
       if (e.type === 'checkbox') e.checked = v; else e.value = String(v);
     });
+    $('more').querySelectorAll('select[data-k=to]').forEach(autocomplete);
     $('add').hidden = more.length >= LEGS - 1;
   }
   function setMode(m) {
@@ -656,6 +714,7 @@ Tokyo|HND NRT`.split('\n').reduce((all, l) => {
     const o = read(), k = plan(o).reduce((s, l) => s + l.days.length + 1, 0); // + 1 for the price check
     $('cost').textContent = k ? `Uses ${k} of our 250 free searches a month.` : '';
     store.set('form', o);
+    form.querySelectorAll('select').forEach(x => x.sync && x.sync());
     let from = o.ta, date = o.d1;
     if (mode === 'multi') o.more.forEach((s, i) => {
       const air = stopAirports(o, s), same = s.to === o.from || s.to === o.to;
@@ -1062,6 +1121,7 @@ Tokyo|HND NRT`.split('\n').reduce((all, l) => {
 
   // ---- wire up ----
   $('from').innerHTML = $('to').innerHTML = cityOptions;
+  [$('from'), $('to')].forEach(autocomplete);
   [1, 2].forEach(i => {
     $('a' + i).innerHTML = times(0, 5, 22); $('b' + i).innerHTML = times(24, 6, 23);
   });
@@ -1077,7 +1137,7 @@ Tokyo|HND NRT`.split('\n').reduce((all, l) => {
   $('add').onclick = () => {
     const home = more.length && more[more.length - 1].to === $('from').value, at = more.length - (home ? 1 : 0);
     more.splice(at, 0, stop(CITIES[1].name));
-    drawMore(); changed(); $(`m${at}-to`).focus();
+    drawMore(); changed(); $(`m${at}-to-in`).focus();
   };
   $('d1').min = $('d2').min = today();
   const form = document.getElementById('search');
