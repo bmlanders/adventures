@@ -12,7 +12,7 @@ shows:
   - { id: "2027-02-19-billy-strings", label: "Billy Strings · February 19, 2027" }
   - { id: "2027-02-20-billy-strings", label: "Billy Strings · February 20, 2027" }
 fly:
-  - { label: "Nashville, Feb 18 to 22", to: "Nashville", out: "2027-02-18", back: "2027-02-22" }
+  - { label: "Home from Nashville, Feb 22", from: "Nashville", out: "2027-02-22" }
 ---
 
 <div class="day-nav">
@@ -24,7 +24,7 @@ fly:
   <h3>Thursday, Feb 18 · Arrival</h3>
   <div class="day-sub">Down to Nashville and into the Noelle</div>
   <dl class="facts">
-    <div><dt>Getting there</dt><dd>Flight not booked yet, might drive instead (about 7 hours)</dd></div>
+    <div><dt>Flight</dt><dd>UA 2414, ORD &rarr; BNA nonstop &middot; departs 10:52 AM CST, arrives 12:39 PM CST</dd></div>
     <div><dt>Hotel</dt><dd>Noelle, 200 4th Ave N, Nashville &middot; studio room, four nights</dd></div>
   </dl>
 </div>

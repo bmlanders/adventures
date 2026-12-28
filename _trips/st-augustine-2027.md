@@ -1,7 +1,7 @@
 ---
 title: "Billy and Goose in St. Augustine"
 status: upcoming
-dates: "Apr 10–18, 2027"
+dates: "Apr 10–19, 2027"
 sort_date: 2027-04-10
 route: "Chicago → Jacksonville → St. Augustine Beach · Ponte Vedra Concert Hall · St. Augustine Amphitheatre · Donato, then Billy two nights, Goose three"
 blurb: "A week on the beach in Florida with Daniel Donato up in Ponte Vedra, two nights of Billy and three nights of Goose at the Amp."
@@ -12,12 +12,10 @@ map:
   - { name: "St. Augustine Beach", lat: 29.8505, lng: -81.2659 }
 shows:
   - { id: "2027-04-13-billy-strings", label: "Billy Strings · April 13, 2027" }
-fly:
-  - { label: "Home from St. Augustine, Apr 18", from: "Jacksonville", out: "2027-04-18" }
 ---
 
 <div class="day-nav">
-  <a href="#apr10">Apr 10</a><a href="#apr11">Apr 11</a><a href="#apr12">Apr 12</a><a href="#apr13">Apr 13</a><a href="#apr15">Apr 15</a><a href="#apr16">Apr 16</a><a href="#apr17">Apr 17</a><a href="#apr18">Apr 18</a><a href="#memories">Memories</a>
+  <a href="#apr10">Apr 10</a><a href="#apr11">Apr 11</a><a href="#apr12">Apr 12</a><a href="#apr13">Apr 13</a><a href="#apr15">Apr 15</a><a href="#apr16">Apr 16</a><a href="#apr17">Apr 17</a><a href="#apr18">Apr 18</a><a href="#apr19">Apr 19</a><a href="#memories">Memories</a>
 </div>
 
 <!-- DAYS_START -->
@@ -87,12 +85,20 @@ fly:
 </div>
 
 <div class="day-block" id="apr18">
-  <h3>Sunday, Apr 18 · Home</h3>
-  <div class="day-sub">Out of the condo, car back at JAX, flight home still to book</div>
+  <h3>Sunday, Apr 18 · Checkout</h3>
+  <div class="day-sub">Out of the condo, car back at JAX, one more night before the flight home</div>
   <dl class="facts">
     <div><dt>Checkout</dt><dd>10:00 AM</dd></div>
     <div><dt>Car</dt><dd>Return to Hertz at JAX by 11:30 AM &middot; follow Rental Car Return signs into the garage</dd></div>
-    <div><dt>Flight</dt><dd>Not booked yet</dd></div>
+    <div><dt>Stay</dt><dd>Sunday night not booked yet &middot; near JAX makes sense with the early flight</dd></div>
+  </dl>
+</div>
+
+<div class="day-block" id="apr19">
+  <h3>Monday, Apr 19 · Home</h3>
+  <div class="day-sub">Early one out of Jacksonville</div>
+  <dl class="facts">
+    <div><dt>Flight</dt><dd>UA 1285, JAX &rarr; ORD nonstop &middot; departs 7:30 AM EDT, arrives 9:25 AM CDT</dd></div>
   </dl>
 </div>
 <!-- DAYS_END -->
