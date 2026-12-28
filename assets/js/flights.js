@@ -8,35 +8,55 @@
   // code, latitude, longitude, name. Airports with regular airline service.
   const AIRPORTS = Object.fromEntries(`ABE 40.65 -75.44 Allentown
 ABQ 35.04 -106.61 Albuquerque
+ACA 16.76 -99.75 Acapulco
 ACY 39.46 -74.58 Atlantic City
+AEP -34.56 -58.42 Aeroparque
+AKL -37.01 174.79 Auckland
 ALB 42.75 -73.8 Albany
 AMA 35.22 -101.71 Amarillo
+AMS 52.31 4.76 Amsterdam
 ANC 61.18 -149.99 Anchorage
+ANU 17.14 -61.79 Antigua
+ARN 59.65 17.93 Stockholm
 ASE 39.22 -106.87 Aspen
+ATH 37.94 23.94 Athens
 ATL 33.64 -84.43 Atlanta
 ATW 44.26 -88.52 Appleton
+AUA 12.5 -70.01 Aruba
 AUS 30.2 -97.66 Austin
 AVL 35.44 -82.54 Asheville
 AZA 33.31 -111.65 Mesa
 AZO 42.23 -85.55 Kalamazoo
+BCN 41.3 2.08 Barcelona
+BDA 32.36 -64.68 Bermuda
 BDL 41.94 -72.69 Hartford
+BER 52.36 13.5 Berlin
+BGI 13.07 -59.49 Barbados
 BGR 44.81 -68.83 Bangor
 BHM 33.56 -86.75 Birmingham
 BIL 45.81 -108.54 Billings
+BJX 20.99 -101.48 Leon
+BKK 13.68 100.75 Bangkok
 BLI 48.79 -122.54 Bellingham
 BMI 40.48 -88.92 Bloomington
 BNA 36.12 -86.68 Nashville
+BOG 4.7 -74.15 Bogota
 BOI 43.56 -116.22 Boise
+BOM 19.09 72.87 Mumbai
 BOS 42.36 -71.01 Boston
 BRO 25.91 -97.43 Brownsville
+BRU 50.9 4.48 Brussels
 BTR 30.53 -91.15 Baton Rouge
 BTV 44.47 -73.15 Burlington
+BUD 47.43 19.26 Budapest
 BUF 42.94 -78.73 Buffalo
 BUR 34.2 -118.36 Burbank
 BWI 39.18 -76.67 Baltimore
+BZE 17.54 -88.3 Belize City
 BZN 45.78 -111.15 Bozeman
 CAE 33.94 -81.12 Columbia
 CAK 40.92 -81.44 Akron
+CDG 49.01 2.55 Charles de Gaulle
 CHA 35.04 -85.2 Chattanooga
 CHS 32.9 -80.04 Charleston
 CID 41.88 -91.71 Cedar Rapids
@@ -45,61 +65,93 @@ CLT 35.21 -80.94 Charlotte
 CMH 40.0 -82.89 Columbus
 COS 38.81 -104.7 Colorado Springs
 COU 38.82 -92.22 Columbia
+CPH 55.62 12.66 Copenhagen
+CPT -33.97 18.6 Cape Town
 CRP 27.77 -97.5 Corpus Christi
+CTG 10.44 -75.51 Cartagena
 CUN 21.04 -86.87 Cancun
+CUR 12.19 -68.96 Curacao
+CUZ -13.54 -71.94 Cusco
 CVG 39.05 -84.67 Cincinnati
+CZM 20.51 -86.93 Cozumel
 DAB 29.18 -81.06 Daytona Beach
 DAL 32.84 -96.85 Love Field
 DAY 39.9 -84.22 Dayton
 DCA 38.85 -77.04 Reagan
+DEL 28.56 77.1 New Delhi
 DEN 39.86 -104.67 Denver
 DFW 32.9 -97.04 DFW
 DJT 26.68 -80.1 West Palm Beach
+DPS -8.75 115.17 Bali
 DRO 37.15 -107.75 Durango
 DSM 41.53 -93.66 Des Moines
 DTW 42.21 -83.35 Detroit
+DUB 53.43 -6.26 Dublin
+DXB 25.25 55.37 Dubai
 ECP 30.36 -85.8 Panama City Beach
+EDI 55.95 -3.37 Edinburgh
 EGE 39.64 -106.92 Vail
 ELP 31.81 -106.38 El Paso
 EUG 44.12 -123.21 Eugene
 EVV 38.04 -87.53 Evansville
 EWR 40.69 -74.17 Newark
 EYW 24.56 -81.76 Key West
+EZE -34.82 -58.54 Ezeiza
 FAR 46.92 -96.82 Fargo
 FAT 36.78 -119.72 Fresno
 FCA 48.31 -114.26 Kalispell
+FCO 41.8 12.25 Rome
+FDF 14.59 -61.0 Martinique
 FLL 26.07 -80.15 Fort Lauderdale
+FLR 43.81 11.2 Florence
 FNT 42.97 -83.74 Flint
+FRA 50.03 8.56 Frankfurt
 FSD 43.59 -96.74 Sioux Falls
 FWA 40.98 -85.19 Fort Wayne
+GCM 19.29 -81.36 Grand Cayman
+GDL 20.52 -103.31 Guadalajara
 GEG 47.62 -117.53 Spokane
+GIG -22.81 -43.25 Galeao
 GJT 39.13 -108.53 Grand Junction
+GLA 55.87 -4.43 Glasgow
+GND 12.0 -61.79 Grenada
 GNV 29.69 -82.27 Gainesville
 GPT 30.41 -89.07 Gulfport
 GRB 44.48 -88.13 Green Bay
 GRR 42.88 -85.52 Grand Rapids
+GRU -23.43 -46.47 Guarulhos
 GSO 36.1 -79.94 Greensboro
 GSP 34.9 -82.22 Greenville
+GUA 14.58 -90.53 Guatemala City
+GVA 46.24 6.11 Geneva
 HDN 40.48 -107.22 Steamboat
 HHH 32.22 -80.7 Hilton Head Island
+HKG 22.31 113.91 Hong Kong
+HND 35.55 139.79 Haneda
 HNL 21.32 -157.93 Honolulu
 HOU 29.65 -95.28 Hobby
 HPN 41.07 -73.71 White Plains
 HRL 26.23 -97.65 Harlingen
 HSV 34.64 -86.77 Huntsville
+HUX 15.78 -96.26 Huatulco
 IAD 38.94 -77.46 Dulles
 IAH 29.98 -95.34 Intercontinental
+ICN 37.47 126.45 Seoul
 ICT 37.65 -97.43 Wichita
 IDA 43.51 -112.07 Idaho Falls
 ILM 34.27 -77.91 Wilmington
 IND 39.72 -86.29 Indianapolis
 ISP 40.8 -73.1 Long Island
+IST 41.27 28.73 Istanbul
 JAC 43.61 -110.74 Jackson Hole
 JAN 32.31 -90.08 Jackson
 JAX 30.49 -81.69 Jacksonville
 JFK 40.64 -73.78 JFK
+KEF 63.99 -22.61 Reykjavik
+KIN 17.94 -76.79 Kingston
 KOA 19.74 -156.05 Kona
 LAN 42.78 -84.59 Lansing
+LAP 24.07 -110.36 La Paz
 LAS 36.08 -115.15 Las Vegas
 LAX 33.94 -118.41 Los Angeles
 LBB 33.66 -101.82 Lubbock
@@ -107,17 +159,30 @@ LEX 38.04 -84.61 Lexington
 LFT 30.21 -91.99 Lafayette
 LGA 40.78 -73.87 LaGuardia
 LGB 33.82 -118.15 Long Beach
+LGW 51.15 -0.19 Gatwick
+LHR 51.47 -0.46 Heathrow
 LIH 21.97 -159.34 Kauai
+LIM -12.02 -77.11 Lima
+LIN 45.45 9.28 Linate
+LIR 10.59 -85.54 Liberia
+LIS 38.78 -9.14 Lisbon
 LIT 34.73 -92.22 Little Rock
+LTO 25.99 -111.35 Loreto
+MAD 40.49 -3.57 Madrid
 MAF 31.94 -102.2 Midland
+MBJ 18.5 -77.91 Montego Bay
 MCI 39.3 -94.71 Kansas City
 MCO 28.43 -81.31 Orlando
+MDE 6.16 -75.42 Medellin
 MDT 40.19 -76.76 Harrisburg
 MDW 41.79 -87.75 Midway
+MEL -37.67 144.84 Melbourne
 MEM 35.04 -89.98 Memphis
+MEX 19.44 -99.07 Mexico City
 MFE 26.18 -98.24 McAllen
 MHT 42.93 -71.44 Manchester
 MIA 25.8 -80.29 Miami
+MID 20.93 -89.65 Merida
 MKE 42.95 -87.9 Milwaukee
 MLB 28.1 -80.64 Melbourne
 MLI 41.45 -90.51 Moline
@@ -128,14 +193,27 @@ MSO 46.92 -114.09 Missoula
 MSP 44.88 -93.22 Minneapolis
 MSY 29.99 -90.26 New Orleans
 MTJ 38.51 -107.89 Montrose
+MTY 25.78 -100.11 Monterrey
+MUC 48.35 11.79 Munich
+MXP 45.63 8.73 Malpensa
 MYR 33.68 -78.93 Myrtle Beach
+MZT 23.16 -106.26 Mazatlan
+NAP 40.89 14.29 Naples
+NAS 25.04 -77.47 Nassau
+NCE 43.66 7.22 Nice
+NLU 19.74 -99.02 Felipe Angeles
+NRT 35.77 140.39 Narita
 OAK 37.72 -122.22 Oakland
+OAX 17.0 -96.73 Oaxaca
 OGG 20.9 -156.43 Maui
 OKC 35.39 -97.6 Oklahoma City
 OMA 41.3 -95.89 Omaha
 ONT 34.06 -117.6 Ontario
+OPO 41.25 -8.68 Porto
 ORD 41.98 -87.9 O'Hare
 ORF 36.9 -76.2 Norfolk
+ORY 48.73 2.36 Orly
+OSL 60.19 11.1 Oslo
 PDX 45.59 -122.6 Portland
 PGD 26.92 -81.99 Punta Gorda
 PHF 37.13 -76.49 Newport News
@@ -144,12 +222,21 @@ PHX 33.44 -112.01 Phoenix
 PIA 40.66 -89.69 Peoria
 PIE 27.91 -82.69 St. Pete
 PIT 40.49 -80.23 Pittsburgh
+PLS 21.77 -72.27 Providenciales
 PNS 30.47 -87.19 Pensacola
+POS 10.6 -61.34 Port of Spain
+PPT -17.55 -149.61 Tahiti
+PRG 50.1 14.26 Prague
 PSC 46.26 -119.12 Pasco
 PSP 33.83 -116.51 Palm Springs
+PTY 9.07 -79.38 Panama City
+PUJ 18.57 -68.36 Punta Cana
 PVD 41.73 -71.43 Providence
 PVR 20.68 -105.25 Puerto Vallarta
 PWM 43.65 -70.31 Portland
+PXM 15.88 -97.09 Puerto Escondido
+QRO 20.62 -100.19 Queretaro
+RAK 31.6 -8.04 Marrakesh
 RAP 44.05 -103.06 Rapid City
 RDM 44.25 -121.15 Redmond
 RDU 35.88 -78.79 Raleigh
@@ -158,50 +245,75 @@ RNO 39.5 -119.77 Reno
 ROA 37.33 -79.98 Roanoke
 ROC 43.12 -77.67 Rochester
 RSW 26.53 -81.75 Fort Myers
+RTB 16.32 -86.52 Roatan
 SAF 35.62 -106.09 Santa Fe
+SAL 13.44 -89.06 San Salvador
 SAN 32.73 -117.19 San Diego
 SAT 29.53 -98.47 San Antonio
 SAV 32.13 -81.2 Savannah
 SBA 34.43 -119.84 Santa Barbara
 SBN 41.71 -86.32 South Bend
+SCL -33.39 -70.79 Santiago
 SDF 38.17 -85.74 Louisville
+SDQ 18.43 -69.67 Santo Domingo
 SEA 47.45 -122.31 Seattle
 SFB 28.77 -81.23 Sanford
 SFO 37.62 -122.37 San Francisco
 SGF 37.25 -93.39 Springfield
 SHV 32.44 -93.83 Shreveport
+SIN 1.35 103.99 Singapore
 SJC 37.36 -121.93 San Jose
+SJD 23.15 -109.72 Los Cabos
+SJO 9.99 -84.21 San Jose
 SJU 18.44 -66.0 San Juan
+SKB 17.31 -62.72 St. Kitts
 SLC 40.79 -111.98 Salt Lake City
+SLU 14.02 -60.99 Castries
 SMF 38.7 -121.59 Sacramento
 SNA 33.68 -117.87 Orange County
+SNN 52.7 -8.92 Shannon
 SRQ 27.39 -82.55 Sarasota
 STL 38.75 -90.37 St. Louis
 STT 18.34 -64.97 St. Thomas
 STX 17.7 -64.8 St. Croix
 SUN 43.5 -114.3 Sun Valley
 SVD 13.16 -61.15 St. Vincent
+SXM 18.04 -63.11 St. Maarten
+SYD -33.95 151.18 Sydney
 SYR 43.11 -76.11 Syracuse
 TLH 30.4 -84.35 Tallahassee
+TLV 32.01 34.89 Tel Aviv
 TOL 41.59 -83.81 Toledo
 TPA 27.98 -82.53 Tampa
+TQO 20.17 -87.66 Tulum
 TTN 40.28 -74.81 Trenton
 TUL 36.2 -95.89 Tulsa
 TUS 32.12 -110.94 Tucson
 TVC 44.74 -85.58 Traverse City
 TYS 35.81 -83.99 Knoxville
+UIO -0.13 -78.35 Quito
+UVF 13.73 -60.95 Hewanorra
+VCE 45.51 12.35 Venice
+VIE 48.11 16.57 Vienna
 VPS 30.48 -86.52 Destin
 VRB 27.66 -80.42 Vero Beach
 XNA 36.28 -94.31 NW Arkansas
+YHZ 44.88 -63.51 Halifax
+YOW 45.32 -75.67 Ottawa
+YQB 46.79 -71.39 Quebec
 YTZ 43.63 -79.4 Toronto Island
 YUL 45.47 -73.74 Montreal
 YVR 49.19 -123.18 Vancouver
-YYZ 43.68 -79.63 Pearson`.split('\n').map(l => {
+YYC 51.12 -114.01 Calgary
+YYZ 43.68 -79.63 Pearson
+ZIH 17.6 -101.46 Zihuatanejo
+ZRH 47.46 8.55 Zurich`.split('\n').map(l => {
     const [code, lat, lng, ...name] = l.split(' ');
     return [code, { code, lat: +lat, lng: +lng, name: name.join(' ') }];
   }));
-  // city | its airports, main one first
+  // city | its airports, main one first. "# name" starts a group in the dropdown.
   const CITIES = `Home (Chicago + Michigan)|ORD MDW SBN GRR AZO
+# United States
 Albuquerque|ABQ
 Asheville|AVL
 Aspen|ASE
@@ -215,7 +327,6 @@ Boise|BOI
 Boston|BOS
 Bozeman|BZN
 Buffalo|BUF
-Cancun|CUN
 Charleston|CHS
 Charlotte|CLT
 Chicago|ORD MDW
@@ -248,7 +359,6 @@ Memphis|MEM
 Miami|MIA FLL
 Milwaukee|MKE
 Minneapolis|MSP
-Montreal|YUL
 Myrtle Beach|MYR
 Nashville|BNA
 New Orleans|MSY
@@ -264,7 +374,6 @@ Phoenix|PHX
 Pittsburgh|PIT
 Portland, ME|PWM
 Portland, OR|PDX
-Puerto Vallarta|PVR
 Raleigh|RDU
 Reno / Tahoe|RNO
 Richmond|RIC
@@ -273,6 +382,7 @@ Salt Lake City|SLC
 San Antonio|SAT
 San Diego|SAN
 San Francisco|SFO OAK SJC
+San Jose, CA|SJC
 San Juan|SJU
 Santa Fe|SAF ABQ
 Sarasota|SRQ
@@ -280,19 +390,135 @@ Savannah|SAV
 Seattle|SEA
 South Bend|SBN
 St. Louis|STL
-St. Vincent|SVD
 Tampa|TPA
-Toronto|YYZ YTZ
 Traverse City|TVC
 Tucson|TUS
 Tulsa|TUL
 Vail|EGE
-Vancouver|YVR
 Washington, DC|DCA IAD
-West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); return { name, codes: codes.split(' ') }; });
+West Palm Beach|DJT
+# Mexico
+Acapulco|ACA
+Cabo San Lucas / Los Cabos|SJD
+Cancun / Playa del Carmen|CUN
+Cozumel|CZM
+Guadalajara|GDL
+Huatulco|HUX
+Ixtapa / Zihuatanejo|ZIH
+La Paz|LAP
+Loreto|LTO
+Mazatlan|MZT
+Merida|MID
+Mexico City|MEX NLU
+Monterrey|MTY
+Oaxaca|OAX
+Puerto Escondido|PXM
+Puerto Vallarta / Punta Mita|PVR
+San Miguel de Allende / Leon|BJX QRO
+Tulum|TQO
+# Caribbean
+Antigua|ANU
+Aruba|AUA
+Barbados|BGI
+Bermuda|BDA
+Cayman Islands / Grand Cayman|GCM
+Curacao|CUR
+Grenada|GND
+Jamaica / Montego Bay|MBJ
+Kingston|KIN
+Martinique|FDF
+Nassau / Bahamas|NAS
+Punta Cana|PUJ
+Santo Domingo|SDQ
+St. Kitts|SKB
+St. Lucia|UVF SLU
+St. Maarten|SXM
+St. Vincent|SVD
+Trinidad|POS
+Turks and Caicos / Providenciales|PLS
+# Central and South America
+Belize|BZE
+Bogota|BOG
+Buenos Aires|EZE AEP
+Cartagena|CTG
+Liberia, Costa Rica|LIR
+San Jose, Costa Rica|SJO
+Cusco|CUZ
+Guatemala City|GUA
+Lima|LIM
+Medellin|MDE
+Panama City, Panama|PTY
+Quito|UIO
+Rio de Janeiro|GIG
+Roatan|RTB
+San Salvador|SAL
+Santiago|SCL
+Sao Paulo|GRU
+# Canada
+Calgary / Banff|YYC
+Halifax|YHZ
+Montreal|YUL
+Ottawa|YOW
+Quebec City|YQB
+Toronto|YYZ YTZ
+Vancouver|YVR
+# Europe
+Amsterdam|AMS
+Athens|ATH
+Barcelona|BCN
+Berlin|BER
+Brussels|BRU
+Budapest|BUD
+Copenhagen|CPH
+Dublin|DUB
+Edinburgh|EDI
+Florence|FLR
+Frankfurt|FRA
+Geneva|GVA
+Glasgow|GLA
+Lisbon|LIS
+London|LHR LGW
+Madrid|MAD
+Milan|MXP LIN
+Munich|MUC
+Naples|NAP
+Nice|NCE
+Oslo|OSL
+Paris|CDG ORY
+Porto|OPO
+Prague|PRG
+Reykjavik / Iceland|KEF
+Rome|FCO
+Shannon|SNN
+Stockholm|ARN
+Venice|VCE
+Vienna|VIE
+Zurich|ZRH
+# Everywhere else
+Auckland|AKL
+Bali|DPS
+Bangkok|BKK
+Cape Town|CPT
+Delhi|DEL
+Dubai|DXB
+Hong Kong|HKG
+Istanbul|IST
+Marrakech|RAK
+Melbourne, Australia|MEL
+Mumbai|BOM
+Seoul|ICN
+Singapore|SIN
+Sydney|SYD
+Tahiti|PPT
+Tel Aviv|TLV
+Tokyo|HND NRT`.split('\n').reduce((all, l) => {
+    if (l[0] === '#') all.group = l.slice(2);
+    else { const [name, codes] = l.split('|'); all.push({ name, codes: codes.split(' '), group: all.group }); }
+    return all;
+  }, []);
   const HOME = CITIES[0].name;
   // Google can't filter out basic economy on international flights.
-  const ABROAD = ['CUN', 'PVR', 'YUL', 'YYZ', 'YTZ', 'YVR', 'SVD'];
+  const ABROAD = CITIES.filter(c => c.group && c.group !== 'United States').flatMap(c => c.codes);
 
   const $ = id => document.getElementById('fl-' + id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -354,7 +580,8 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
   let more = [];         // multi-city legs after the first
   const stop = (to, date) => ({ to, date: date || '', lo: 0, hi: 24, near: 0, early: false, late: false });
   const times = (first, lo, hi) => `<option value="${first}">Any time</option>` + Array.from({ length: hi - lo + 1 }, (_, k) => `<option value="${lo + k}">${hour(lo + k)}</option>`).join('');
-  const cityOptions = CITIES.map(c => `<option>${esc(c.name)}</option>`).join('');
+  const cityOptions = `<option>${esc(HOME)}</option>` + [...new Set(CITIES.slice(1).map(c => c.group))]
+    .map(g => `<optgroup label="${esc(g)}">${CITIES.filter(c => c.group === g).map(c => `<option>${esc(c.name)}</option>`).join('')}</optgroup>`).join('');
   function drawMore() {
     $('more').innerHTML = (mode === 'multi' ? more : []).map((s, i) => `<fieldset class="fl-leg" data-i="${i}">
       <legend>Flight ${i + 2}</legend>
@@ -412,7 +639,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     const add = (name, date, a, b, lo, hi, early, late, first) => legs.push({ name, date, a, b, lo: +lo, hi: +hi,
       days: [...(early && shift(date, -1) >= first ? [shift(date, -1)] : []), date, ...(late ? [shift(date, 1)] : [])] });
     if (!o.d1) return legs;
-    const short = c => c.replace(/ \(.*/, '');
+    const short = c => c.replace(/ [(\/].*/, '');
     add(o.mode === 'one' ? 'One way' : o.mode === 'multi' ? `Flight 1: ${short(o.from)} to ${short(o.to)}` : 'Outbound', o.d1, o.fa, o.ta, o.a1, o.b1, o.e1, o.l1, today());
     if (o.mode === 'round' && o.d2) add('Return', o.d2, o.ta, o.fa, o.a2, o.b2, o.e2, o.l2, o.d1);
     if (o.mode === 'multi') {
@@ -452,7 +679,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     }));
     CITIES.slice(1).forEach(c => c.codes.forEach(a => { const m = text.match(new RegExp('\\b' + a + '\\b')); if (m && c.codes[0] === a) found.push({ name: c.name, at: m.index + 1, len: 3 }); }));
     // "Portland" fits two cities; an exact state wins, otherwise the first listed
-    const states = found.filter(f => f.name.includes(',') && t.includes(f.name.split(', ')[1].toLowerCase() + ' '));
+    const states = found.filter(f => f.name.includes(',') && new RegExp('[ ,]' + f.name.split(', ')[1].toLowerCase() + '[ ,]').test(t));
     found.sort((a, b) => a.at - b.at || states.includes(b) - states.includes(a));
     const isFrom = f => /from\s*$/.test(t.slice(0, f.at + 1));
     const from = found.find(isFrom), to = found.find(f => !isFrom(f) && (!from || f.name !== from.name));
@@ -695,7 +922,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
 
   // Text for the group
   async function share(picks, total, n) {
-    const place = a => a === 'ORD' || a === 'MDW' ? 'Chicago' : (CITIES.slice(1).find(c => c.codes[0] === a) || {}).name || AIRPORTS[a].name;
+    const place = a => a === 'ORD' || a === 'MDW' ? 'Chicago' : (CITIES.slice(1).find(c => c.codes[0] === a) || { name: AIRPORTS[a].name }).name.replace(/ \/.*/, '');
     const text = picks.map(f => `${nice(f.dep.slice(0, 10))}: ${place(f.from)} to ${place(f.to)}\n${f.airlines.join(' + ')} ${f.no}\n${f.from} ${clock(f.dep.slice(11))} to ${f.to} ${clock(f.arr.slice(11))}, ${f.stops ? '1 stop' : 'nonstop'}, $${f.price}`).join('\n\n')
       + `\n\n$${total} per person${n > 1 ? `, about $${total * n} for ${n}` : ''}. Prices as of ${day(view.at)}.`;
     if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
@@ -778,7 +1005,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
     }).join('');
 
     const ok = picks.length && picks.every(Boolean), total = ok ? picks.reduce((s, f) => s + f.price, 0) : 0;
-    const city = s => esc(s.replace(/ \(.*/, ''));
+    const city = s => esc(s.replace(/ [(\/].*/, ''));
     const route = [view.o.from, view.o.to, ...(view.o.mode === 'multi' ? view.o.more.map(s => s.to) : [])];
     const back = view.o.mode === 'multi' ? route.length > 2 && route[route.length - 1] === route[0] : picks.length > 1;
     const end = picks[picks.length - 1], notes = [];
@@ -882,7 +1109,7 @@ West Palm Beach|DJT`.split('\n').map(l => { const [name, codes] = l.split('|'); 
   $('trips').hidden = !picks.some(a => !a.hidden);
 
   const saved = store.get('form', null);
-  fill(saved && CITIES.some(c => c.name === saved.to) && (!saved.d1 || saved.d1 >= today()) ? saved : {});
+  fill(saved && [saved.from, saved.to, ...(saved.more || []).map(m => m.to)].every(n => CITIES.some(c => c.name === n)) && (!saved.d1 || saved.d1 >= today()) ? saved : {});
   view = store.get('last', null);
   if (view && view.o.d1 < today()) view = null;
   draw();
