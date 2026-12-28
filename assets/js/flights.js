@@ -404,7 +404,6 @@ Cancun / Playa del Carmen|CUN
 Cozumel|CZM
 Guadalajara|GDL
 Huatulco|HUX
-Ixtapa / Zihuatanejo|ZIH
 La Paz|LAP
 Loreto|LTO
 Mazatlan|MZT
@@ -416,6 +415,7 @@ Puerto Escondido|PXM
 Puerto Vallarta / Punta Mita|PVR
 San Miguel de Allende / Leon|BJX QRO
 Tulum|TQO
+Zihuatanejo / Ixtapa|ZIH
 # Caribbean
 Antigua|ANU
 Aruba|AUA

@@ -376,6 +376,8 @@ of `main.css` (`fl-` classes). It calls the Worker's `/flights` route through
   day's "Not booked yet" row, or adds a row or a day, and trims `fly:`.
 - Cities are grouped by region (`# name` lines in `CITIES`). Anything outside the
   United States group counts as international (`ABROAD`).
+- `main.css` and this page's scripts carry `?v={{ site.time }}` so browsers pick up
+  each deploy without a hard refresh.
 - One search covers up to 7 airports per side. Each day in each direction is one
   search against the 250 a month.
 - 50 and 100 mile options are straight-line distance from the city's first

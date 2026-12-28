@@ -92,6 +92,6 @@ title: "Flights"
   </form>
 </div>
 
-<script src="{{ '/assets/js/lot-auth.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/flight-booking.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/flights.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/lot-auth.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/flight-booking.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/flights.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
