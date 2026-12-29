@@ -10,7 +10,9 @@
 //   GET /price-check?from=ORD&to=BNA&date=2027-02-18&nonstop=1   Google's 60-day
 //                 price history and usual range for that route, signed-in only.
 //   GET/POST/DELETE /watches   the price watch list, signed-in only. A daily Cron
-//                 Trigger rechecks each one weekly.
+//                 Trigger rechecks each one weekly. When one gets cheaper, or the
+//                 advice turns to Buy now, it goes in ALERTS_PATH in the repo, and a
+//                 daily Claude cloud task emails it.
 //
 // Settings (Cloudflare dashboard > Worker > Settings > Variables and Secrets):
 //   GOOGLE_CLIENT_ID  text    the Web client ID from Google Cloud
@@ -25,9 +27,11 @@
 const SESSION_DAYS = 90;
 
 // ---- price watch: one KV entry per watched flight, rechecked weekly by a cron ----
-const WATCH_MAX = 15;        // about 65 searches a month if they're all used
+const WATCH_MAX = 15;        // about 130 searches a month if they're all used (2 per check)
 const WATCH_EVERY = 6.5;     // days between checks
 const WATCH_PER_RUN = 5;
+const ALERTS_PATH = '_data/flight_alerts.json'; // public: never put names or emails in it
+const ALERTS_KEEP = 30;
 const AIRPORTS_RE = /^[A-Z]{3}(,[A-Z]{3}){0,6}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -68,10 +72,85 @@ async function checkWatch(w, env) {
   });
   const same = list.find(x => x.flights.map(s => s.flight_number).join(', ') === w.flight.no && x.flights[0].departure_airport.id === w.flight.from);
   const low = list.sort((a, b) => a.price - b.price)[0];
-  const at = new Date().toISOString();
+  const at = new Date().toISOString(), before = w.history[w.history.length - 1];
+  const was = (w.history.filter(x => x.price).pop() || {}).price;
+  const advice = await buyOrWait(w, env), reasons = [];
+  if (same && same.price < was) reasons.push('cheaper');
+  // another flight that fits beats ours, and we haven't already said so at this price
+  if (low && low !== same && low.price < (same ? same.price : was) && !(before.low > 0 && before.low <= low.price)) reasons.push('cheaper-option');
+  if (advice && advice.head === 'Buy now' && w.advice !== 'Buy now') reasons.push('buy-now');
+  if (advice) w.advice = advice.head;
+  const alert = reasons.length ? {
+    id: `${w.id.slice(0, 8)}-${at.slice(0, 10)}`, at, reasons, date: w.date, flight: w.flight,
+    was, now: same ? same.price : null, started: w.history[0].price,
+    cheapest: low && low !== same ? { airline: low.flights[0].airline, no: low.flights.map(x => x.flight_number).join(', '), from: low.flights[0].departure_airport.id, dep: low.flights[0].departure_airport.time, stops: low.flights.length - 1, price: low.price } : null,
+    advice: advice && advice.head, why: advice && advice.why,
+  } : null;
   w.checked = at;
   w.history = [...w.history, { at, price: same ? same.price : null, low: low ? low.price : null, lowBy: low ? low.flights[0].airline : null }].slice(-60);
-  return w;
+  return alert;
+}
+
+// ---- buy now or wait: same rules as advise() in assets/js/flights.js, keep them in step ----
+const WINDOWS = {
+  us: { best: 39, lo: 22, hi: 57, what: 'US flights' },
+  xmas: { best: 56, lo: 33, hi: 67, what: 'Christmas week flights' },
+  abroad: { best: 89, lo: 50, hi: 133, what: 'International flights' },
+};
+const niceDay = (d, back = 0) => new Date(Date.parse(d) - back * 864e5).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+function advise(w, p) {
+  const win = w.intl ? WINDOWS.abroad : /-12-(2\d|3[01])/.test(w.date) ? WINDOWS.xmas : WINDOWS.us;
+  const left = Math.round((Date.parse(w.date) - Date.parse(new Date().toISOString().slice(0, 10))) / 864e5), late = left < win.lo, why = [];
+  let pts = late ? -3 : !w.intl && left > win.best ? 1 : 0;
+  if (p && Number.isFinite(p.lowest_price)) {
+    const now = p.lowest_price, low = /low/.test(p.price_level), high = /high/.test(p.price_level), r = p.typical_price_range;
+    const h = (p.price_history || []).map(x => x[1]).filter(Number.isFinite);
+    pts += high ? 2 : low ? -2 : 0;
+    why.push(`Google's cheapest ${w.stops ? 'flight' : 'nonstop'} from ${w.flight.from} is $${now}, ${low ? 'low' : high ? 'high' : 'normal'} for this route${r ? ` (usually $${r[0]} to $${r[1]})` : ''}.`);
+    if (h.length > 13) {
+      const min = Math.min(...h);
+      if (Math.max(...h) <= min * 1.05) why.push('It has barely moved in two months.');
+      else if (now <= min * 1.03) { pts -= 1; why.push("That's about the lowest it's been in two months."); }
+      else { if (now >= min * 1.15) pts += 1; why.push(`It's been as low as $${min} in the past two months.`); }
+    }
+  }
+  if (late) why.push(`${win.what} are usually cheapest ${win.lo} to ${win.hi} days out, and this one leaves in ${left}.`);
+  else if (w.intl) why.push(`${win.what} rarely drop much, so Google says to book as soon as you can.`);
+  else if (left > win.best) why.push(`${win.what} are usually cheapest about ${win.best} days out, around ${niceDay(w.date, win.best)}.`);
+  else why.push(`${win.what} are usually cheapest ${win.lo} to ${win.hi} days out, and you're in that window.`);
+  if (pts > 0) why.push(`Buy by ${niceDay(w.date, win.lo)} either way.`);
+  return { head: pts > 1 ? 'Wait to buy' : pts > 0 ? 'Fine to wait' : 'Buy now', why: why.join(' ') };
+}
+// null when the search itself failed, so a hiccup never reads as a change of advice
+async function buyOrWait(w, env) {
+  try {
+    const r = await fetch('https://serpapi.com/search.json?' + priceParams(w.flight.from, w.flight.to, w.date, !w.stops, env));
+    return r.ok ? advise(w, (await r.json()).price_insights) : null;
+  } catch (e) { return null; }
+}
+// Google only gives price history for one airport pair, and not once basic
+// economy is excluded, so this is the cheapest ticket of any kind.
+const priceParams = (from, to, date, nonstop, env) => new URLSearchParams({
+  engine: 'google_flights', type: '2', departure_id: from, arrival_id: to, outbound_date: date,
+  stops: nonstop ? '1' : '2', // SerpApi: 1 = nonstop, 2 = up to one stop
+  gl: 'us', hl: 'en', currency: 'USD',
+  json_restrictor: 'error, price_insights', api_key: env.SERPAPI_KEY,
+});
+
+// Add alerts to the file in the repo, newest first.
+async function publishAlerts(alerts, env) {
+  const url = `https://api.github.com/repos/${env.REPO}/contents/${ALERTS_PATH}`;
+  const headers = { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'landers-on-tour-worker' };
+  const get = await fetch(url + '?ref=main', { headers });
+  if (!get.ok && get.status !== 404) throw new Error('GitHub ' + get.status);
+  const file = get.ok ? await get.json() : null;
+  const old = file ? JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content.replace(/\s/g, '')), c => c.charCodeAt(0)))).alerts : [];
+  const ids = new Set(alerts.map(a => a.id));
+  const text = JSON.stringify({ alerts: [...alerts, ...old.filter(a => !ids.has(a.id))].slice(0, ALERTS_KEEP) }, null, 2) + '\n';
+  const put = await fetch(url, { method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({
+    message: 'Flight price alert', branch: 'main', content: btoa(String.fromCharCode(...new TextEncoder().encode(text))), ...(file ? { sha: file.sha } : {}),
+  }) });
+  if (!put.ok) throw new Error('GitHub ' + put.status);
 }
 
 // Only the fields the flights page reads. The full answer is close to 1 MB.
@@ -99,13 +178,21 @@ export default {
       else if (Date.now() - Date.parse(w.checked) > WATCH_EVERY * 864e5) due.push(w);
     }
     due.sort((a, b) => a.checked.localeCompare(b.checked));
+    // Alerts wait in KV until GitHub has them, so one failed save doesn't lose any.
+    let alerts = (await env.FLIGHTS.get('alerts', 'json')) || [];
     for (const w of due.slice(0, WATCH_PER_RUN)) {
       try {
-        await checkWatch(w, env);
+        const alert = await checkWatch(w, env);
         // skip it if someone removed it while we were looking
-        if (await env.FLIGHTS.get('w:' + w.id)) await env.FLIGHTS.put('w:' + w.id, JSON.stringify(w));
+        if (!await env.FLIGHTS.get('w:' + w.id)) continue;
+        if (alert) await env.FLIGHTS.put('alerts', JSON.stringify(alerts = [alert, ...alerts]));
+        await env.FLIGHTS.put('w:' + w.id, JSON.stringify(w));
       } catch (e) { console.log('watch', w.id, e.message); } // tries again tomorrow
     }
+    if (alerts.length) try {
+      await publishAlerts(alerts, env);
+      await env.FLIGHTS.delete('alerts');
+    } catch (e) { console.log('alerts', e.message); } // tries again tomorrow
   },
 
   async fetch(request, env) {
@@ -209,7 +296,9 @@ export default {
         if (request.method === 'POST') {
           const w = cleanWatch(await request.json().catch(() => ({})), user);
           if (!w) return json({ message: 'Bad price watch.' }, 400);
-          if ((await allWatches(env)).length >= WATCH_MAX) return json({ message: `That's the most we can watch (${WATCH_MAX}). Remove one first.` }, 409);
+          const list = await allWatches(env), dupe = list.find(x => x.date === w.date && x.flight.no === w.flight.no && x.flight.from === w.flight.from);
+          if (dupe) return json({ watch: dupe });
+          if (list.length >= WATCH_MAX) return json({ message: `That's the most we can watch (${WATCH_MAX}). Remove one first.` }, 409);
           await env.FLIGHTS.put('w:' + w.id, JSON.stringify(w));
           return json({ watch: w });
         }
@@ -230,15 +319,7 @@ export default {
         if (!/^[A-Z]{3}$/.test(q('from')) || !/^[A-Z]{3}$/.test(q('to')) || !/^\d{4}-\d{2}-\d{2}$/.test(q('date'))) {
           return json({ message: 'Bad price check.' }, 400);
         }
-        // Google only gives price history for one airport pair, and not once
-        // basic economy is excluded, so this is the cheapest ticket of any kind.
-        return serpapi(new URLSearchParams({
-          engine: 'google_flights', type: '2',
-          departure_id: q('from'), arrival_id: q('to'), outbound_date: q('date'),
-          stops: q('nonstop') === '1' ? '1' : '2', // SerpApi: 1 = nonstop, 2 = up to one stop
-          gl: 'us', hl: 'en', currency: 'USD',
-          json_restrictor: 'error, price_insights', api_key: env.SERPAPI_KEY,
-        }), json);
+        return serpapi(priceParams(q('from'), q('to'), q('date'), q('nonstop') === '1', env), json);
       }
 
       return json({ ok: true, service: 'landers-on-tour sign-in' });

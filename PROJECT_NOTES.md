@@ -370,7 +370,13 @@ of `main.css` (`fl-` classes). It calls the Worker's `/flights` route through
 - One way, round trip or multi-city (up to 6 flights, `LEGS`). Multi-city keeps
   its flights after the first in `more`, each leaving from the stop before it.
 - Price watch: the list lives in the Worker's KV (`FLIGHTS`), not the repo, because
-  the repo is public. `scheduled()` rechecks each watch weekly, up to 15 watches.
+  the repo is public. `scheduled()` rechecks each watch weekly, up to 15 watches,
+  two searches each (fares, then price history).
+- Price alerts: `scheduled()` writes a lower fare, or advice that just turned to Buy
+  now, to `_data/flight_alerts.json` (newest first, last 30). That file is public, so
+  no names or emails in it. The Claude cloud task "Flight price alerts" emails new
+  ones each morning. Alerts wait in KV (`alerts`) if GitHub is down. The advice rules
+  are in both `flights.js` (`advise`) and `worker.js`; change them together.
 - "We booked it" edits the trip's markdown through `/gh/` using
   `assets/js/flight-booking.js` (plain text in and out, no DOM). It fills the
   day's "Not booked yet" row, or adds a row or a day, and trims `fly:`.

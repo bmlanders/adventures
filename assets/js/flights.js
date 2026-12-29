@@ -965,8 +965,8 @@ Tokyo|HND NRT`.split('\n').reduce((all, l) => {
         from: leg.a.join(','), to: leg.b.join(','), date: f.dep.slice(0, 10), lo: leg.lo, hi: leg.hi, stops: f.stops, price: f.price, intl: [...leg.a, ...leg.b].some(a => ABROAD.includes(a)),
         flight: { no: f.no, airline: f.airlines.join(' + '), from: f.from, to: f.to, dep: f.dep, arr: f.arr } }) });
       if (!r.watch) throw new Error('The Worker needs its latest update first. See worker/README.md.');
-      watches = [...(watches || []), r.watch].sort((a, b) => a.date.localeCompare(b.date));
-      say('Watching. We recheck it once a week, about 4 searches a month.'); drawWatches(); draw();
+      watches = [...(watches || []).filter(w => w.id !== r.watch.id), r.watch].sort((a, b) => a.date.localeCompare(b.date));
+      say('Watching. We recheck it once a week, about 9 searches a month, and email if it gets cheaper or it\'s time to buy.'); drawWatches(); draw();
     } catch (e) { say(e.message, true); alertNear(leg, e.message); }
   }
   // The form is off screen when you're down in the results, so say it there too.

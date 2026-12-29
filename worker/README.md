@@ -72,6 +72,9 @@ editing page, tap Sign in with Google. Good for about 90 days.
   2. `lot-auth` > Bindings > Add binding > KV namespace. Variable name `FLIGHTS`, pick `flights`. Deploy.
   3. `lot-auth` > Settings > Trigger Events > Add > Cron Triggers. Cron expression `17 13 * * *`. Add.
   The cron runs daily, but each flight is only rechecked once a week.
+- Price alert emails: when a recheck finds a lower fare, or the advice turns to Buy now, the Worker
+  adds it to `_data/flight_alerts.json`. The Claude cloud task "Flight price alerts" reads that file every
+  morning and emails anything new from bmlanders2020. Manage it at <https://claude.ai/code/routines>.
 - Turning on the Flights page: update the Worker code (below), then add the `SERPAPI_KEY` secret (step 3). The free SerpApi plan is 250 searches a month.
 - Add or remove someone: edit `ALLOWED_EMAILS` in the Worker settings. Removal takes effect immediately.
 - Sign-in suddenly fails with GitHub errors: the Worker's `GITHUB_TOKEN` expired. Make a new one (step 2) and replace the secret.
