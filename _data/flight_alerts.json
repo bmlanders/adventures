@@ -1,26 +1,3 @@
 {
-  "alerts": [
-    {
-      "id": "test-2026-12-29T1945",
-      "at": "2026-12-29T19:45:31.000Z",
-      "reasons": [
-        "cheaper"
-      ],
-      "date": "2027-03-20",
-      "flight": {
-        "no": "TEST 123",
-        "airline": "TEST ALERT, not a real price",
-        "from": "ORD",
-        "to": "MCI",
-        "dep": "2027-03-20 12:40",
-        "arr": "2027-03-20 14:10"
-      },
-      "was": 265,
-      "now": 240,
-      "started": 265,
-      "cheapest": null,
-      "advice": "Fine to wait",
-      "why": "This is a test alert with made-up prices, to check that the emails work. Say TEST in the subject line."
-    }
-  ]
+  "alerts": []
 }
